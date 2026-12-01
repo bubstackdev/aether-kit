@@ -9,7 +9,9 @@ import Testing
 /// The Qwen3.5 / Qwen3.6 export gate, opt-in: a `Forge/qwen3_5` bundle (a hybrid decoder with `main` and `prefill`
 /// functions over recurrent states, and a vision tower) through the engine and the Generator, against a reference
 /// recorded from the same checkpoint (`Forge/qwen3_5`'s reference tools: transformers in float32 for a size that fits,
-/// mlx-vlm at 8 bits for 27B), from the same pictures and prompt.
+/// mlx-vlm at 8 bits for 27B), from the same pictures and prompt. A text-only bundle (`--text-only`, `decoder-lm@1`)
+/// takes a reference without pictures (`reference_qwen3_5.py`): the prompt is fed as rendered, and the retention
+/// diagnostics' picture requests are text-only.
 ///
 ///     AETHER_GATES=1 AETHER_QWEN35_BUNDLE=<export> AETHER_QWEN35_REFERENCE=<reference.json> \
 ///         scripts/gpu-lease -- swift test --filter Qwen35GateTests
@@ -77,29 +79,43 @@ struct Qwen35GateTests {
               + "\((metal?.currentAllocatedSize ?? 0) >> 20) MiB")
         let generator = try await ChatSession.generator(engine: engine, bundle: bundle, manifest: manifest)
         let images = reference.pictures.map { ChatImage(ImageInput(contentsOf: URL(fileURLWithPath: $0))) }
-        let messages: [ChatMessage] = [.system(reference.instructions), .user(reference.question, images: images)]
+        let messages: [ChatMessage] = images.isEmpty
+            ? [.system(reference.instructions), .user(reference.question)]
+            : [.system(reference.instructions), .user(reference.question, images: images)]
         let rendered = try generator.renderer.render(messages, options: RenderOptions(thinking: false))
         #expect(rendered.tokens.map(Int.init) == reference.renderedTokenIDs, "rendered ids")
 
-        // Teacher forcing at the engine: the plan's expanded prompt, then the reference's tokens one at a time.
-        let spec = try #require(engine.imageInput)
-        let prepared = try images.map { try $0.prepared(for: spec) }
-        #expect(prepared.map { [1, $0.gridHeight, $0.gridWidth] } == reference.grids, "grids")
-        let plan = try ImagePromptPlan(rendered: rendered.tokens, images: prepared, spec: spec)
-        #expect(plan.tokens.count == reference.promptTokens, "expanded prompt length")
+        // Teacher forcing at the engine: the plan's expanded prompt (the rendered prompt, text only), then the
+        // reference's tokens one at a time.
+        var prompt = rendered.tokens
+        var prepared: [PreparedPromptImage] = []
         try await engine.reset()
         let t1 = clock.now
-        try await engine.bindImages(plan, prepared: prepared)
+        if !images.isEmpty {
+            let spec = try #require(engine.imageInput)
+            prepared = try images.map { try $0.prepared(for: spec) }
+            #expect(prepared.map { [1, $0.gridHeight, $0.gridWidth] } == reference.grids, "grids")
+            let plan = try ImagePromptPlan(rendered: rendered.tokens, images: prepared, spec: spec)
+            try await engine.bindImages(plan, prepared: prepared)
+            prompt = plan.tokens
+        }
+        #expect(prompt.count == reference.promptTokens, "expanded prompt length")
         let bindSeconds = (clock.now - t1) / .seconds(1)
         let t2 = clock.now
-        var logits = try #require(try await engine.prefill(plan.tokens, logits: .last))
+        var logits = try #require(try await engine.prefill(prompt, logits: .last))
         let promptSeconds = (clock.now - t2) / .seconds(1)
-        var agree = 0, inTop5 = 0, kls: [Double] = [], disagreements: [Int] = []
+        var agree = 0, inTop5 = 0, kls: [Double] = [], disagreements: [Int] = [], beyondNearTie: [Int] = []
         var stepSeconds: [Double] = []
         for (k, step) in reference.steps.enumerated() {
             let mine = Self.logSoftmax(logits.last)
             let order = mine.indices.sorted { mine[$0] > mine[$1] }
-            if order[0] == step.token { agree += 1 } else { disagreements.append(k) }
+            if order[0] == step.token { agree += 1 } else {
+                disagreements.append(k)
+                // INTEGRATION.md's near-tie rule: a different argmax is a near tie when the reference's top-1 minus
+                // top-2 probability is below 0.1 and our token is in the reference's top five.
+                let margin = exp(step.logprobs[0]) - exp(step.logprobs[1])
+                if margin >= 0.1 || !step.top.prefix(5).contains(order[0]) { beyondNearTie.append(k) }
+            }
             if order.prefix(5).contains(step.token) { inTop5 += 1 }
             #expect(order.prefix(5).contains(step.token), "step \(k): the reference's token \(step.token) is not in our top five")
             // KL(reference || ours) over the reference's top 20 (renormalized on both sides).
@@ -114,12 +130,13 @@ struct Qwen35GateTests {
         }
         let n = reference.steps.count
         let bar = Double(Self.env["AETHER_QWEN35_AGREE"] ?? "") ?? 0.75
-        print("GATE qwen35 teacher-forced against \(reference.reference): argmax \(agree)/\(n) (disagree at \(disagreements)), "
+        print("GATE qwen35 teacher-forced against \(reference.reference): argmax \(agree)/\(n) (disagree at \(disagreements); "
+              + "outside a near tie at \(beyondNearTie)), "
               + "reference token in our top 5 \(inTop5)/\(n), KL mean \(String(format: "%.4f", kls.reduce(0, +) / Double(n))) "
               + "max \(String(format: "%.4f", kls.max() ?? 0))")
         let median = stepSeconds.sorted()[stepSeconds.count / 2]
         print("GATE qwen35 timing: bind \(String(format: "%.2f", bindSeconds)) s (\(prepared.count) pictures), prompt "
-              + "\(plan.tokens.count) tokens \(String(format: "%.2f", promptSeconds)) s, step median "
+              + "\(prompt.count) tokens \(String(format: "%.2f", promptSeconds)) s, step median "
               + "\(String(format: "%.1f", median * 1000)) ms; Metal \((metal?.currentAllocatedSize ?? 0) >> 20) MiB")
         #expect(Double(agree) >= bar * Double(n), "argmax agreement \(agree)/\(n) below \(bar)")
 
@@ -155,7 +172,7 @@ struct Qwen35GateTests {
         func mib() -> Int64 { DecoderEngine.metalAllocatedBytes() >> 20 }
         print("GATE qwen35 retention: after load \(mib()) MiB, reload budget \(engine.reloadBudgetBytes.map(String.init) ?? "none")")
         let both = reference.pictures.map { ChatImage(ImageInput(contentsOf: URL(fileURLWithPath: $0))) }
-        let one = [ChatImage(ImageInput(contentsOf: URL(fileURLWithPath: reference.pictures[0])))]
+        let one = Array(both.prefix(1))
         let requests: [(String, [ChatMessage])] = [
             ("two pictures", [.system(reference.instructions), .user(reference.question, images: both)]),
             ("two pictures again", [.system(reference.instructions), .user(reference.question, images: both)]),

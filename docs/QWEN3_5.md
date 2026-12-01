@@ -3,6 +3,8 @@
 Status (2026-11-10): `Forge/qwen3_5/` exports any Qwen3_5ForConditionalGeneration checkpoint as a
 `vlm-static-inject@1` bundle; the Generator takes images on its recurrent decoder; the Qwen3.6-27B abliterated export
 passes `Qwen35GateTests`. The first user is Atelier's outfit describer (owner's choice, 2026-11-09).
+2026-12-01: `--text-only` exports the decoder alone as a `decoder-lm@1` bundle (below); Qwen3.5-0.8B's passes the gate
+against float32 transformers, for armada-reset's command bar.
 
 ## The model
 
@@ -92,13 +94,59 @@ The tested candidate is `/private/tmp/qwen35-memory-int8-bundle` (a temporary ex
 The CPU graph/quantization checks, GPU float16 selftest with `--embedding-bits 8`, all three 27B gates, and
 `scripts/ci.sh` passed. Machine-readable measurements: [qwen35-memory-2026-11-11.json](evidence/qwen35-memory-2026-11-11.json).
 
+## Text-only export (`--text-only`, 2026-12-01)
+
+A host that only chats should not load a vision tower or bind 4,096 rows of image inputs. `--text-only` exports
+`TextDecoder`: the same layers, states and logits without the static image inputs (with no image in the context, the
+qwen3vl-mrope rule gives every token t = h = w = its position, so the M-RoPE is the plain rotary), as a `decoder-lm@1`
+bundle with no vision graph, image block or preprocessing. The runtime needed nothing new: `decoder-lm@1` already
+feeds a dynamic token axis in chunks of `prefillChunk`, and a `step` + `prefill` function pair.
+
+Two more pieces, both for Qwen3.5-0.8B:
+
+- **Tied head.** The 0.8B ties its head to the embedding and has no `lm_head.weight`; the exporter then reads the head
+  from the embedding (`export-report.json` `headSource`) and quantizes it on its own (`--head-bits`).
+- **`--step-function`.** The one dynamic function scans a padded CALL_TOKENS + 1 rows on every call, which a decode
+  step pays too. `--step-function` exports two functions over one set of weights and the same states: `main`, a static
+  one-token step (one unpadded scan row), and `prefill`, a static 32-token chunk (two exact 16-token pieces). The
+  runtime feeds a prompt's whole chunks to `prefill` and the rest, and every decode step, to `main`
+  (`staticSequence {step: 1, prefill: 32}`). Core AI keeps a weight copy per function that runs, so this costs a second
+  copy in Metal: worth it for a small model that decodes often, not for the 27B.
+
+```
+scripts/gpu-lease -- Forge/.venv/bin/python -I Forge/qwen3_5/export_qwen3_5.py \
+    --pins Forge/qwen3_5/source-pins-0.8b.json --text-only --step-function --weight-bits 8 --head-bits 8 --output <dir>
+```
+
+22 s and 1.29 GB (decoder Linears and head int8 per channel, fp16 embedding). Measured on M5 Max 64 GB, macOS 26B131,
+`Qwen35GateTests` against float32 transformers references (`reference_qwen3_5.py`) of armada-reset's order prompt
+(about 3,500 characters of instructions, 978–985 tokens) and three orders, 36–64 greedy steps, capacity 2048, every GPU
+run under `scripts/gpu-lease`:
+
+| Export | Teacher-forced argmax | KL mean | Prompt | Teacher-forced step (median) | Metal after the prompt |
+|---|---:|---:|---:|---:|---:|
+| catalog zoo export (`gpu-pipelined`, one token a call) | 138/138 | 0.0002 | 4.9–5.0 s | 30.5 ms | 1,298–1,310 MiB |
+| `--text-only`, one function | 138/138 | 0.0003–0.0006 | 0.68–1.15 s | 17.2 ms | 1,765–1,777 MiB |
+| `--text-only --step-function` | 138/138 | 0.0003–0.0006 | 0.51–0.74 s | 13.1 ms | 2,996–3,127 MiB |
+| the same with `--embedding-bits 8` | 138/138 | 0.0002–0.0006 | 0.51–0.70 s | 13.1 ms | 2,513–2,644 MiB |
+
+Every export's greedy reply equals the reference's; the reference's token is in the top five at every step. The
+teacher-forced step is the engine's host path (a 248k-row logits copy each step). In armada-reset's command bar
+(release, the Generator's constrained JSON decode) the one-function export decodes about 12 ms a token and the pair about
+5.5, as the zoo export does. Over seven mixed requests the pair's Metal did not grow (0 MiB, no reloads).
+
 ## Checks
 
 - `Forge/qwen3_5/test_qwen3_5_graphs.py` (CPU, a tiny random model): positions, tower and decoder against transformers
   to 2e-7, fed as the runtime feeds them.
 - `Forge/qwen3_5/selftest_qwen3_5.py` (Core AI GPU, the tiny model): converted against eager, every call and state.
 - `Qwen35GateTests` (Swift, opt-in): a bundle against a reference from the same checkpoint (`AETHER_QWEN35_*`), with
-  Metal across requests and NaN checks by call size behind `AETHER_QWEN35_RETENTION=1`.
+  Metal across requests and NaN checks by call size behind `AETHER_QWEN35_RETENTION=1`. A text-only bundle takes a
+  reference without pictures; the gate prints any teacher-forced disagreement outside INTEGRATION.md's near-tie rule.
+- `Forge/qwen3_5/reference_qwen3_5.py` (CPU): a text-only reference in the gate's format, float32 transformers, greedy,
+  top 20 log-probabilities a step.
+- `test_qwen3_5_graphs.py` and `selftest_qwen3_5.py --text-only` cover `TextDecoder` (tied and untied) and the
+  `--step-function` pair on CPU and on the GPU.
 
 ## Open
 
