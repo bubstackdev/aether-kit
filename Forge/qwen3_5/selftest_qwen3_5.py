@@ -2,6 +2,7 @@
 """Core AI self-test of the export graphs on the tiny random Qwen3.5 of test_qwen3_5_graphs.py (no checkpoint).
 
     scripts/gpu-lease -- Forge/.venv/bin/python -I Forge/qwen3_5/selftest_qwen3_5.py [--compute float32|float16]
+        [--text-only]
 
 Converts the tower and the decoder (one function: the token axis 1..CALL_TOKENS, the running positions and the KV
 capacity dynamic) and runs them on the GPU through the Python runtime as the Swift driver feeds them: each image
@@ -11,6 +12,11 @@ with upstream carries over): every call's logits, and every state after the prom
 rules show (2026-11-10 spike: an integer-index write into the conv state was dropped; a one-row matmul wrote the value
 cache in the wrong layout). A tiny model: each new length re-specializes, but at kilobytes a graph; the run still
 stops itself past 2 GB of MPSGraph temp.
+
+`--text-only` checks the `--text-only` export's graphs instead (no tower): TextDecoder's one dynamic function, fed a
+text prompt in calls of CALL_TOKENS, and the `--step-function` pair (a static one-token `main` and a static
+CALL_TOKENS `prefill` sharing weights and states), fed whole chunks to `prefill` and the rest to `main`; each then
+greedy one token at a time, against the eager graph.
 """
 from __future__ import annotations
 
@@ -33,6 +39,7 @@ import test_qwen3_5_graphs as tt  # noqa: E402
 
 STATES = ["keyCache", "valueCache", "convState", "recState"]
 INPUTS = ["input_ids", "position_ids", "image_embeds", "image_positions", "rope_shift_start", "rope_shift_amount"]
+TEXT_INPUTS = INPUTS[:2]
 
 
 def convert(functions: dict, path: Path, states: list[str], inputs: list[str], outputs: list[str]) -> None:
@@ -55,6 +62,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--compute", choices=["float32", "float16"], default="float32")
     ap.add_argument("--embedding-bits", type=int, choices=[8, 16], default=16)
+    ap.add_argument("--text-only", action="store_true", help="the --text-only graphs (one function, and the pair)")
     args = ap.parse_args()
     import coreai.runtime as rt
     torch.set_grad_enabled(False)
@@ -67,6 +75,12 @@ def main() -> None:
         if not ok:
             failures.append(name)
 
+    if args.text_only:
+        text_only(args, dt, bar, check)
+        if failures:
+            raise SystemExit(f"{len(failures)} check(s) failed: {failures}")
+        print("all checks passed", file=sys.stderr)
+        return
     model = tt.tiny_model()
     tower = qg.VisionTower(model.model.visual, capacity=tt.CAPACITY, dtype=torch.float32, storage=dt,
                            output=dt).eval()
@@ -166,6 +180,79 @@ def main() -> None:
     if failures:
         raise SystemExit(f"{len(failures)} check(s) failed: {failures}")
     print("all checks passed", file=sys.stderr)
+
+
+def text_only(args, dt, bar, check) -> None:
+    import coreai.runtime as rt
+    model = tt.tiny_model(tie=True)
+    decoder = qg.TextDecoder(model, dtype=dt, attention=torch.float32, storage=dt).eval()
+    eager = qg.TextDecoder(model, dtype=dt, attention=torch.float32, storage=dt).eval()
+    if args.embedding_bits == 8:
+        decoder.quantize_embedding()
+        eager.quantize_embedding()
+    work = Path(tempfile.mkdtemp(prefix="qwen3_5-selftest-text-"))
+    temp = Path(subprocess.run(["getconf", "DARWIN_USER_TEMP_DIR"], capture_output=True, text=True).stdout.strip())
+    mps = temp / "com.apple.MetalPerformanceShadersGraph"
+
+    def guard():
+        mine = sum(f.stat().st_size for d in mps.glob(f"mpsgraph-{os.getpid()}-*") for f in d.rglob("*") if f.is_file())
+        if mine > 2 * 2**30:
+            raise SystemExit(f"guard: {mine / 2**30:.1f} GB of MPSGraph temp")
+
+    try:
+        convert({"main": (decoder, *decoder.example())}, work / "one.aimodel", STATES, TEXT_INPUTS, ["logits"])
+        step, prefill = qg.StaticCalls(decoder, 1), qg.StaticCalls(decoder, qg.CALL_TOKENS)
+        convert({"main": (step, *step.example()), "prefill": (prefill, *prefill.example())}, work / "pair.aimodel",
+                STATES, TEXT_INPUTS, ["logits"])
+        gpu = rt.SpecializationOptions.from_preferred_compute_unit_kind(rt.ComputeUnitKind.gpu())
+        ids = np.random.default_rng(2).integers(100, 5000, size=3 * qg.CALL_TOKENS + 11).astype(np.int32)
+        length, capacity = len(ids), len(ids) + 16
+        npdt = np.float32 if dt == torch.float32 else np.float16
+        for form in ("one", "pair"):
+            graph = asyncio.run(rt.AIModel.load(work / f"{form}.aimodel", gpu))
+            fns = {n: graph.load_function(n) for n in (["main"] if form == "one" else ["main", "prefill"])}
+            empty = eager.empty_state(capacity)
+            state = {n: rt.NDArray(np.zeros(tuple(t.shape), dtype=np.float32 if t.dtype == torch.float32 else npdt))
+                     for n, t in zip(STATES, empty)}
+            mine = eager.empty_state(capacity)
+            seq = ids.copy()
+
+            def both(fn, lo, hi):
+                guard()
+                feeds = {"input_ids": seq[lo:hi][None], "position_ids": np.arange(hi, dtype=np.int32)[None]}
+
+                async def go():
+                    o = await fns[fn]({k: rt.NDArray(np.ascontiguousarray(v)) for k, v in feeds.items()}, state)
+                    return o["logits"].numpy().copy()
+                got = asyncio.run(go())[0, 0]
+                want = eager(torch.from_numpy(seq[lo:hi])[None], torch.arange(hi, dtype=torch.int32)[None],
+                             *mine)[0, 0].float().numpy()
+                return got, want
+
+            i, worst = 0, 0.0
+            while i < length:
+                if form == "one":
+                    n, fn = min(qg.CALL_TOKENS, length - i), "main"
+                else:
+                    n = qg.CALL_TOKENS if length - i >= qg.CALL_TOKENS else 1
+                    fn = "prefill" if n > 1 else "main"
+                got, want = both(fn, i, i + n)
+                worst = max(worst, qg.rel_l2(got, want))
+                i += n
+            check(f"text.{form}.prompt.logits", worst <= bar, f"worst rel L2 {worst:.3g}")
+            for name, t in zip(STATES, mine):
+                g_, w_ = state[name].numpy().astype(np.float32), t.float().numpy()
+                rows = slice(None) if name in ("convState", "recState") else (slice(None),) * 3 + (slice(0, length),)
+                check(f"text.{form}.state.{name}", qg.rel_l2(g_[rows], w_[rows]) <= bar, qg.rel_l2(g_[rows], w_[rows]))
+            for k in range(6):
+                token = int(got.argmax())
+                if token != int(want.argmax()):
+                    check(f"text.{form}.greedy.step{k}.argmax", False)
+                seq = np.append(seq, np.int32(token))
+                got, want = both("main", len(seq) - 1, len(seq))
+                check(f"text.{form}.greedy.step{k}", qg.rel_l2(got, want) <= bar, qg.rel_l2(got, want))
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
 
 
 if __name__ == "__main__":

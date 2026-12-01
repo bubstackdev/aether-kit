@@ -23,6 +23,10 @@ past h*w/4 zero. Qwen3-VL's tower (Forge/qwen3vl) without the DeepStack levels.
   layers, 1, value heads, key dim, value dim] float32 (the `recurrent` states, replaced each call);
 * output `logits` [1, 1, vocab] float32, the last fed row.
 
+**`TextDecoder`** (`--text-only`) is the same decoder without the static image inputs, for a `decoder-lm@1` bundle:
+`input_ids`, `position_ids`, the four states, logits. `StaticCalls` traces it at a static token axis (one token, or
+CALL_TOKENS) with an unpadded scan, for `--step-function`'s step + prefill pair.
+
 One function, not a one-token function beside a prefill function: Core AI keeps a copy of the weights for every
 function that runs (measured on the 27B, 2026-11-10: 16.6 GB of Metal after the first one-token call, 33.0 GB once a
 64-token prefill function had also run). The runtime feeds a prompt in calls of at most CALL_TOKENS (its
@@ -364,6 +368,9 @@ class LinearAttention(nn.Module):
         self.register_buffer("A", buffer(la.A_log).exp())
         self.register_buffer("dt_bias", buffer(la.dt_bias))
         self.register_buffer("norm_weight", buffer(la.norm.weight))
+        # The scan's buffer rows: CALL_TOKENS + 1 for a dynamic token axis, None for a static one (exactly S rows,
+        # no padding; StaticCalls sets it while it traces).
+        self.scan_rows: int | None = CALL_TOKENS + 1
 
     def forward(self, x, conv_in, rec_in):
         b, s, _ = x.shape
@@ -392,7 +399,7 @@ class LinearAttention(nn.Module):
         g = (-self.A * F.softplus(self.in_proj_a(x).float() + self.dt_bias)).transpose(1, 2)
         # One row more than a call can hold: a call of exactly CALL_TOKENS would otherwise overwrite the whole buffer,
         # a special case torch.export can't prove (it refuses S == CALL_TOKENS). The extra row is a one-token piece.
-        out, new_rec = delta_scan(q, k, v, g, beta, rec_in.float(), rows=CALL_TOKENS + 1)
+        out, new_rec = delta_scan(q, k, v, g, beta, rec_in.float(), rows=self.scan_rows)
         out = out.transpose(1, 2).reshape(-1, self.dv).to(x.dtype)                     # [S*Hv, dv]
         z = self.in_proj_z(x).reshape(-1, self.dv)
         out = rms_norm_gated(out, z, self.norm_weight, self.eps).reshape(b, s, self.value_dim)
@@ -521,15 +528,23 @@ class Decoder(nn.Module):
         ids = input_ids[0]
         v, n = self.vocab, self.slots
         is_img = ids >= v
-        text_ids = torch.clamp(ids, 0, v - 1)
-        text = F.embedding(text_ids, self.embed)
-        if self.embed_scale is not None:
-            text = text.float() * F.embedding(text_ids, self.embed_scale)
-        text = text.to(self.dtype)
+        text = self.embed_text(torch.clamp(ids, 0, v - 1))
         image = F.embedding(torch.clamp(ids - v, 0, n - 1), image_embeds).to(self.dtype)
         x = torch.where(is_img[:, None], image, text)[None]
         pt, ph, pw = mrope_positions(ids, p, image_positions, rope_shift_start, rope_shift_amount, v, n)
-        cos, sin = self.rope(pt, ph, pw)
+        return self.layers(x, (pt, ph, pw), positions, p, key_cache, value_cache, conv_state, rec_state)
+
+    def embed_text(self, ids):
+        """[S] ids (all below vocab) -> [S, H] embedding rows in the compute dtype."""
+        text = F.embedding(ids, self.embed)
+        if self.embed_scale is not None:
+            text = text.float() * F.embedding(ids, self.embed_scale)
+        return text.to(self.dtype)
+
+    def layers(self, x, rope_positions, positions, p, key_cache, value_cache, conv_state, rec_state):
+        """The decoder layers, final norm and head over x [1, S, H] fed at positions p (the last S of `positions`)."""
+        s, total = x.shape[1], positions.shape[0]
+        cos, sin = self.rope(*rope_positions)
         cos, sin = cos.to(self.dtype), sin.to(self.dtype)
         mask = (positions[None, :] <= p[:, None])[None, None]
         fi = li = 0
@@ -574,6 +589,65 @@ class Decoder(nn.Module):
         c_dim = torch.export.Dim("capacity", min=2, max=CONTEXT_MAX)
         dynamic = ({1: s_dim}, {1: t_dim}, None, None, None, None, {3: c_dim}, {3: c_dim}, None, None)
         return example, dynamic
+
+
+class TextDecoder(Decoder):
+    """The decoder without image inputs: `decoder-lm@1` exactly (`input_ids` [1, S], S 1..CALL_TOKENS, and
+    `position_ids` [1, T]; the same four states; last-row logits). For a text-only bundle (`--text-only`): no vision
+    tower to load and no static image inputs to bind. With no image in the context, the qwen3vl-mrope rule gives every
+    token t = h = w = its running position, so the interleaved M-RoPE is the plain rotary at p, as here."""
+
+    def __init__(self, model, **kwargs) -> None:
+        super().__init__(model, slots=0, images=0, **kwargs)
+
+    def forward(self, input_ids, position_ids, key_cache, value_cache, conv_state, rec_state):
+        s = input_ids.shape[1]
+        positions = position_ids[0]
+        p = positions[positions.shape[0] - s:]
+        x = self.embed_text(input_ids[0])[None]
+        return self.layers(x, (p, p, p), positions, p, key_cache, value_cache, conv_state, rec_state)
+
+    def example(self, tokens: int | None = None):
+        """(example inputs, dynamic shapes) for torch.export, as Decoder.example without the static image inputs.
+        `tokens`: a static token axis of that many (StaticCalls) instead of the dynamic 1..CALL_TOKENS."""
+        static = tokens
+        tokens, total, capacity = tokens or 7, 3 * CALL_TOKENS + 5, 4 * CALL_TOKENS + 9
+        ids = torch.arange(tokens, dtype=torch.int32)[None] + 100
+        example = (ids, torch.arange(total, dtype=torch.int32)[None], *self.empty_state(capacity))
+        s_dim = torch.export.Dim("tokens", min=1, max=CALL_TOKENS)
+        # A static call of S tokens has at least S positions, and a KV of exactly S rows (the call filling the
+        # whole cache) is a special case torch.export refuses, as the scan buffer's: the capacity is at least S + 1.
+        t_dim = torch.export.Dim("total", min=max(2, static or 0), max=CONTEXT_MAX)
+        c_dim = torch.export.Dim("capacity", min=max(2, (static or 0) + 1), max=CONTEXT_MAX)
+        dynamic = ({1: None if static else s_dim}, {1: t_dim}, {3: c_dim}, {3: c_dim}, None, None)
+        return example, dynamic
+
+
+class StaticCalls(nn.Module):
+    """A TextDecoder traced at a static token axis of `tokens` (`--step-function`): the scan runs over exactly those
+    rows, unpadded (one row for the one-token step; two exact SCAN_PIECE pieces for a CALL_TOKENS prefill). Shares the
+    decoder's weights, so the functions of one asset hold one set (Core AI still keeps a copy for each function that
+    runs)."""
+
+    def __init__(self, decoder: TextDecoder, tokens: int) -> None:
+        super().__init__()
+        if tokens > 1 and tokens % SCAN_PIECE:
+            raise SystemExit(f"a static call of {tokens} tokens must be a multiple of the scan piece {SCAN_PIECE}")
+        self.decoder, self.tokens = decoder, tokens
+
+    def forward(self, input_ids, position_ids, key_cache, value_cache, conv_state, rec_state):
+        for mixer in self.decoder.mixers:
+            if isinstance(mixer, LinearAttention):
+                mixer.scan_rows = None
+        try:
+            return self.decoder(input_ids, position_ids, key_cache, value_cache, conv_state, rec_state)
+        finally:
+            for mixer in self.decoder.mixers:
+                if isinstance(mixer, LinearAttention):
+                    mixer.scan_rows = CALL_TOKENS + 1
+
+    def example(self):
+        return self.decoder.example(self.tokens)
 
 
 # MARK: host-side contract (what the Swift driver reproduces; Forge/qwen3vl's rule)

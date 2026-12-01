@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Text-only Qwen3.5 exports (Forge).** `Forge/qwen3_5/export_qwen3_5.py --text-only` exports the hybrid decoder
+  without its image inputs as a `decoder-lm@1` bundle: no vision tower to load, prompts still fed 32 tokens a call.
+  `--step-function` adds a static one-token step beside a static 32-token prefill function, so decode skips the padded
+  scan (Qwen3.5-0.8B in armada-reset's command bar: about 5.5 ms a token instead of 12; a second weight copy in Metal).
+  Checkpoints that tie the head to the embedding (Qwen3.5-0.8B) now export. New `source-pins-0.8b.json` and
+  `reference_qwen3_5.py` (a float32 transformers text reference); `Qwen35GateTests` takes text-only bundles and
+  references and prints disagreements outside the near-tie rule. The 0.8B's numbers are in docs/QWEN3_5.md. No runtime
+  or API change: the engine already ran both forms.
+
 ## 0.2.7 — 2026-11-27
 
 A patch release: the shared GPU lease's waiter mark, stale reclaim and wrapper probe give their flock locks back

@@ -12,7 +12,10 @@ checks, in float32:
 - `VisionTower` on zero-padded patches equals upstream's tower per image, padding rows zero;
 - `Decoder`, fed upstream's tower outputs packed into the slots, gives upstream's last-row logits for a five-image
   prompt as the runtime feeds it (calls of CALL_TOKENS, the last one shorter, a call boundary inside an image), and in
-  calls of irregular sizes, and then greedy tokens one at a time (rel L2 <= 1e-4).
+  calls of irregular sizes, and then greedy tokens one at a time (rel L2 <= 1e-4);
+- `TextDecoder` (the `--text-only` graph, no image inputs) gives upstream's text-only logits the same way, on an untied
+  and on a tied-embedding model (Qwen3.5-0.8B ties its head to the embedding); its `StaticCalls` (`--step-function`)
+  the same, fed as the runtime feeds a two-function graph (whole CALL_TOKENS chunks to prefill, the rest one at a time).
 Exits nonzero on a failure. A few seconds.
 """
 from __future__ import annotations
@@ -34,7 +37,7 @@ CAPACITY = 128                                    # tower patch rows: up to 32 t
 HIDDEN = 64
 
 
-def tiny_model():
+def tiny_model(tie: bool = False):
     from transformers import Qwen3_5Config, Qwen3_5ForConditionalGeneration
 
     config = Qwen3_5Config(
@@ -50,7 +53,7 @@ def tiny_model():
         vision_config={"depth": 3, "hidden_size": 32, "intermediate_size": 64, "num_heads": 2, "patch_size": 16,
                        "spatial_merge_size": 2, "temporal_patch_size": 2, "out_hidden_size": HIDDEN,
                        "num_position_embeddings": 64},
-        image_token_id=PAD, vision_start_token_id=START, vision_end_token_id=END, tie_word_embeddings=False)
+        image_token_id=PAD, vision_start_token_id=START, vision_end_token_id=END, tie_word_embeddings=tie)
     torch.manual_seed(0)
     model = Qwen3_5ForConditionalGeneration(config).eval()
     with torch.no_grad():                         # visible logits: random init is near-flat otherwise
@@ -221,9 +224,65 @@ def main() -> None:
         mine = decoder(torch.tensor([[token]], dtype=torch.int32), torch.arange(t, dtype=torch.int32)[None],
                        *statics, *state)[0, 0].numpy()
         check(f"decoder.step{step}.relL2", qg.rel_l2(mine, row.numpy()) <= 1e-4, qg.rel_l2(mine, row.numpy()))
+    text_only(model, "untied", check)
+    text_only(tiny_model(tie=True), "tied", check)
     if failures:
         raise SystemExit(f"{len(failures)} check(s) failed: {failures}")
     print("all checks passed", file=sys.stderr)
+
+
+def text_only(model, name: str, check) -> None:
+    """TextDecoder against upstream on a text prompt of several calls: CALL_TOKENS calls, irregular calls, then steps."""
+    decoder = qg.TextDecoder(model, dtype=torch.float32, attention=torch.float32, storage=torch.float32).eval()
+    tied = model.config.tie_word_embeddings
+    check(f"text.{name}.head", torch.equal(decoder.head.weight, decoder.embed) == tied)
+    rng = np.random.default_rng(1)
+    ids = torch.from_numpy(rng.integers(100, 5000, size=3 * qg.CALL_TOKENS + 11).astype(np.int64))[None]
+    length = ids.shape[1]
+    model.model.rope_deltas = None                # upstream keeps an earlier image prompt's shift for later steps
+    out = model(input_ids=ids, use_cache=True)
+    want = out.logits[0, -1].numpy()
+    ids32 = ids.to(torch.int32)
+
+    def feed(sizes, state):
+        i, got = 0, None
+        for n in sizes:
+            got = decoder(ids32[:, i:i + n], torch.arange(i + n, dtype=torch.int32)[None], *state)
+            i += n
+        assert i == length
+        return got[0, 0].numpy()
+
+    state = decoder.empty_state(length + 8)
+    runtime = [qg.CALL_TOKENS] * (length // qg.CALL_TOKENS) + [length % qg.CALL_TOKENS]
+    got = feed(runtime, state)
+    check(f"text.{name}.prompt.relL2", qg.rel_l2(got, want) <= 1e-4, qg.rel_l2(got, want))
+    other = feed([1, 7, qg.CALL_TOKENS, 3, 19, qg.CALL_TOKENS, length - 94], decoder.empty_state(length + 8))
+    check(f"text.{name}.irregularCalls.relL2", qg.rel_l2(other, want) <= 1e-4, qg.rel_l2(other, want))
+    step_fn, prefill_fn = qg.StaticCalls(decoder, 1), qg.StaticCalls(decoder, qg.CALL_TOKENS)
+    two = decoder.empty_state(length + 8)
+    i = 0
+    while i < length:
+        n = qg.CALL_TOKENS if length - i >= qg.CALL_TOKENS else 1
+        fn = prefill_fn if n > 1 else step_fn
+        last = fn(ids32[:, i:i + n], torch.arange(i + n, dtype=torch.int32)[None], *two)
+        i += n
+    two_got = last[0, 0].numpy()
+    check(f"text.{name}.twoFunctions.relL2", qg.rel_l2(two_got, want) <= 1e-4, qg.rel_l2(two_got, want))
+    check(f"text.{name}.twoFunctions.scanRowsRestored",
+          all(m.scan_rows == qg.CALL_TOKENS + 1 for m in decoder.mixers if isinstance(m, qg.LinearAttention)))
+    past, row = out.past_key_values, out.logits[0, -1]
+    for step in range(3):
+        token = int(row.argmax())
+        upstream = model(input_ids=torch.tensor([[token]]), past_key_values=past, use_cache=True)
+        past, row = upstream.past_key_values, upstream.logits[0, -1]
+        t = length + step + 1
+        mine = decoder(torch.tensor([[token]], dtype=torch.int32), torch.arange(t, dtype=torch.int32)[None],
+                       *state)[0, 0].numpy()
+        check(f"text.{name}.step{step}.relL2", qg.rel_l2(mine, row.numpy()) <= 1e-4, qg.rel_l2(mine, row.numpy()))
+        mine = step_fn(torch.tensor([[token]], dtype=torch.int32), torch.arange(t, dtype=torch.int32)[None],
+                       *two)[0, 0].numpy()
+        check(f"text.{name}.twoFunctions.step{step}.relL2", qg.rel_l2(mine, row.numpy()) <= 1e-4,
+              qg.rel_l2(mine, row.numpy()))
 
 
 if __name__ == "__main__":
