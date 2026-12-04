@@ -47,6 +47,28 @@ struct CompiledCacheTests {
         #expect(text.entries.map(\.role) == ["textEncoder"] && text.uncompiledSourceBytes == 10_000)
     }
 
+    @Test func aLocalBundleUsesTheOnDiskSizeAndReportsMissingGraphs() async throws {
+        try await withTemporaryDirectory { root in
+            var (bundle, manifest) = try Self.fixture()
+            bundle.url = root
+            bundle.ref.assets[0].files = []
+            let path = try #require(manifest.graphs["textEncoder"]?.file.resolve(architecture: Self.mac.architecture))
+            let url = try #require(bundle.url(of: path))
+            try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+            try Data(repeating: 42, count: 16).write(to: url.appending(path: "main.mlirb"))
+
+            let status = try CompiledCache.status(
+                of: bundle, manifest: manifest, device: Self.mac, roles: ["textEncoder"], cache: .default) { _, _ in false }
+            #expect(!status.isComplete && status.uncompiledSourceBytes == 16)
+
+            try FileManager.default.removeItem(at: url)
+            #expect(throws: AetherError.self) {
+                try CompiledCache.status(
+                    of: bundle, manifest: manifest, device: Self.mac, roles: ["textEncoder"], cache: .default) { _, _ in false }
+            }
+        }
+    }
+
     @Test func sourceBytesCountOnlyFilesUnderTheGraph() {
         let ref = ModelRef(
             catalogID: "x", repo: "o/m", revision: "r", variant: "macos", driver: "krea2@1",

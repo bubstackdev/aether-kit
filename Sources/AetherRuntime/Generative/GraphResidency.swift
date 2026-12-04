@@ -782,14 +782,18 @@ extension GraphResidency {
     }
 }
 
-/// Bytes of the regular files under `url` (an `.aimodel` package is a directory).
+/// Bytes of a regular file or the regular files under a directory (an `.aimodel` package).
 func diskBytes(_ url: URL) -> Int64 {
-    guard let walker = FileManager.default.enumerator(at: url, includingPropertiesForKeys: [.fileSizeKey, .isRegularFileKey]) else {
+    let keys: Set<URLResourceKey> = [.fileSizeKey, .isRegularFileKey]
+    if let source = try? url.resourceValues(forKeys: keys), source.isRegularFile == true {
+        return Int64(source.fileSize ?? 0)
+    }
+    guard let walker = FileManager.default.enumerator(at: url, includingPropertiesForKeys: Array(keys)) else {
         return 0
     }
     var total: Int64 = 0
     for case let file as URL in walker {
-        let values = try? file.resourceValues(forKeys: [.fileSizeKey, .isRegularFileKey])
+        let values = try? file.resourceValues(forKeys: keys)
         if values?.isRegularFile == true { total += Int64(values?.fileSize ?? 0) }
     }
     return total

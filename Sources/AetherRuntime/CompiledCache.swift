@@ -14,7 +14,7 @@ public struct CompiledCacheStatus: Sendable, Hashable {
         public var file: AssetPath
         /// Core AI's compile cache already holds a compiled copy for this device and these options.
         public var compiled: Bool
-        /// The declared bytes of the graph's source files (the reference's files under `file`).
+        /// The bytes of the graph's source files, from the reference inventory or the local graph on disk.
         public var sourceBytes: Int64
 
         public init(role: String, file: AssetPath, compiled: Bool, sourceBytes: Int64) {
@@ -33,7 +33,7 @@ public struct CompiledCacheStatus: Sendable, Hashable {
     /// Every graph has a compiled copy (a first load writes nothing new to the compile cache).
     public var isComplete: Bool { entries.allSatisfy(\.compiled) }
 
-    /// The declared source bytes of the graphs without a compiled copy.
+    /// The source bytes of the graphs without a compiled copy.
     public var uncompiledSourceBytes: Int64 {
         entries.filter { !$0.compiled }.reduce(0) { $0 + $1.sourceBytes }
     }
@@ -46,7 +46,8 @@ public enum CompiledCache {
     /// Core AI's lookup (`AIModelCache.model(for:options:)`) returns the cached model, which is released at once. On the
     /// Krea 2 realism export the whole lookup took 5 ms and allocated no Metal; still call it off the main actor and
     /// before taking the GPU, not on a generation's path. A graph whose reshape hint is absent and depends on its signature throws
-    /// ``AetherError/manifestInvalid(field:reason:)``, as loading it without the signature would.
+    /// ``AetherError/manifestInvalid(field:reason:)``, as loading it without the signature would. A graph without
+    /// a reference inventory must have measurable source data on disk.
     public static func status(
         of bundle: InstalledBundle, manifest: Manifest, device: Device, roles: Set<String>? = nil,
         cache: GraphOptions.Cache = .default
@@ -79,9 +80,12 @@ public enum CompiledCache {
                 guard let url = bundle.url(of: file) else {
                     throw .manifestInvalid(field: "\(field).file", reason: "the bundle has no asset '\(file.asset)'")
                 }
-                entries.append(.init(
-                    role: role, file: file, compiled: compiled(url, options),
-                    sourceBytes: sourceBytes(of: file, in: bundle.ref)))
+                let declaredBytes = sourceBytes(of: file, in: bundle.ref)
+                let bytes = declaredBytes > 0 ? declaredBytes : diskBytes(url)
+                guard bytes > 0 else {
+                    throw .manifestInvalid(field: "\(field).file", reason: "no measurable source data for '\(file)'")
+                }
+                entries.append(.init(role: role, file: file, compiled: compiled(url, options), sourceBytes: bytes))
             }
         }
         entries.sort { ($0.role, $0.file.description) < ($1.role, $1.file.description) }
