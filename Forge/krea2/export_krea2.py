@@ -38,10 +38,9 @@ with more conditioning rows (`AetherError.capacity(what: "krea2.textLength", ...
         --only denoiser0 denoiser1 denoiser2 denoiser3 --base-bundle <existing bundle> --output <new bundle dir>
                                         # the masked denoisers beside an earlier export's other graphs
 
-`--base-bundle` adds the graphs named by `--only` to a complete earlier export without converting the others again:
-the new bundle hard-links (or, across volumes, copies) every graph, tokenizer and license file of the base, exports
-the named graphs, and writes a new manifest, NOTICE and SHA256SUMS over the union. The base's export report is kept
-as `base-export-report.json`. The base is only read, and the result is a new export with its own manifest digest.
+`--base-bundle` adds the graphs named by `--only` to a complete earlier export. Inherited files get their own
+inodes via copy-on-write cloning where supported or a regular copy elsewhere. The exporter writes a new manifest,
+NOTICE and SHA256SUMS over the union. It copies the immediate base's export report to `base-export-report.json`.
 
 Conversion runs on the CPU; parity is the separate gate `check_krea2.py` (GPU) against `reference_krea2.py`.
 
@@ -53,6 +52,8 @@ keep the other graphs unchanged. Qualify both full and tiled images; this is a s
 from __future__ import annotations
 
 import argparse
+from collections.abc import Iterator
+from contextlib import contextmanager
 import datetime as dt
 import gc
 import hashlib
@@ -64,6 +65,7 @@ import resource
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -155,6 +157,20 @@ def tree_files(root: Path) -> list[Path]:
 
 def tree_bytes(root: Path) -> int:
     return sum(p.stat().st_size for p in tree_files(root))
+
+
+@contextmanager
+def atomic_output(path: Path) -> Iterator[Path]:
+    """Write beside the destination, then replace its directory entry."""
+    with tempfile.TemporaryDirectory(dir=path.parent) as directory:
+        staged = Path(directory) / path.name
+        yield staged
+        os.replace(staged, path)
+
+
+def write_text(path: Path, text: str) -> None:
+    with atomic_output(path) as staged:
+        staged.write_text(text)
 
 
 def convert(module: nn.Module, example: tuple, dynamic, inputs: list[str], outputs: list[str], entry: str,
@@ -397,10 +413,9 @@ def main() -> None:
     parser.add_argument("--only", nargs="*", choices=ROLES,
                         help="export a subset (probes; a bundle only with --base-bundle)")
     parser.add_argument("--base-bundle", type=Path,
-                        help="a complete earlier export to add the --only graphs to (read only; linked, not changed)")
+                        help="a complete earlier export whose unchanged assets are cloned or copied")
     parser.add_argument("--replace", action="store_true",
-                        help="with --base-bundle: re-export --only roles the base already has (their old assets are "
-                             "not linked)")
+                        help="with --base-bundle: replace the assets for --only roles the base already has")
     parser.add_argument("--reference-compute", choices=["float32", "float16"], default="float32",
                         help="the text encoder's references function's compute (weights stay fp16 and shared). float32: "
                              "fp16 conditioning drifted the 8-step closed loop to SSIM 0.917 against the oracle (bar 0.94) "
@@ -492,7 +507,7 @@ def main() -> None:
     def save() -> None:
         report["peakRSSGB"] = peak_rss_gb()
         report["wallSeconds"] = round(time.monotonic() - started, 1)
-        report_path.write_text(json.dumps(report, indent=2) + "\n")
+        write_text(report_path, json.dumps(report, indent=2) + "\n")
 
     log.start("verify-sources")
     for relative, expected in CHECKPOINT_SHA256.items():
@@ -587,35 +602,46 @@ def main() -> None:
         gc.collect()
         save()
 
+    license_pdf = checkpoint.root / "LICENSE.pdf"
+    if args.allow_unpinned and not license_pdf.exists():
+        license_pdf = args.license_dir / "KREA-2-LICENSE.pdf"
+    licenses = (
+        (license_pdf, "LICENSE.pdf"),
+        (args.license_dir / "KREA-2-LICENSE.txt", "KREA-2-LICENSE.txt"),
+        (args.license_dir / "krea-2-use-policy.txt", "KREA-2-USE-POLICY.txt"),
+    )
+    metadata = {MANIFEST_PATH, "SHA256SUMS", "export-report.json", "forge-log.jsonl", "base-export-report.json"}
     if base is not None:
-        # Every role the base exported plus the new ones; the base's graphs, tokenizer and licenses are linked in.
         present = [role for role in ROLES if role in base["graphs"] or role in roles]
         asset_names = {role: asset_names[role] for role in present}
-        log.start("link-base")
-        keep = {MANIFEST_PATH, "SHA256SUMS", "export-report.json", "forge-log.jsonl", "NOTICE"}
+        log.start("copy-base")
+        skip = metadata | {"NOTICE"} | {name for _, name in licenses}
         exported = tuple(asset_names[role] + "/" for role in roles)
         for source in tree_files(args.base_bundle):
             relative = str(source.relative_to(args.base_bundle))
             # The base's own check reports describe the base, not this bundle: check_krea2.py writes new ones. A role
             # re-exported here (--replace) keeps only its new asset.
-            if relative in keep or relative.startswith("check-report") or relative.startswith(exported):
+            if relative in skip or relative.startswith("check-report") or relative.startswith(exported):
                 continue
             target = args.output / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             if target.exists():
                 raise SystemExit(f"{relative} exists in both the base and the new export")
-            try:
-                os.link(source, target)
-            except OSError:
+            if sys.platform == "darwin":
+                # macOS cp -c clones when possible and falls back to copying across volumes.
+                subprocess.run(["/bin/cp", "-c", "-p", "--", source, target], check=True)
+            else:
                 shutil.copy2(source, target)
-        shutil.copyfile(args.base_bundle / "export-report.json", args.output / "base-export-report.json")
-        base_report = json.loads((args.base_bundle / "export-report.json").read_text())
+        source_report = args.base_bundle / "export-report.json"
+        with atomic_output(args.output / "base-export-report.json") as staged:
+            shutil.copyfile(source_report, staged)
+        base_report = json.loads(source_report.read_text())
         report["base"] = {"bundle": str(args.base_bundle), "manifestSHA256": sha256(args.base_bundle / MANIFEST_PATH),
                           "exportedAt": base_report.get("exportedAt"), "added": roles,
                           "replaced": sorted(set(roles) & set(base["graphs"]))}
         if "adapter" in base_report:
             report["adapter"] = base_report["adapter"]
-        report["stages"]["link-base"] = log.done("link-base")
+        report["stages"]["copy-base"] = log.done("copy-base")
         roles = present
         save()
     elif set(roles) != set(ROLES):
@@ -627,32 +653,27 @@ def main() -> None:
     (args.output / "tokenizer").mkdir(exist_ok=True)
     for name in TOKENIZER_FILES:
         if not (args.output / "tokenizer" / name).exists():
-            shutil.copyfile(checkpoint.root / "tokenizer" / name, args.output / "tokenizer" / name)
-    license_pdf = checkpoint.root / "LICENSE.pdf"
-    if args.allow_unpinned and not license_pdf.exists():
-        license_pdf = args.license_dir / "KREA-2-LICENSE.pdf"
-    for source, name in ((license_pdf, "LICENSE.pdf"), (args.license_dir / "KREA-2-LICENSE.txt", "KREA-2-LICENSE.txt"),
-                         (args.license_dir / "krea-2-use-policy.txt", "KREA-2-USE-POLICY.txt")):
-        (args.output / name).unlink(missing_ok=True)      # a linked base copy: replace, never write through it
-        shutil.copyfile(source, args.output / name)
+            with atomic_output(args.output / "tokenizer" / name) as staged:
+                shutil.copyfile(checkpoint.root / "tokenizer" / name, staged)
+    for source, name in licenses:
+        with atomic_output(args.output / name) as staged:
+            shutil.copyfile(source, staged)
     if sha256(args.output / "LICENSE.pdf") != sha256(args.license_dir / "KREA-2-LICENSE.pdf"):
         raise SystemExit("the snapshot's LICENSE.pdf differs from forge-inputs' KREA-2-LICENSE.pdf")
-    (args.output / "NOTICE").write_text(notice(args.variant, roles))
-    skip = {MANIFEST_PATH, "SHA256SUMS", "export-report.json", "forge-log.jsonl", "base-export-report.json"}
+    write_text(args.output / "NOTICE", notice(args.variant, roles))
     files = {str(p.relative_to(args.output)): {"bytes": p.stat().st_size, "sha256": sha256(p)}
-             for p in tree_files(args.output) if str(p.relative_to(args.output)) not in skip}
+             for p in tree_files(args.output) if str(p.relative_to(args.output)) not in metadata}
     report["bundleBytes"] = sum(f["bytes"] for f in files.values())
     report["assetBytes"] = {role: tree_bytes(args.output / name) for role, name in asset_names.items()}
     report["stages"]["package"] = log.done("package")
     save()
     (args.output / ".aether").mkdir(exist_ok=True)
-    (args.output / MANIFEST_PATH).write_text(json.dumps(manifest(args.variant, files, asset_names, report), indent=2)
-                                             + "\n")
+    write_text(args.output / MANIFEST_PATH, json.dumps(manifest(args.variant, files, asset_names, report), indent=2) + "\n")
     report["aetherJSONSHA256"] = sha256(args.output / MANIFEST_PATH)
     save()
     sums = [f"{sha256(p)}  {p.relative_to(args.output)}" for p in tree_files(args.output)
             if p.name not in ("SHA256SUMS", "forge-log.jsonl")]
-    (args.output / "SHA256SUMS").write_text("\n".join(sums) + "\n")
+    write_text(args.output / "SHA256SUMS", "\n".join(sums) + "\n")
     print(json.dumps({"variant": args.variant, "conversion": report["conversion"], "bundleBytes": report["bundleBytes"],
                       "peakRSSGB": report["peakRSSGB"], "wallSeconds": report["wallSeconds"],
                       **({"adapter": report["adapter"]} if adapter else {})}, indent=1))
