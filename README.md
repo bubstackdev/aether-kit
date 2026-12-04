@@ -3,7 +3,7 @@
 On-device models for Apple silicon, built directly on Apple's Core AI framework. Requires macOS 27 / iOS 27, Xcode 27.2
 and Swift 6.4.
 
-**Status: 0.2.7, released 2026-11-27** ([CHANGELOG](CHANGELOG.md)); 0.1.0 was released
+**Status: 0.2.8, released 2026-12-04** ([CHANGELOG](CHANGELOG.md)); 0.1.0 was released
 2026-11-07. This is a from-scratch re-architecture of
 AetherKit 0.0.x, which lives on at the `0.0.7` tag and the `legacy/0.0.x` branch (see
 [Migrating from 0.0.x](#migrating-from-00x)). Start with
@@ -56,7 +56,7 @@ before you ship a model.
 ## Quick start
 
 ```swift
-.package(url: "https://github.com/bubstackdev/aether-kit.git", from: "0.2.7")
+.package(url: "https://github.com/bubstackdev/aether-kit.git", from: "0.2.8")
 ```
 
 A one-call `ChatSession(catalog:)` arrives with `ModelHost` in M6. Today, a session is built from an installed bundle:
@@ -204,10 +204,13 @@ model re-exported, new model identities, and where 0.0.7's Krea, video and visio
 
 ```bash
 scripts/ci.sh                    # hermetic: catalog, warnings-as-errors build, public API, tests
+scripts/ci-forge.sh              # CPU exporter checks using uv and the Forge lockfile
 AETHER_GATES=1 scripts/ci.sh     # plus real-model gates (needs downloaded models and a GPU)
-docs/RELEASE.md                  # the release steps and the pre-tag checklist
 scripts/check-api.sh --update    # record an intended public-API change in api/ (after a build)
 ```
+
+For patch and minor releases, use the [release checklist](docs/RELEASE.md#release-checklist) and the
+[instructions for selecting real-model gates](docs/RELEASE.md#selected-real-model-gates).
 
 The public API is frozen since 0.1.0: the check compares every public module with `api/`, and with `"enforce": true`
 in `scripts/api-freeze.json` a breaking change, or a compatible one not recorded with `--update`, fails CI.

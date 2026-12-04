@@ -320,6 +320,31 @@ struct SplitMix {
 }
 
 extension ModelStoreTests {
+    @Test func cancellationAtVerificationKeepsStagedFileAndPreventsCommit() async throws {
+        try await withTemporaryDirectory { root in
+            let bundle = Bundle()
+            let data = try #require(bundle.contents[Bundle.weights])
+            var ref = bundle.ref
+            ref.assets = Array(ref.assets.prefix(1))
+            ref.assets[0].files = ref.assets[0].files.filter { $0.path.hasSuffix("main.mlirb") }
+            let installer = try Installer(
+                transport: CancelAfterDownload(data: data), endpoint: StubSite().endpoint, ref: ref,
+                layout: StoreLayout(root: root), headers: { _ in [:] }, diskSpace: { _ in .max })
+            let updates = Mutex<[InstallProgress]>([])
+            let attempt = Task {
+                try await installer.run { progress in updates.withLock { $0.append(progress) } }
+            }
+            await #expect(throws: CancellationError.self) { try await attempt.value }
+            #expect(updates.withLock { $0.map(\.completedBytes) } == [0])
+            #expect(!FileManager.default.fileExists(atPath: installer.destination.path))
+            #expect(try Data(contentsOf: installer.staging.appending(path: Bundle.weights)) == data)
+
+            let installed = try await installer.run { _ in }
+            #expect(installed == installer.destination)
+            #expect(try Data(contentsOf: installed.appending(path: Bundle.weights)) == data)
+        }
+    }
+
     @Test func leavingCancelsAndALaterCallResumes() async throws {
         try await withTemporaryDirectory { root in
             let site = StubSite()
@@ -338,5 +363,19 @@ extension ModelStoreTests {
             let installed = try await store.install(bundle.ref)
             try Self.expectInstalled(installed, bundle)
         }
+    }
+}
+
+private struct CancelAfterDownload: HTTPTransport {
+    let data: Data
+
+    func get(_ url: URL, headers: [String: String]) async throws -> (HTTPResponseHead, AsyncThrowingStream<Data, any Error>) {
+        Issue.record("Unexpected GET")
+        throw CancellationError()
+    }
+
+    func download(_ request: DownloadRequest, progress: @escaping @Sendable (Int64) -> Void) async throws {
+        try data.write(to: request.destination)
+        withUnsafeCurrentTask { $0?.cancel() }
     }
 }

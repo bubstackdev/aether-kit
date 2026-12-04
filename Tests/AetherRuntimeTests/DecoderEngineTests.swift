@@ -200,6 +200,24 @@ struct DecoderEngineTests {
         #expect(await engine.position == 4)
     }
 
+    @Test func aSnapshotFromAnotherDecoderWithTheSameLayoutIsRefused() async throws {
+        let (source, _, _) = try await Self.engine()
+        let (receiver, _, _) = try await Self.engine()
+        _ = try await source.prefill(Self.prompt(4))
+        _ = try await receiver.prefill(Self.prompt(2, seed: 11))
+        let foreign = try await source.snapshot()
+        let own = try await receiver.snapshot()
+        let expected = try await receiver.step(9)
+        try await receiver.restore(own)
+
+        await Self.expectError({ try await receiver.restore(foreign) }) {
+            if case .unsupportedOperation = $0 { return true }
+            return false
+        }
+        #expect(await receiver.position == own.position)
+        #expect(try await receiver.step(9).last == expected.last)
+    }
+
     // MARK: Logits rows
 
     @Test func logitsRowsAreValidatedAgainstTheGraph() async throws {

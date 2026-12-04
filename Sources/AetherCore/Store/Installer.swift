@@ -98,6 +98,7 @@ struct Installer: Sendable {
             progress(InstallProgress(completedBytes: done, totalBytes: total, file: item.local))
         }
 
+        try Task.checkCancellation()
         let receipt = InstallReceipt(ref: ref, installedAt: Date())
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
@@ -109,6 +110,7 @@ struct Installer: Sendable {
         // A directory at `destination` without this installation's receipt is an interrupted or superseded earlier
         // attempt: move it out of the way in one rename, so a crash never leaves half of it looking installed.
         try fm.createDirectory(at: destination.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Task.checkCancellation()
         if fm.fileExists(atPath: destination.path) { try layout.discard(destination) }
         try fm.moveItem(at: staging, to: destination)  // rename(2): atomic on one volume
         try Self.excludeFromBackup(destination)
@@ -185,9 +187,11 @@ struct Installer: Sendable {
         let handle = try FileHandle(forReadingFrom: url)
         defer { try? handle.close() }
         var hasher = SHA256()
-        while let chunk = try handle.read(upToCount: 4 << 20), !chunk.isEmpty {
+        try FileChunks.forEach(handle, size: 4 << 20) { chunk in
+            try Task.checkCancellation()
             hasher.update(data: chunk)
         }
+        try Task.checkCancellation()
         return hasher.finalize().map { String(format: "%02x", $0) }.joined()
     }
 

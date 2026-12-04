@@ -43,11 +43,27 @@ jobs:
       - name: scripts/ci-ios.sh
         run: scripts/ci-ios.sh
 
+  forge:
+    name: Forge CPU exporter tests
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: latest-known
+          require-checksums: true
+          cache-dependency-glob: Forge/uv.lock
+      - name: scripts/ci-forge.sh
+        run: scripts/ci-forge.sh
+
   required:
     # The ruleset on main requires this check by name.
     name: CI passed
     if: ${{ always() }}
-    needs: [hermetic, ios]
+    needs: [hermetic, ios, forge]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -55,7 +71,9 @@ jobs:
         env:
           HERMETIC: ${{ needs.hermetic.result }}
           IOS: ${{ needs.ios.result }}
+          FORGE: ${{ needs.forge.result }}
         run: |
           echo "Hermetic: $HERMETIC"
           echo "iOS: $IOS"
-          [[ "$HERMETIC" == success && "$IOS" == success ]]
+          echo "Forge: $FORGE"
+          [[ "$HERMETIC" == success && "$IOS" == success && "$FORGE" == success ]]

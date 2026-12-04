@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.8 — 2026-12-04
+
+A patch release with model installation and decoder fixes, text-only Qwen3.5 exports, and expanded release checks.
+The public API matches the 0.2.7 baseline.
 
 ### Added
 
@@ -12,6 +15,20 @@
   `reference_qwen3_5.py` (a float32 transformers text reference); `Qwen35GateTests` takes text-only bundles and
   references and prints disagreements outside the near-tie rule. The 0.8B's numbers are in docs/QWEN3_5.md. No runtime
   or API change: the engine already ran both forms.
+
+### Fixed
+
+- Model installation hashes staged files in bounded memory. Cancellation during verification keeps staged bytes
+  available for retry and prevents the install from being committed. (#214)
+- Decoder snapshots can only be restored on the engine that created them, including across that engine's graph reloads. (#215)
+- Compile-cache estimates use on-disk graph sizes for local bundles without a reference inventory and report missing
+  graph data. (#217)
+
+### Development
+
+- Required CI runs the CPU-only Krea 2 metadata, Qwen3.5, and Qwen3-VL Forge checks. (#218)
+- Release gate plans preflight fixtures, report which tests ran, and fail if a required gate has no passing result. (#219)
+- The release runbook has a versioned checklist for patch and minor releases. (#220)
 
 ## 0.2.7 — 2026-11-27
 
