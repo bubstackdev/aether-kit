@@ -204,10 +204,13 @@ model re-exported, new model identities, and where 0.0.7's Krea, video and visio
 
 ```bash
 scripts/ci.sh                    # hermetic: catalog, warnings-as-errors build, public API, tests
+scripts/ci-forge.sh              # CPU exporter checks using uv and the Forge lockfile
 AETHER_GATES=1 scripts/ci.sh     # plus real-model gates (needs downloaded models and a GPU)
-docs/RELEASE.md                  # the release steps and the pre-tag checklist
 scripts/check-api.sh --update    # record an intended public-API change in api/ (after a build)
 ```
+
+For patch and minor releases, use the [release checklist](docs/RELEASE.md#release-checklist) and the
+[instructions for selecting real-model gates](docs/RELEASE.md#selected-real-model-gates).
 
 The public API is frozen since 0.1.0: the check compares every public module with `api/`, and with `"enforce": true`
 in `scripts/api-freeze.json` a breaking change, or a compatible one not recorded with `--update`, fails CI.
