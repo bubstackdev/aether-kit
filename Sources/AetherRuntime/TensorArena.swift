@@ -1,5 +1,6 @@
 import CoreAI
 import Darwin
+import Foundation
 import Metal
 
 /// Owns the storage of every ``TensorBuffer`` one model uses (DESIGN.md §6.1, §11).
@@ -103,6 +104,34 @@ public final class TensorArena {
                 scalarType: scalarType, layout: layout)
         }
         return try adopt(NDArray(descriptor: descriptor), name: name)
+    }
+
+    /// Maps contiguous file bytes into a Metal input. The buffer owns the private mapping until the last GPU use.
+    func mapTable(_ url: URL, spec: TensorSpec, byteCount: Int) throws(AetherError) -> TensorBuffer? {
+        try ensureIdle(spec.name)
+        guard let device else { return nil }
+        let page = Int(getpagesize())
+        let (rounded, overflow) = byteCount.addingReportingOverflow(page - 1)
+        guard !overflow, rounded / page * page <= device.maxBufferLength else { return nil }
+        let length = rounded / page * page
+        let fd = open(url.path, O_RDONLY | O_CLOEXEC)
+        guard fd >= 0 else { throw .runtime(underlying: POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)) }
+        defer { close(fd) }
+        var info = stat()
+        guard fstat(fd, &info) == 0 else { throw .runtime(underlying: POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)) }
+        guard info.st_mode & S_IFMT == S_IFREG, info.st_size == byteCount else {
+            throw .tensor(name: spec.name, reason: .unsupported("expected a \(byteCount)-byte table at \(url.lastPathComponent)"))
+        }
+        guard let address = mmap(nil, length, PROT_READ | PROT_WRITE, MAP_PRIVATE, fd, 0), address != MAP_FAILED else {
+            throw .runtime(underlying: POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO))
+        }
+        guard let buffer = device.makeBuffer(bytesNoCopy: address, length: length, options: .storageModeShared,
+                                             deallocator: { pointer, length in _ = munmap(pointer, length) }) else {
+            munmap(address, length)
+            return nil
+        }
+        let layout = StridedLayout(shape: spec.shape, strides: StridedLayout.rowMajorStrides(spec.shape))
+        return place(metal: buffer, name: spec.name, scalarType: spec.scalarType, layout: layout)
     }
 
     /// Allocates a token slot for the pipelined decoder: an int32 `[1, 1]` buffer in its **own small `MTLBuffer`**

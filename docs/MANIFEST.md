@@ -163,8 +163,8 @@ Not part of v1 (earlier draft names): top-level `companions` (now `assets` + `ta
 }
 ```
 
-This covers Gemma 4 PLE (`table`, storage `auto`: owned when there is memory headroom, otherwise copy-on-write
-mapped), VLM `imageEmbeds`/`deepstackEmbeds`/`rope*` (`static`, written by the image block), the RF-DETR split head and
+This covers Gemma 4 PLE (`table`, storage `auto`: copy-on-write Metal mapping with an owned-buffer fallback),
+VLM `imageEmbeds`/`deepstackEmbeds`/`rope*` (`static`, written by the image block), the RF-DETR split head and
 minicpm's `image_features` → `image_embeds` rename (`from`), colmodernvbert's `pixel_attention_mask` (`fill: ones`),
 and `embedding_table` chaining in qwen3-0.6b ios (`from: "embeddings.embeddingTable"`).
 

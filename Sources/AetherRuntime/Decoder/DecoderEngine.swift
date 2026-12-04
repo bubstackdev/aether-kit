@@ -329,6 +329,15 @@ public actor DecoderEngine: LanguageEngine {
             image = ImageConfiguration(vision: vision, image: block, preprocess: preprocess)
         }
         try SignatureValidator.validate(manifest, signatures: all)
+        var tables: [String: DecoderCore.TableInput] = [:]
+        for (role, binding) in graph.inputs(forPhase: "step") {
+            guard case .table(let name, let storage)? = binding.source else { continue }
+            guard let table = manifest.tables?[name],
+                  let url = bundle.url(of: AssetPath(asset: table.asset, path: table.file)) else {
+                throw .manifestInvalid(field: "graphs.decoder.inputs.\(role)", reason: "table '\(name)' is missing from the bundle")
+            }
+            tables[role] = try DecoderCore.TableInput(table: table, url: url, storage: storage ?? .auto)
+        }
         // The model's own memory (MemoryBudget): its Metal allocations across the loads (decoder and tower), at least
         // its files' size.
         let gpuTotal = Int64(max(0, (gpu?.currentAllocatedSize ?? 0) - gpuBefore))
@@ -347,7 +356,7 @@ public actor DecoderEngine: LanguageEngine {
         }
         try await self.init(backends: pair, graph: graph, image: image, device: device, options: options, metal: metal,
                             modelBytes: max(gpuTotal, diskBytes(url) + towerDisk), probe: probe, baseline: baseline,
-                            canaryRecord: record)
+                            canaryRecord: record, tables: tables)
         loadedModelBytes = (gpu: gpuTotal, disk: diskBytes(url) + towerDisk)
         bundleLease = lease
     }
@@ -429,7 +438,8 @@ public actor DecoderEngine: LanguageEngine {
     private init(
         backends: sending Backends, graph: Manifest.Graph, image: ImageConfiguration?, device: Device, options: Options,
         metal: (any MTLDevice)?, modelBytes: Int64, probe: GPUMemoryProbe, baseline: Int64?,
-        levelProbe: @escaping @Sendable () -> Int64 = DecoderEngine.metalAllocatedBytes, canaryRecord: URL? = nil
+        levelProbe: @escaping @Sendable () -> Int64 = DecoderEngine.metalAllocatedBytes, canaryRecord: URL? = nil,
+        tables: [String: DecoderCore.TableInput] = [:]
     ) async throws(AetherError) {
         // The level before the graphs loaded: the bundle init reads it before its loads; otherwise it is now.
         let memoryBaseline = baseline ?? probe.allocatedBytes()
@@ -467,7 +477,8 @@ public actor DecoderEngine: LanguageEngine {
         }
         // The larger of what load measured (the files, or the Metal delta across the loads) and the declared figure.
         sizing.modelBytes = max(modelBytes, declared ?? 0)
-        // The static inputs (image rows, rotary inputs) and the tower's buffers.
+        // Static tables, image and rotary inputs, and the tower's buffers.
+        sizing.fixedBytes += tables.values.reduce(Int64(0)) { $0 + Int64($1.byteCount) }
         for (_, binding) in graph.inputs(forPhase: "step") where binding.isStatic && binding.source == nil {
             if let spec = step.signature.input(binding.name), let width = spec.scalarType.byteWidth {
                 sizing.fixedBytes += Int64(spec.shape.map { max($0, 1) }.reduce(1, *) * width)
@@ -485,7 +496,7 @@ public actor DecoderEngine: LanguageEngine {
         let core = try DecoderCore(
             step: step, prefill: prefill, graph: graph, arena: arena, kernels: kernels, capacityLimit: maxCapacity,
             initialCapacity: initial, prefillWidth: prefillWidth, racingHandoff: options.racingTokenHandoff,
-            staleHandoff: options.staleTokenHandoff)
+            staleHandoff: options.staleTokenHandoff, tables: tables)
         self.core = core
         reloadBudgetBytes = try Self.reloadBudget(
             requested: options.reloadBudgetBytes, canReload: backends.reloader != nil, step: step,

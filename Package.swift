@@ -51,6 +51,7 @@ let package = Package(
                 "AetherHost", "AetherRuntime", "AetherCore",
                 .product(name: "Tokenizers", package: "swift-transformers"),
             ],
+            resources: [.copy("Resources/gemma4-chat-template.jinja")],
             swiftSettings: common
         ),
         // The FoundationModels `LanguageModel` bridge (M3), on the Generator. Links FoundationModels.
