@@ -74,6 +74,7 @@ final class DecoderCore {
     /// Diagnostics: where the argmax writes instead of the next slot (a stale hand-off), when set.
     let scratchSlot: TensorBuffer?
 
+    private let snapshotOwner = UUID()
     private(set) var states: StateSet
     private(set) var capacity: Int
     private(set) var position = 0
@@ -536,7 +537,8 @@ final class DecoderCore {
             shape[entry.seqAxis] = position
             regions[entry.name] = shape
         }
-        return DecoderEngine.Snapshot(position: position, capacity: capacity, states: try states.snapshot(regions: regions))
+        return DecoderEngine.Snapshot(
+            owner: snapshotOwner, position: position, capacity: capacity, states: try states.snapshot(regions: regions))
     }
 
     /// Restores a snapshot. It is validated before any state is touched: a snapshot that does not fit leaves the
@@ -548,6 +550,9 @@ final class DecoderCore {
 
     /// ``restore(_:)`` itself; the caller holds `operation` or has checked it is idle.
     private func restoreStates(_ snapshot: DecoderEngine.Snapshot) throws(AetherError) {
+        guard snapshot.owner == snapshotOwner else {
+            throw .unsupportedOperation("restore of a snapshot another decoder took")
+        }
         // The allocation it carries: up to the token limit, or the static axis itself.
         let allocation = staticCapacity ? capacity : maxCapacity
         guard snapshot.position <= maxCapacity, snapshot.capacity <= allocation else {

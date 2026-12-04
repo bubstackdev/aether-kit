@@ -38,6 +38,7 @@ struct ReloadBudgetTests {
         #expect(engine.reloadBudgetBytes == 100)
         let prompt = DecoderEngineTests.prompt(40)
         _ = try await engine.prefill(Array(prompt.prefix(30)))
+        let snapshot = try await engine.snapshot()
         #expect(try await engine.reloadIfRetainedPastBudget() == false)
         probe.raise(by: 100)
         #expect(try await engine.reloadIfRetainedPastBudget() == false)  // at the budget, not past it
@@ -48,6 +49,9 @@ struct ReloadBudgetTests {
         #expect(await engine.position == 30)
         let continued = try await LanguageEngineInvariants.continueGreedy(engine, after: Array(prompt.dropFirst(30)), count: 10)
         #expect(continued.tokens == DecoderEngineTests.expectedGreedy(prompt, count: 10))
+        try await engine.restore(snapshot)
+        let restored = try await LanguageEngineInvariants.continueGreedy(engine, after: Array(prompt.dropFirst(30)), count: 10)
+        #expect(restored.tokens == continued.tokens)
         // Still past the reference after the reload (nothing here frees the fake level): it reloads again, so the
         // reference is the first call's, not the level after a reload.
         #expect(try await engine.reloadIfRetainedPastBudget() == true)

@@ -211,6 +211,7 @@ public actor DecoderEngine: LanguageEngine {
 
     /// The engine state at one position: a host copy of every state, carried as an ``EngineSnapshot``'s payload.
     struct Snapshot: Sendable {
+        let owner: UUID
         var position: Int
         var capacity: Int
         var states: StateSnapshot
@@ -813,7 +814,7 @@ public actor DecoderEngine: LanguageEngine {
         return EngineSnapshot(position: snapshot.position, byteCount: snapshot.byteCount, payload: snapshot)
     }
 
-    /// Restores a snapshot of this engine's model, validated before any state is touched. Every image that starts
+    /// Restores a snapshot this engine took, validated before any state is touched. Every image that starts
     /// before the snapshot's position must be bound as it was when the snapshot was taken (the same picture at the same
     /// place and slots): the state up to there depends on those images alone, so the images bound after it may differ
     /// (a prompt that shares the snapshot's prefix and goes on with other pictures binds them first).
