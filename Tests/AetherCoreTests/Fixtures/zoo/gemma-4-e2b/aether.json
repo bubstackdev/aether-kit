@@ -98,7 +98,7 @@
   },
   "task" : "text-generation",
   "tokenizer" : {
-    "addBos" : "renderer",
+    "addBos" : "template",
     "renderer" : "gemma4-turns",
     "source" : {
       "dir" : "main:tokenizer"
@@ -110,9 +110,10 @@
     ],
     "thinking" : {
       "close" : "<channel|>",
+      "defaultOn" : false,
       "open" : "<|channel>thought\n",
       "toggle" : {
-        "emitEmpty" : "<|channel>thought\n<channel|>"
+        "templateVar" : "enable_thinking"
       }
     },
     "turnFormat" : {

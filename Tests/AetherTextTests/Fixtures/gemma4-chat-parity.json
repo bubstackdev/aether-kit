@@ -1,0 +1,247 @@
+{
+  "upstreamRevision": "6befbaca7398925921802abd1f277b495b78b738",
+  "tokenizerSHA256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+  "cases": [
+    {
+      "name": "user/default",
+      "messages": [
+        {
+          "role": "user",
+          "content": "  Café ☕  "
+        }
+      ],
+      "thinking": null,
+      "generation": true,
+      "ids": [
+        2,
+        105,
+        2364,
+        107,
+        160319,
+        236859,
+        236743,
+        244360,
+        106,
+        107,
+        105,
+        4368,
+        107
+      ]
+    },
+    {
+      "name": "user/thinking",
+      "messages": [
+        {
+          "role": "user",
+          "content": "  Café ☕  "
+        }
+      ],
+      "thinking": true,
+      "generation": true,
+      "ids": [
+        2,
+        105,
+        9731,
+        107,
+        98,
+        107,
+        106,
+        107,
+        105,
+        2364,
+        107,
+        160319,
+        236859,
+        236743,
+        244360,
+        106,
+        107,
+        105,
+        4368,
+        107
+      ]
+    },
+    {
+      "name": "history/plain",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Be brief."
+        },
+        {
+          "role": "user",
+          "content": "  Café ☕  "
+        },
+        {
+          "role": "assistant",
+          "content": "Bonjour."
+        },
+        {
+          "role": "user",
+          "content": "Say more."
+        }
+      ],
+      "thinking": false,
+      "generation": true,
+      "ids": [
+        2,
+        105,
+        9731,
+        107,
+        3912,
+        8652,
+        236761,
+        106,
+        107,
+        105,
+        2364,
+        107,
+        160319,
+        236859,
+        236743,
+        244360,
+        106,
+        107,
+        105,
+        4368,
+        107,
+        53406,
+        236761,
+        106,
+        107,
+        105,
+        2364,
+        107,
+        37889,
+        919,
+        236761,
+        106,
+        107,
+        105,
+        4368,
+        107
+      ]
+    },
+    {
+      "name": "history/thinking",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Be brief."
+        },
+        {
+          "role": "user",
+          "content": "  Café ☕  "
+        },
+        {
+          "role": "assistant",
+          "content": "Bonjour."
+        },
+        {
+          "role": "user",
+          "content": "Say more."
+        }
+      ],
+      "thinking": true,
+      "generation": true,
+      "ids": [
+        2,
+        105,
+        9731,
+        107,
+        98,
+        107,
+        3912,
+        8652,
+        236761,
+        106,
+        107,
+        105,
+        2364,
+        107,
+        160319,
+        236859,
+        236743,
+        244360,
+        106,
+        107,
+        105,
+        4368,
+        107,
+        53406,
+        236761,
+        106,
+        107,
+        105,
+        2364,
+        107,
+        37889,
+        919,
+        236761,
+        106,
+        107,
+        105,
+        4368,
+        107
+      ]
+    },
+    {
+      "name": "history/no-generation",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Be brief."
+        },
+        {
+          "role": "user",
+          "content": "  Café ☕  "
+        },
+        {
+          "role": "assistant",
+          "content": "Bonjour."
+        },
+        {
+          "role": "user",
+          "content": "Say more."
+        }
+      ],
+      "thinking": false,
+      "generation": false,
+      "ids": [
+        2,
+        105,
+        9731,
+        107,
+        3912,
+        8652,
+        236761,
+        106,
+        107,
+        105,
+        2364,
+        107,
+        160319,
+        236859,
+        236743,
+        244360,
+        106,
+        107,
+        105,
+        4368,
+        107,
+        53406,
+        236761,
+        106,
+        107,
+        105,
+        2364,
+        107,
+        37889,
+        919,
+        236761,
+        106,
+        107
+      ]
+    }
+  ]
+}

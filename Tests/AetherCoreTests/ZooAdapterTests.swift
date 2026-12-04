@@ -75,7 +75,7 @@ struct ZooAdapterTests {
         #expect(manifest.tables?["ple"]?.sha256 == tableFile.sha256)
         #expect(manifest.tables?["ple"]?.byteCount == tableFile.size)
         #expect(manifest.tokenizer?.chatTemplate == nil && manifest.tokenizer?.renderer == "gemma4-turns")
-        #expect(manifest.tokenizer?.addBos == .renderer)
+        #expect(manifest.tokenizer?.addBos == .template)
         #expect(manifest.assets["tables"]?.subtree == "ios-frontend/gemma4_qat_gather_raw")
     }
 
@@ -103,7 +103,7 @@ struct ZooAdapterTests {
         #expect(try thinking("nanbeige4.1-3b") == .init(open: "<think>", close: "</think>", toggle: Manifest.Thinking.Toggle.none))
         #expect(try thinking("lfm2.5-1.2b") == nil)
         #expect(try thinking("gemma-3-4b-it") == nil)
-        #expect(try thinking("gemma-4-e2b")?.toggle == .emitEmpty("<|channel>thought\n<channel|>"))
+        #expect(try thinking("gemma-4-e2b")?.toggle == .templateVar("enable_thinking"))
     }
 
     @Test func staticTokenAxesBecomeStaticSequence() throws {

@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0 — 2026-12-04
+
+### Added
+
+- **Gemma 4 E2B text chat and thinking.** The cataloged decoder uses Google's pinned chat template for multi-turn
+  prompts, binds its per-layer embedding tables, and streams reasoning separately from replies. Prompt token IDs
+  match Transformers in the parity tests. The macOS chat gate covers a two-turn exchange and a thinking reply.
+  Physical iOS chat qualification remains pending for the `h18p` bundle. (#216)
+
+### Fixed
+
+- **Krea 2 base-bundle exports preserve earlier bundles.** Inherited assets use copy-on-write clones when available
+  and regular copies elsewhere. Reports and checksums are written atomically, so chaining exports keeps all
+  earlier checksums valid. (#199)
+
 ## 0.2.8 — 2026-12-04
 
 A patch release with model installation and decoder fixes, text-only Qwen3.5 exports, and expanded release checks.

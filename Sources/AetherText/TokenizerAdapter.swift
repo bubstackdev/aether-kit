@@ -69,6 +69,9 @@ public struct TokenizerAdapter: TokenDecoding {
         case .template, .never:
             // The chat template owns BOS; the runtime adds none (with `never` there is nothing to add either).
             break
+        case .renderer where block.renderer == "gemma4-turns":
+            // Previously synthesized Gemma 4 manifests delegated BOS to the family renderer.
+            break
         case .always, .renderer:
             throw AetherError.unsupportedOperation("tokenizer.addBos \(addBos) is not implemented; only template (or false)")
         }

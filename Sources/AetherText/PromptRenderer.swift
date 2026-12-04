@@ -181,6 +181,23 @@ public struct JinjaChatTemplate: PromptRenderer {
     }
 }
 
+/// The pinned Gemma 4 template for the catalog's text decoder. The template controls thinking in the system turn.
+struct Gemma4PromptRenderer: PromptRenderer {
+    let tokenizer: TokenizerAdapter
+    let template: String
+
+    func render(_ messages: [ChatMessage], options: RenderOptions) throws -> RenderedPrompt {
+        guard options.tools.isEmpty,
+              messages.allSatisfy({ $0.images.isEmpty && $0.toolCalls.isEmpty && $0.role != .tool }) else {
+            throw AetherError.unsupportedOperation("the Gemma 4 text decoder supports text chat and thinking")
+        }
+        let context: [String: any Sendable] = options.thinking.map { ["enable_thinking": $0] } ?? [:]
+        let ids = try tokenizer.applyChatTemplate(
+            messages, template: template, context: context, addGenerationPrompt: options.addGenerationPrompt)
+        return RenderedPrompt(tokens: ids, startsInThinking: false)
+    }
+}
+
 /// Renderer selection by `tokenizer.renderer` (default `jinja`).
 public enum PromptRenderers {
     /// The bundle's chat template source (`tokenizer.chatTemplate`), checked against `tokenizer.chatTemplateSha256`
@@ -209,9 +226,10 @@ public enum PromptRenderers {
             return JinjaChatTemplate(tokenizer: tokenizer, template: try chatTemplate(manifest: manifest, bundle: bundle),
                                      thinking: block.thinking)
         case "gemma4-turns":
-            // TODO(M3): Gemma 4 has no Jinja template; a turn renderer over `tokenizer.turnFormat`
-            // (`<|turn>`/`<turn|>`, role `model`) needs an HF reference to gate against first.
-            throw AetherError.unsupportedOperation("the gemma4-turns renderer is not implemented yet")
+            guard let url = Bundle.module.url(forResource: "gemma4-chat-template", withExtension: "jinja") else {
+                throw AetherError.unsupportedOperation("the Gemma 4 chat template is missing from AetherText")
+            }
+            return Gemma4PromptRenderer(tokenizer: tokenizer, template: try String(contentsOf: url, encoding: .utf8))
         case let other:
             throw AetherError.unsupportedOperation("prompt renderer '\(other)' is not implemented")
         }

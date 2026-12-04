@@ -41,9 +41,32 @@ final class DecoderCore {
         var seqAxis: Int
     }
 
+    struct TableInput {
+        let table: Manifest.Table
+        let url: URL
+        let storage: Manifest.Source.Storage
+        let byteCount: Int
+
+        init(table: Manifest.Table, url: URL, storage: Manifest.Source.Storage) throws(AetherError) {
+            guard var bytes = table.dtype.byteWidth, !table.shape.isEmpty else {
+                throw .manifestInvalid(field: "tables", reason: "invalid type or shape for '\(table.file)'")
+            }
+            for dimension in table.shape {
+                let (size, overflow) = bytes.multipliedReportingOverflow(by: dimension)
+                guard dimension > 0, !overflow else {
+                    throw .manifestInvalid(field: "tables", reason: "invalid byte count for '\(table.file)'")
+                }
+                bytes = size
+            }
+            self.table = table
+            self.url = url
+            self.storage = storage
+            byteCount = bytes
+        }
+    }
+
     let roles: Roles
-    /// `binding: static` inputs without a `source` (a VLM's image rows and rotary inputs): role → (input name, its one
-    /// buffer at the descriptor's static shape), bound whole on every call. Their owner writes them while idle.
+    /// Static inputs by role. Tables load once, and VLM image inputs are updated while the decoder is idle.
     let statics: [String: (name: String, buffer: TensorBuffer)]
     /// Token ids past the head's rows that the graph takes (`inputEncodings.tokens.extensionIds`: image tokens).
     let extensionIds: Range<Int>
@@ -99,10 +122,37 @@ final class DecoderCore {
 
     static let ring = 8
 
+    static func loadTable(
+        _ input: TableInput, spec: TensorSpec, graph: any GraphBackend, arena: TensorArena
+    ) throws(AetherError) -> TensorBuffer {
+        guard spec.scalarType == input.table.dtype, spec.shape == input.table.shape else {
+            throw .manifestMismatch(field: "graphs.decoder.inputs.\(spec.name)", expected: spec.summary,
+                                    found: "\(input.table.dtype) \(input.table.shape)")
+        }
+        if input.storage != .owned, let mapped = try arena.mapTable(input.url, spec: spec, byteCount: input.byteCount) {
+            return mapped
+        }
+        guard input.storage != .mapped else {
+            throw .unsupportedOperation("could not map decoder table '\(input.table.file)' into Metal storage")
+        }
+        let data: Data
+        do { data = try Data(contentsOf: input.url, options: .alwaysMapped) } catch { throw .runtime(underlying: error) }
+        guard data.count == input.byteCount else {
+            throw .tensor(name: spec.name, reason: .unsupported("expected \(input.byteCount) table bytes, found \(data.count)"))
+        }
+        let buffer = try graph.makeBuffer(for: spec.name, role: .input, dimensions: [], in: arena)
+        guard buffer.isContiguous else {
+            throw .tensor(name: spec.name, reason: .unsupported("decoder tables require contiguous storage"))
+        }
+        do { try data.withUnsafeBytes { try buffer.writeBytes($0) } }
+        catch let error as AetherError { throw error } catch { throw .runtime(underlying: error) }
+        return buffer
+    }
+
     init(
         step stepGraph: any GraphBackend, prefill prefillGraph: (any GraphBackend)?, graph: Manifest.Graph,
         arena: TensorArena, kernels: GreedyKernels?, capacityLimit: Int, initialCapacity: Int, prefillWidth: Int? = nil,
-        racingHandoff: Bool = false, staleHandoff: Bool = false
+        racingHandoff: Bool = false, staleHandoff: Bool = false, tables: [String: TableInput] = [:]
     ) throws(AetherError) {
         let prefix = "graphs.decoder"
         let inputs = graph.inputs(forPhase: "step")
@@ -112,18 +162,24 @@ final class DecoderCore {
             throw .manifestInvalid(field: "\(prefix).inputs", reason: "decoder-lm@1 needs tokens, positions and logits roles")
         }
         let extras = inputs.filter { $0.key != "tokens" && $0.key != "positions" }
-        if let sourced = extras.keys.sorted().first(where: { !extras[$0]!.isStatic || extras[$0]!.source != nil }) {
-            throw .unsupportedOperation("input role '\(sourced)' (static tables and fills) is not implemented by the DecoderEngine")
-        }
         roles = Roles(tokens: tokens, positions: positionsName, logits: logitsName)
         let signature = stepGraph.signature
         var statics: [String: (name: String, buffer: TensorBuffer)] = [:]
         for (role, binding) in extras.sorted(by: { $0.key < $1.key }) {
-            guard let spec = signature.input(binding.name), !spec.isDynamic else {
+            guard binding.isStatic, let spec = signature.input(binding.name), !spec.isDynamic else {
                 throw .manifestMismatch(field: "\(prefix).inputs.\(role)", expected: "a static input '\(binding.name)' with a fully static shape",
                                         found: "\(signature.input(binding.name)?.summary ?? "no such input")")
             }
-            statics[role] = (binding.name, try stepGraph.makeBuffer(for: binding.name, role: .input, dimensions: [], in: arena))
+            let buffer: TensorBuffer
+            if let input = tables[role] {
+                buffer = try Self.loadTable(input, spec: spec, graph: stepGraph, arena: arena)
+            } else {
+                guard binding.source == nil else {
+                    throw .unsupportedOperation("decoder input role '\(role)' requires a static table from an installed bundle")
+                }
+                buffer = try stepGraph.makeBuffer(for: binding.name, role: .input, dimensions: [], in: arena)
+            }
+            statics[role] = (binding.name, buffer)
         }
         self.statics = statics
         let ext = graph.inputEncodings?["tokens"]?.extensionIds

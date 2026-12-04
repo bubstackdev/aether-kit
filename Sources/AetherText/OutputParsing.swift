@@ -69,10 +69,15 @@ struct TokenText {
     private var held = ""
 
     init(decoder: any TokenDecoding, keepSpecial: Set<String> = []) {
+        let keep = Set(keepSpecial.flatMap { tag -> [Int32] in
+            if let id = decoder.tokenID(tag) { return [id] }
+            // Some tags span several tokens, including the special token that opens Gemma 4's thought header.
+            return (decoder as? TokenizerAdapter)?.encode(tag, addSpecialTokens: false).filter { decoder.isSpecial($0) } ?? []
+        })
         if let bytes = decoder.tokenBytes {
-            source = .bytes(bytes, keep: Set(keepSpecial.compactMap { decoder.tokenID($0) }.map(Int.init)))
+            source = .bytes(bytes, keep: Set(keep.map(Int.init)))
         } else {
-            source = .decoder(decoder, IncrementalDetokenizer(), keep: Set(keepSpecial.compactMap { decoder.tokenID($0) }))
+            source = .decoder(decoder, IncrementalDetokenizer(), keep: keep)
         }
     }
 

@@ -3,7 +3,7 @@
 On-device models for Apple silicon, built directly on Apple's Core AI framework. Requires macOS 27 / iOS 27, Xcode 27.2
 and Swift 6.4.
 
-**Status: 0.2.8, released 2026-12-04** ([CHANGELOG](CHANGELOG.md)); 0.1.0 was released
+**Status: 0.3.0, released 2026-12-04** ([CHANGELOG](CHANGELOG.md)); 0.1.0 was released
 2026-11-07. This is a from-scratch re-architecture of
 AetherKit 0.0.x, which lives on at the `0.0.7` tag and the `legacy/0.0.x` branch (see
 [Migrating from 0.0.x](#migrating-from-00x)). Start with
@@ -42,7 +42,8 @@ AetherKit 0.0.x, which lives on at the `0.0.7` tag and the `legacy/0.0.x` branch
 | `rf-detr-seg-nano` | `detector-detr@1` | ✓ | ✓ | Apache-2.0 |
 | `clip-vit-b32` | `clip-joint@1` | ✓ | ✓ | MIT. OpenAI's model card scopes CLIP to research use: deployed use untested, surveillance and face recognition out of scope (guidance, not a license term) |
 | `embeddinggemma-300m` | `text-embedder@1` | ✓ | ✓ | Gemma Terms of Use and the Gemma Prohibited Use Policy, passed on to your users. A gated Hugging Face repo with automatic approval (accept the terms, then install with a token) |
-| the language models: `qwen3-0.6b`, `qwen3.5-0.8b`, `gemma-3-4b-it`, `gemma-4-e2b`, `minicpm5-1b`, `lfm2.5-1.2b`, `granite-4.0-h-1b`, `nemotron-3-nano-4b`, `nanbeige4.1-3b`, `youtu-llm-2b`, `mistral-7b-v0.3` | `decoder-lm@1` | ✓ | ✓ except `gemma-3-4b-it` and `mistral-7b-v0.3` (`nemotron-3-nano-4b` and `gemma-4-e2b` only on `h18p` iPhones: per-architecture AOT bundles) | per model (Apache-2.0, Gemma terms, or the publisher's own); see its catalog entry |
+| the language models: `qwen3-0.6b`, `qwen3.5-0.8b`, `gemma-3-4b-it`, `minicpm5-1b`, `lfm2.5-1.2b`, `granite-4.0-h-1b`, `nemotron-3-nano-4b`, `nanbeige4.1-3b`, `youtu-llm-2b`, `mistral-7b-v0.3` | `decoder-lm@1` | ✓ | ✓ except `gemma-3-4b-it` and `mistral-7b-v0.3` (`nemotron-3-nano-4b` only on `h18p` iPhones: per-architecture AOT bundle) | per model (Apache-2.0, Gemma terms, or the publisher's own); see its catalog entry |
+| `gemma-4-e2b` | `decoder-lm@1` | Text chat and thinking | `h18p` catalog bundle, chat qualification pending | Apache-2.0 |
 | none: Qwen3 dense decoders (`Forge/qwen3`), Qwen3-VL (`Forge/qwen3vl`) and Qwen3.5 / Qwen3.6 (`Forge/qwen3_5`), locally exported bundles | `decoder-lm@1`, `vlm-static-inject@1` | ✓ (qualified model bytes for the pinned 4B writer and describer exports on `h17c`) | not device-gated | the checkpoint's own (Apache-2.0 for Qwen3, Qwen3-VL, Qwen3.5 and Qwen3.6); a local export carries it |
 | none: MiniMax H3, a locally exported bundle | `minimax-h3@1` | ✓ | refused | MiniMax H3 Community License: **no rights in the EU, UK, South Korea or USA**; "MiniMax H3" shown in commercial products. Not in the catalog and not publicly hosted |
 
@@ -56,7 +57,7 @@ before you ship a model.
 ## Quick start
 
 ```swift
-.package(url: "https://github.com/bubstackdev/aether-kit.git", from: "0.2.8")
+.package(url: "https://github.com/bubstackdev/aether-kit.git", from: "0.3.0")
 ```
 
 A one-call `ChatSession(catalog:)` arrives with `ModelHost` in M6. Today, a session is built from an installed bundle:
@@ -69,6 +70,9 @@ A one-call `ChatSession(catalog:)` arrives with `ModelHost` in M6. Today, a sess
 
 [`Tests/AetherTextTests/TextGateTests.swift`](Tests/AetherTextTests/TextGateTests.swift) is the complete, gate-verified
 flow.
+
+Gemma 4 E2B supports multi-turn text chat. Set `GenerationParameters.thinking` to `true` to receive reasoning
+in separate `.thinking` events. Its catalog entry exposes text and reasoning capabilities.
 
 Image, speech and vision bundles carry their manifest (`.aether/aether.json`), so they load directly once installed:
 

@@ -95,13 +95,6 @@ struct TokenizerParityTests {
         let q35Renderer = try PromptRenderers.make(manifest: q35, bundle: try Lab.bundle("qwen3.5-0.8b"), tokenizer: q35Tokenizer)
         #expect(try q35Renderer.render([.user("Hi")], options: RenderOptions(thinking: true)).startsInThinking)
     }
-
-    /// Gemma 4 (`renderer: gemma4-turns`, `addBos: renderer`) is refused until its renderer exists.
-    @Test func gemma4RendererIsNotImplementedYet() async throws {
-        let manifest = try Lab.manifest("gemma-4-e2b")
-        #expect(manifest.tokenizer?.addBos == .renderer)
-        await #expect(throws: AetherError.self) { _ = try await TokenizerAdapter(bundle: try Lab.bundle("gemma-4-e2b"), manifest: manifest) }
-    }
 }
 
 /// `lab/models` beside the repo: the first found walking up from `file`, so the gates find it from a worktree under

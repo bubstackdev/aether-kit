@@ -60,6 +60,12 @@ the exported bundle is a Model Derivative carrying the Gemma Terms of Use, the
 Gemma Prohibited Use Policy (whose restrictions must be passed on to users),
 a modification notice and this NOTICE line.
 
+Google DeepMind Gemma 4 E2B instruction-tuned QAT, Apache License 2.0.
+Sources/AetherText/Resources/gemma4-chat-template.jinja is the original chat
+template from google/gemma-4-E2B-it-qat-q4_0-unquantized, revision
+6befbaca7398925921802abd1f277b495b78b738, SHA-256
+0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5.
+
 RF-DETR (https://github.com/roboflow/rf-detr, 1.12.0, commit
 639eac4555ceb89ef399ccda3fde716bbcfe34cb), Apache License 2.0, copyright (c)
 2025 Roboflow; it includes code derived from LW-DETR (Baidu), Conditional DETR
