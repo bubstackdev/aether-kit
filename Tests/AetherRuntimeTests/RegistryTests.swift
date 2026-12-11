@@ -96,7 +96,7 @@ struct RegistryTests {
     }
 
     @Test func aLocalBundleNeedsAManifest() async throws {
-        try await withTemporaryDirectory { root in
+        _ = try await withTemporaryDirectory { root in
             #expect(throws: AetherError.self) { _ = try InstalledBundle.local(url: root) }
         }
     }
