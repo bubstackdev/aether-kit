@@ -4,8 +4,8 @@ public import Foundation
 ///
 /// A bundle a ``ModelStore`` returns remembers the store's root, so whatever loads it can take a reader lease
 /// (``readLease()``) without being handed the store: the pipelines hold one from creation until `unload()` or deinit,
-/// and ``ModelStore/remove(_:)`` refuses meanwhile. A bundle made with ``init(ref:url:isStale:)`` (a model on disk,
-/// outside any store) has no lease to take. Equality ignores where the bundle came from.
+/// and ``ModelStore/remove(_:)`` refuses meanwhile. A bundle made with ``local(url:)`` or ``init(ref:url:isStale:)`` (a
+/// model on disk, outside any store) has no lease to take. Equality ignores where the bundle came from.
 public struct InstalledBundle: Sendable, Hashable {
     public var ref: ModelRef
     /// The revision root, `<store root>/<repo>/<revision>`.
@@ -42,6 +42,18 @@ public struct InstalledBundle: Sendable, Hashable {
     public func readLease() throws(AetherError) -> BundleReadLease? {
         guard let storeRoot else { return nil }
         return try StoreLayout(root: storeRoot).lease(self)
+    }
+
+    /// A bundle on disk outside any store, such as a Forge export: its `ref` is synthesized from the manifest at
+    /// `url` (repo `local/<id>`, revision `local`, one `main` asset at the root), and it has no reader lease to take.
+    /// Throws what ``Manifest/load(fromBundle:)`` throws when `url` holds no valid manifest.
+    public static func local(url: URL) throws(AetherError) -> InstalledBundle {
+        let manifest = try Manifest.load(fromBundle: url)
+        let repo = "local/\(manifest.id)"
+        let ref = ModelRef(
+            catalogID: manifest.id, repo: repo, revision: "local", variant: manifest.variant.platform.rawValue,
+            driver: manifest.driver, assets: [.init(name: "main", repo: repo, revision: "local", subtree: "", files: [])])
+        return InstalledBundle(ref: ref, url: url, isStale: false)
     }
 
     public var catalogID: String { ref.catalogID }
