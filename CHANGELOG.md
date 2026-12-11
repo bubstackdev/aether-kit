@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **One loading path per model.** `LoadOptions.init` defaults every parameter (`device: .current`, `.default` cache
+  policy and cache), so `LoadOptions()` and `LoadOptions(device:)` replace the spelled-out form. New
+  `InstalledBundle.local(url:)` makes a bundle from a model on disk (an H3 or Forge export) from its manifest, without
+  a hand-built `ModelRef`. The README loads every family through its `Registry`; the pipelines' initialisers remain as
+  the low-level path. API-additive: no frozen declaration changes. (#224)
+
 ## 0.3.0 — 2026-12-04
 
 ### Added

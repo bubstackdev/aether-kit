@@ -31185,18 +31185,21 @@
         "usr": "s:13AetherRuntime11LoadOptionsV"
        },
        {
+        "hasDefaultArg": true,
         "kind": "TypeNominal",
         "name": "Device",
         "printedName": "AetherCore.Device",
         "usr": "s:10AetherCore6DeviceV"
        },
        {
+        "hasDefaultArg": true,
         "kind": "TypeNominal",
         "name": "CachePolicy",
         "printedName": "AetherRuntime.GraphOptions.CachePolicy",
         "usr": "s:13AetherRuntime12GraphOptionsV11CachePolicyO"
        },
        {
+        "hasDefaultArg": true,
         "kind": "TypeNominal",
         "name": "Cache",
         "printedName": "AetherRuntime.GraphOptions.Cache",

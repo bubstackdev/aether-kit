@@ -121121,6 +121121,32 @@
       "usr": "s:10AetherCore15InstalledBundleV9readLeaseAA0d4ReadF0CSgyAA0A5ErrorOYKF"
      },
      {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "InstalledBundle",
+        "printedName": "AetherCore.InstalledBundle",
+        "usr": "s:10AetherCore15InstalledBundleV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "URL",
+        "printedName": "Foundation.URL",
+        "usr": "s:10Foundation3URLV"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s10AetherCore15InstalledBundleV5local3urlAC10Foundation3URLV_tAA0A5ErrorOYKFZ",
+      "moduleName": "AetherCore",
+      "name": "local",
+      "printedName": "local(url:)",
+      "static": true,
+      "throwing": true,
+      "usr": "s:10AetherCore15InstalledBundleV5local3urlAC10Foundation3URLV_tAA0A5ErrorOYKFZ"
+     },
+     {
       "accessors": [
        {
         "accessorKind": "get",

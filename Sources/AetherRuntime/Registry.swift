@@ -1,4 +1,7 @@
 /// Options every driver load receives.
+///
+/// Every parameter has a default, so `LoadOptions()` loads for this device with Core AI's default caches, and
+/// `LoadOptions(device: phone)` targets another device.
 public struct LoadOptions: Sendable, Hashable {
     public var device: Device
     public var cachePolicy: GraphOptions.CachePolicy
@@ -7,7 +10,7 @@ public struct LoadOptions: Sendable, Hashable {
     public var decoder: DecoderEngine.Options
 
     public init(
-        device: Device, cachePolicy: GraphOptions.CachePolicy, cache: GraphOptions.Cache,
+        device: Device = .current, cachePolicy: GraphOptions.CachePolicy = .default, cache: GraphOptions.Cache = .default,
         decoder: DecoderEngine.Options = DecoderEngine.Options()
     ) {
         self.device = device
@@ -29,6 +32,11 @@ public protocol ModelDriver: Sendable {
 }
 
 /// The set of drivers a build can load (DESIGN.md §1.3, §6.3).
+///
+/// This is the main way to load a model: each task module exposes its registry (`Registry.image`, `.vision`,
+/// `.speech`, `.video`, `.embeddings`, `.text`), and `load(_:as:options:)` returns the driver's loaded model, from which
+/// the family's accessor (`pipeline()`, `detector()`, `session()`, …) makes the object you call. The pipelines' own
+/// initialisers (`LatentDiffusionPipeline(bundle:manifest:device:)` and the like) are the low-level path.
 ///
 /// Open registration without global state: a registry is an immutable value. Each task module exposes the drivers
 /// it links, and the host composes them (`Registry([...]).merging(…)`), so adding a family never edits a central

@@ -110,11 +110,7 @@ enum Gate {
     static func availableMB() -> Double { Double(os_proc_available_memory()) / 1_048_576 }
 
     static func localBundle(_ url: URL) throws -> InstalledBundle {
-        let manifest = try Manifest.load(fromBundle: url)
-        let ref = ModelRef(
-            catalogID: manifest.id, repo: "local/\(manifest.id)", revision: "local", variant: manifest.variant.platform.rawValue,
-            driver: manifest.driver, assets: [.init(name: "main", repo: "local/\(manifest.id)", revision: "local", subtree: "", files: [])])
-        return InstalledBundle(ref: ref, url: url, isStale: false)
+        try InstalledBundle.local(url: url)
     }
 
     static func writeF32(_ values: [Float], _ name: String) {

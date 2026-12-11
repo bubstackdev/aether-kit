@@ -74,7 +74,12 @@ flow.
 Gemma 4 E2B supports multi-turn text chat. Set `GenerationParameters.thinking` to `true` to receive reasoning
 in separate `.thinking` events. Its catalog entry exposes text and reasoning capabilities.
 
-Image, speech and vision bundles carry their manifest (`.aether/aether.json`), so they load directly once installed:
+Image, speech, vision and embedding bundles carry their manifest (`.aether/aether.json`), so they load directly once
+installed. Every family loads the same way: its task module's `Registry` (`.image`, `.vision`, `.speech`, `.video`,
+`.embeddings`) loads the bundle with the family's driver, and an accessor (`pipeline()`, `session()`, `detector()`, …)
+returns the object you call. `LoadOptions()` loads for this device with the default caches; pass `device:` to target
+another. The pipelines' own initialisers (`LatentDiffusionPipeline(bundle:manifest:device:)` and the like) remain as
+the low-level path.
 
 ```swift
 import AetherCore
@@ -90,7 +95,7 @@ let store = ModelStore(root: try ModelStore.defaultRoot())
 
 // SD-Turbo (macOS and iOS)
 let turbo = try await store.install("sd-turbo", for: device)
-let sd = try LatentDiffusionPipeline(bundle: turbo, manifest: try Manifest.load(fromBundle: turbo.url), device: device)
+let sd = try await Registry.image.load(turbo, as: LatentDiffusionDriver.self, options: LoadOptions(device: device)).pipeline()
 let image = try await sd.generate(ImageRequest(prompt: "a lighthouse at dusk", seed: 7, steps: 4))
 let png = try image.pngData()            // or image.cgImage()
 
@@ -100,8 +105,7 @@ struct MyFilter: ContentFilter {
     func review(image: GeneratedImage, prompt: String) async throws -> ContentVerdict { .allow }
 }
 let kreaBundle = try await store.install("krea-2-turbo", for: device)
-let krea = try await Registry.image.load(
-    kreaBundle, as: Krea2Driver.self, options: LoadOptions(device: device, cachePolicy: .default, cache: .default))
+let krea = try await Registry.image.load(kreaBundle, as: Krea2Driver.self, options: LoadOptions(device: device))
 let kreaImage = try await krea.pipeline(filter: MyFilter()).generate(ImageRequest(prompt: "a fox in a birch forest"))
 
 // Kokoro (macOS and iOS): text-to-phoneme is yours (no GPL G2P ships).
@@ -109,35 +113,35 @@ struct MyPhonemizer: SpeechPhonemizer {
     func phonemize(_ text: String, language: KokoroVoice.Language) async throws -> [String] { /* your G2P */ [] }
 }
 let kokoroBundle = try await store.install("kokoro-82m", for: device)
-let speech = try KokoroSpeechSession(
-    bundle: kokoroBundle, manifest: try Manifest.load(fromBundle: kokoroBundle.url), device: device)
+let speech = try await Registry.speech.load(
+    kokoroBundle, as: KokoroDriver.self, options: LoadOptions(device: device)).session()
 let segments = try await speech.synthesize(text: "Hello there.", phonemizer: MyPhonemizer(), SpeechRequest(voice: .afHeart))
 let wav = try segments[0].audio.wavData()
 
 // Depth Anything 3 small (macOS and iOS): relative depth, larger is farther, at the source image's size.
 let depthBundle = try await store.install("depth-anything-3-small", for: device)
 let depth = try await Registry.vision.load(
-    depthBundle, as: DepthEstimatorDriver.self, options: LoadOptions(device: device, cachePolicy: .default, cache: .default))
+    depthBundle, as: DepthEstimatorDriver.self, options: LoadOptions(device: device))
 let map = try await depth.estimator().estimate(ImageInput(contentsOf: URL(filePath: "/path/to/photo.jpg")))   // map.values, map.confidence
 
 // YOLOX-S (macOS and iOS): COCO objects, boxes normalized in the source image.
 let yoloxBundle = try await store.install("yolox-s", for: device)
 let yolox = try await Registry.vision.load(
-    yoloxBundle, as: DenseDetectorDriver.self, options: LoadOptions(device: device, cachePolicy: .default, cache: .default))
+    yoloxBundle, as: DenseDetectorDriver.self, options: LoadOptions(device: device))
 let objects = try await yolox.detector().detect(ImageInput(contentsOf: URL(filePath: "/path/to/photo.jpg")),
                                                 DetectionRequest(scoreThreshold: 0.4))   // [Detection]: label, score, box
 
 // RF-DETR seg-nano (macOS and iOS): COCO objects with instance masks at the photo's size (rf-detr-nano: boxes only).
 let segBundle = try await store.install("rf-detr-seg-nano", for: device)
 let seg = try await Registry.vision.load(
-    segBundle, as: DetrDetectorDriver.self, options: LoadOptions(device: device, cachePolicy: .default, cache: .default))
+    segBundle, as: DetrDetectorDriver.self, options: LoadOptions(device: device))
 let instances = try await seg.detector().detect(ImageInput(contentsOf: URL(filePath: "/path/to/photo.jpg")))
 let alpha = instances.first?.mask?.alpha()   // DetectionMask: bounds, bits, foreground, alpha()
 
 // CLIP ViT-B/32 (macOS and iOS): image and text embeddings in one space, and zero-shot labels.
 let clipBundle = try await store.install("clip-vit-b32", for: device)
 let clip = try await Registry.vision.load(
-    clipBundle, as: ImageTextEncoderDriver.self, options: LoadOptions(device: device, cachePolicy: .default, cache: .default)).encoder()
+    clipBundle, as: ImageTextEncoderDriver.self, options: LoadOptions(device: device)).encoder()
 let photo = ImageInput(contentsOf: URL(filePath: "/path/to/photo.jpg"))
 let scores = try await clip.classify(photo, labels: ["cat", "dog"])   // [LabelScore], template "a photo of a {}."
 let similarity = try await clip.embed(image: photo).similarity(clip.embed(texts: ["a cat on a sofa"])[0])
@@ -145,7 +149,7 @@ let similarity = try await clip.embed(image: photo).similarity(clip.embed(texts:
 // Its repo is gated: accept the Gemma terms on Hugging Face and give the store a token (see below).
 let gemmaBundle = try await store.install("embeddinggemma-300m", for: device)
 let embedder = try await Registry.embeddings.load(
-    gemmaBundle, as: TextEmbedderDriver.self, options: LoadOptions(device: device, cachePolicy: .default, cache: .default)
+    gemmaBundle, as: TextEmbedderDriver.self, options: LoadOptions(device: device)
 ).embedder()
 let query = try await embedder.embed("Which planet is known as the Red Planet?", role: .query)
 let documents = try await embedder.embed(["Mars is often called the Red Planet.", "Bread goes stale."], role: .document)
@@ -153,21 +157,17 @@ let best = documents.indices.max { query.similarity(documents[$0]) < query.simil
 ```
 
 MiniMax H3 (macOS) has no catalog entry: its license grants no rights in the EU, UK, South Korea or USA, and its
-bundle is not hosted. Export it yourself with `Forge/h3/` where the license allows, then load it from disk:
+bundle is not hosted. Export it yourself with `Forge/h3/` where the license allows, then load it from disk with
+`InstalledBundle.local(url:)`, which reads the bundle's manifest instead of a catalog entry:
 
 ```swift
 import AetherCore
+import AetherRuntime
 import AetherVideo
 import Foundation
 
-let device = Device.current
-let url = URL(filePath: "/path/to/minimax-h3/bundle")      // your Forge/h3 export
-let manifest = try Manifest.load(fromBundle: url)
-let local = ModelRef(
-    catalogID: manifest.id, repo: "local/\(manifest.id)", revision: "local", variant: "macos", driver: manifest.driver,
-    assets: [.init(name: "main", repo: "local/\(manifest.id)", revision: "local", subtree: "", files: [])])
-let h3 = try await MiniMaxH3Pipeline(
-    bundle: InstalledBundle(ref: local, url: url, isStale: false), manifest: manifest, device: device)
+let h3Bundle = try InstalledBundle.local(url: URL(filePath: "/path/to/minimax-h3/bundle"))   // your Forge/h3 export
+let h3 = try await Registry.video.load(h3Bundle, as: MiniMaxH3Driver.self, options: LoadOptions()).pipeline()
 let clip = try await h3.generate(VideoRequest(prompt: "waves on a pebble beach at dawn", seed: 3))
 // clip.frames: 124 RGB8 frames at 24 fps; clip.audio: the 32 kHz stereo soundtrack (`wavData()`)
 
@@ -180,8 +180,8 @@ The image, speech and video pipelines are not managed by `ModelHost`: call `unlo
 A pipeline or engine loaded from a store's bundle holds the bundle's reader lease until `unload()` (or until it is
 released), so `store.remove(_:)` throws `inUse` meanwhile; the next request after `unload()` leases it again.
 
-`FLUX.2` works like SD-Turbo (`Flux2KleinPipeline(bundle:manifest:device:)`, which is `async`); its requests need a
-`width` and `height`. A gated repo needs a token: `ModelStore(root:headers: ModelStore.huggingFaceAuthorization(token:))`.
+`FLUX.2` works like SD-Turbo (`Registry.image.load(_:as: Flux2KleinDriver.self, options:)`, then `pipeline()`, which
+is `async`); its requests need a `width` and `height`. A gated repo needs a token: `ModelStore(root:headers: ModelStore.huggingFaceAuthorization(token:))`.
 
 Models download from pinned Hugging Face revisions when installed, and are verified file by file. Core AI isn't available
 in the iOS Simulator: run on a device or a Mac.

@@ -70,4 +70,34 @@ struct RegistryTests {
             #expect(both.supports(DetectorStub.id))
         }
     }
+
+    @Test func loadOptionsDefaultTheCaches() {
+        let phone = Device(platform: .iOS, architecture: "h18p")
+        let options = LoadOptions(device: phone)
+        #expect(options == LoadOptions(device: phone, cachePolicy: .default, cache: .default))
+        #expect(options.decoder.cachePolicy == .default && options.decoder.cache == .default)
+    }
+
+    @Test func loadsALocalBundleWithoutAStoreRef() async throws {
+        try await withTemporaryDirectory { root in
+            var manifest = try Fixtures.manifest("qwen3-0.6b")
+            manifest.driver = .decoderLM
+            try manifest.write(toBundle: root)
+            let bundle = try InstalledBundle.local(url: root)
+            #expect(bundle.url == root && !bundle.isStale)
+            #expect(bundle.catalogID == manifest.id && bundle.ref.driver == .decoderLM)
+            #expect(bundle.ref.repo == "local/\(manifest.id)" && bundle.ref.revision == "local")
+            #expect(bundle.ref.variant == manifest.variant.platform.rawValue)
+            #expect(bundle.url(ofAsset: "main") == root)
+            #expect(try bundle.readLease() == nil)
+            let loaded = try await Registry([EchoDriver.self]).load(bundle, as: EchoDriver.self, options: Self.options)
+            #expect(loaded == "echo:\(manifest.id)@fake9")
+        }
+    }
+
+    @Test func aLocalBundleNeedsAManifest() async throws {
+        _ = try await withTemporaryDirectory { root in
+            #expect(throws: AetherError.self) { _ = try InstalledBundle.local(url: root) }
+        }
+    }
 }
