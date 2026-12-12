@@ -122,10 +122,10 @@ struct Krea2TextMaskQualificationTests {
     }
 
     static func pipeline(_ url: URL) async throws -> Krea2Pipeline {
-        let bundle = try LatentDiffusionGateTests.localBundle(url)
+        let bundle = try InstalledBundle.local(url: url)
         let model = try await Registry.image.load(
             bundle, as: Krea2Driver.self,
-            options: LoadOptions(device: LatentDiffusionGateTests.mac, cachePolicy: .default, cache: .default))
+            options: LoadOptions(device: LatentDiffusionGateTests.mac))
         let pipeline = try await model.pipeline(filter: AllowAll())
         if let raw = environment["AETHER_KREA2_MASK_TILE"] {
             let size = try #require(Int(raw))
@@ -271,7 +271,7 @@ struct Krea2TextMaskQualificationTests {
     /// denoiser1's file: `segment` alone (load, one run at 1024² tokens), released; then both functions on one
     /// specialization (load, a `segment` run, a `segmentReferences` run). Metal after each.
     static func sharing(_ url: URL, metal: any MTLDevice) async throws -> Sharing {
-        let bundle = try LatentDiffusionGateTests.localBundle(url)
+        let bundle = try InstalledBundle.local(url: url)
         let manifest = try Manifest.load(fromBundle: bundle.url)
         let role = "denoiser1"
         let spec = try #require(manifest.graphs[role])

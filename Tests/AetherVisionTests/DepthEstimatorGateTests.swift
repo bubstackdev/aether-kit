@@ -50,15 +50,6 @@ struct DepthEstimatorGateTests {
         var source: Source
     }
 
-    /// A Forge export is laid out as an installed revision root; until it is catalogued its ref is local.
-    static func localBundle(_ url: URL) throws -> InstalledBundle {
-        let manifest = try Manifest.load(fromBundle: url)
-        let ref = ModelRef(
-            catalogID: manifest.id, repo: "local/\(manifest.id)", revision: "local", variant: manifest.variant.platform.rawValue,
-            driver: manifest.driver, assets: [.init(name: "main", repo: "local/\(manifest.id)", revision: "local", subtree: "", files: [])])
-        return InstalledBundle(ref: ref, url: url, isStale: false)
-    }
-
     static func floats(_ url: URL) throws -> [Float] {
         try Data(contentsOf: url).withUnsafeBytes { raw in
             (0..<(raw.count / 4)).map { Float(bitPattern: UInt32(littleEndian: raw.loadUnaligned(fromByteOffset: $0 * 4, as: UInt32.self))) }
@@ -114,8 +105,8 @@ struct DepthEstimatorGateTests {
     @Test func depthAnything3SmallMatchesUpstream() async throws {
         let index = try JSONDecoder().decode(Index.self, from: Data(contentsOf: Self.referenceURL.appending(path: "references.json")))
         let model = try await Registry.vision.load(
-            try Self.localBundle(Self.bundleURL), as: DepthEstimatorDriver.self,
-            options: LoadOptions(device: Self.mac, cachePolicy: .default, cache: .default))
+            try InstalledBundle.local(url: Self.bundleURL), as: DepthEstimatorDriver.self,
+            options: LoadOptions(device: Self.mac))
         let estimator = try model.estimator()
         #expect(estimator.postprocess == .init(polarity: .largerIsFarther, resizeBack: true))
         let shape = try #require(index.shapes["input"])

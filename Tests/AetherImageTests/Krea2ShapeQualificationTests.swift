@@ -95,11 +95,11 @@ struct Krea2ShapeQualificationTests {
         let seed: UInt64 = 18
         let bundleURL = Self.environment["AETHER_KREA2_SHAPES_BUNDLE"].map { URL(filePath: $0) }
             ?? LatentDiffusionGateTests.outputs.appending(path: "krea-2-turbo-realism")
-        let bundle = try LatentDiffusionGateTests.localBundle(bundleURL)
+        let bundle = try InstalledBundle.local(url: bundleURL)
         let device = LatentDiffusionGateTests.mac
         let metal = try #require(MTLCreateSystemDefaultDevice())
         let model = try await Registry.image.load(
-            bundle, as: Krea2Driver.self, options: LoadOptions(device: device, cachePolicy: .default, cache: .default))
+            bundle, as: Krea2Driver.self, options: LoadOptions(device: device))
         let pipeline = try await model.pipeline(filter: AllowAll())
 
         let prompts = Dictionary(uniqueKeysWithValues: Self.texts)

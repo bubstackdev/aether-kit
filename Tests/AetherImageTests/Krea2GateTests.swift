@@ -48,10 +48,10 @@ struct Krea2GateTests {
         let referenceURL = Self.outputs.appending(path: "references/\(bundleName)")
         let reference = try JSONDecoder().decode(Reference.self, from: Data(contentsOf: referenceURL.appending(path: "reference.json")))
         let tokens = try JSONDecoder().decode(Tokens.self, from: Data(contentsOf: referenceURL.appending(path: "tokens.json")))
-        let bundle = try LatentDiffusionGateTests.localBundle(bundleURL)
+        let bundle = try InstalledBundle.local(url: bundleURL)
         let model = try await Registry.image.load(
             bundle, as: Krea2Driver.self,
-            options: LoadOptions(device: LatentDiffusionGateTests.mac, cachePolicy: .default, cache: .default))
+            options: LoadOptions(device: LatentDiffusionGateTests.mac))
         let filter = GateFilter()
         let pipeline = try await model.pipeline(filter: filter)
         let expectedImage = try LatentDiffusionGateTests.readNPY(referenceURL.appending(path: "image.npy"))

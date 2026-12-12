@@ -56,11 +56,7 @@ struct DecoderLMExportGateTests {
 
     /// A Forge export is laid out as an installed revision root; it is not catalogued, so its ref is local.
     static func localBundle() throws -> (InstalledBundle, Manifest) {
-        let manifest = try Manifest.load(fromBundle: exportURL)
-        let ref = ModelRef(
-            catalogID: manifest.id, repo: "local/\(manifest.id)", revision: "local", variant: manifest.variant.platform.rawValue,
-            driver: manifest.driver, assets: [.init(name: "main", repo: "local/\(manifest.id)", revision: "local", subtree: "", files: [])])
-        return (InstalledBundle(ref: ref, url: exportURL, isStale: false), manifest)
+        (try InstalledBundle.local(url: exportURL), try Manifest.load(fromBundle: exportURL))
     }
 
     static func open() async throws -> Generator {

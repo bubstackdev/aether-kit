@@ -53,14 +53,6 @@ struct ObjectDetectorDetrGateTests {
         var detections: [Reference]
     }
 
-    static func localBundle(_ url: URL) throws -> InstalledBundle {
-        let manifest = try Manifest.load(fromBundle: url)
-        let ref = ModelRef(
-            catalogID: manifest.id, repo: "local/\(manifest.id)", revision: "local", variant: manifest.variant.platform.rawValue,
-            driver: manifest.driver, assets: [.init(name: "main", repo: "local/\(manifest.id)", revision: "local", subtree: "", files: [])])
-        return InstalledBundle(ref: ref, url: url, isStale: false)
-    }
-
     static func floats(_ url: URL) throws -> [Float] {
         try Data(contentsOf: url).withUnsafeBytes { raw in
             (0..<(raw.count / 4)).map { Float(bitPattern: UInt32(littleEndian: raw.loadUnaligned(fromByteOffset: $0 * 4, as: UInt32.self))) }
@@ -163,8 +155,8 @@ struct ObjectDetectorDetrGateTests {
         let referenceURL = directory.appending(path: "reference")
         let index = try JSONDecoder().decode(Index.self, from: Data(contentsOf: referenceURL.appending(path: "references.json")))
         let model = try await Registry.vision.load(
-            try Self.localBundle(directory.appending(path: "bundle")), as: DetrDetectorDriver.self,
-            options: LoadOptions(device: Self.mac, cachePolicy: .default, cache: .default))
+            try InstalledBundle.local(url: directory.appending(path: "bundle")), as: DetrDetectorDriver.self,
+            options: LoadOptions(device: Self.mac))
         let detector = try model.detector()
         guard case .detrSigmoid(let post)? = detector.manifest.postprocess else { Issue.record("not detrSigmoid"); return }
         let segmented = index.shapes["masks"] != nil

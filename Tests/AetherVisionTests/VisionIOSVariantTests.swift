@@ -30,7 +30,7 @@ struct VisionIOSVariantTests {
         return InstalledBundle(ref: ref, url: url, isStale: false)
     }
 
-    static func options() -> LoadOptions { LoadOptions(device: phone, cachePolicy: .default, cache: .default) }
+    static func options() -> LoadOptions { LoadOptions(device: phone) }
 
     /// Builds the pipeline over a loader that must not be called.
     static func pipeline(_ manifest: Manifest) throws {

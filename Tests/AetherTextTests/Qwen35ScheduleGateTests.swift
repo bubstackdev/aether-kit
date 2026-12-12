@@ -52,7 +52,7 @@ struct Qwen35ScheduleGateTests {
         let env = Qwen35ScheduleGate.env
         let chat = try JSONDecoder().decode(Chat.self, from: Data(contentsOf: URL(fileURLWithPath: env["AETHER_QWEN35_CHAT"]!)))
         let url = URL(fileURLWithPath: env["AETHER_QWEN35_BUNDLE"]!)
-        let bundle = try Qwen35GateTests.localBundle(url)
+        let bundle = try InstalledBundle.local(url: url)
         let manifest = try Manifest.load(fromBundle: url)
         let engine = try await DecoderEngine(bundle: bundle, manifest: manifest, device: .current, options: .init(canary: false))
         let generator = try await ChatSession.generator(engine: engine, bundle: bundle, manifest: manifest)
@@ -86,7 +86,7 @@ struct Qwen35ScheduleGateTests {
         let env = Qwen35ScheduleGate.env
         let chat = try JSONDecoder().decode(Chat.self, from: Data(contentsOf: URL(fileURLWithPath: env["AETHER_QWEN35_CHAT"]!)))
         let url = URL(fileURLWithPath: env["AETHER_QWEN35_BUNDLE"]!)
-        let bundle = try Qwen35GateTests.localBundle(url)
+        let bundle = try InstalledBundle.local(url: url)
         let manifest = try Manifest.load(fromBundle: url)
         let engine = try await DecoderEngine(bundle: bundle, manifest: manifest, device: .current)
         let generator = try await ChatSession.generator(engine: engine, bundle: bundle, manifest: manifest)
@@ -150,7 +150,7 @@ struct Qwen35ScheduleGateTests {
         let env = Qwen35ScheduleGate.env
         let chat = try JSONDecoder().decode(Chat.self, from: Data(contentsOf: URL(fileURLWithPath: env["AETHER_QWEN35_CHAT"]!)))
         let url = URL(fileURLWithPath: env["AETHER_QWEN35_BUNDLE"]!)
-        let bundle = try Qwen35GateTests.localBundle(url)
+        let bundle = try InstalledBundle.local(url: url)
         let manifest = try Manifest.load(fromBundle: url)
         let engine = try await DecoderEngine(bundle: bundle, manifest: manifest, device: .current)
         let generator = try await ChatSession.generator(engine: engine, bundle: bundle, manifest: manifest)

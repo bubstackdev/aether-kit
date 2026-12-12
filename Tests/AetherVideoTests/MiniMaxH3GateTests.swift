@@ -52,10 +52,7 @@ struct MiniMaxH3GateTests {
     ) async throws -> MiniMaxH3Pipeline {
         let url = export.appending(path: "bundle")
         let manifest = try Manifest.load(fromBundle: url)
-        let ref = ModelRef(
-            catalogID: manifest.id, repo: "local/\(manifest.id)", revision: "local", variant: manifest.variant.platform.rawValue,
-            driver: manifest.driver, assets: [.init(name: "main", repo: "local/\(manifest.id)", revision: "local", subtree: "", files: [])])
-        return try await MiniMaxH3Pipeline(bundle: InstalledBundle(ref: ref, url: url, isStale: false), manifest: manifest,
+        return try await MiniMaxH3Pipeline(bundle: try InstalledBundle.local(url: url), manifest: manifest,
                                            device: mac, options: .init(ledger: ledger), admissionPolicy: policy)
     }
 

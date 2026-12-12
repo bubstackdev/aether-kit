@@ -49,14 +49,6 @@ struct Qwen35GateTests {
         let steps: [Step]
     }
 
-    static func localBundle(_ url: URL) throws -> InstalledBundle {
-        let manifest = try Manifest.load(fromBundle: url)
-        let ref = ModelRef(
-            catalogID: manifest.id, repo: "local/\(manifest.id)", revision: "local", variant: manifest.variant.platform.rawValue,
-            driver: manifest.driver, assets: [.init(name: "main", repo: "local/\(manifest.id)", revision: "local", subtree: "", files: [])])
-        return InstalledBundle(ref: ref, url: url, isStale: false)
-    }
-
     /// log-softmax of one logits row.
     static func logSoftmax(_ row: ArraySlice<Float>) -> [Double] {
         let top = Double(row.max() ?? 0)
@@ -68,7 +60,7 @@ struct Qwen35GateTests {
         let reference = try JSONDecoder().decode(
             Reference.self, from: Data(contentsOf: URL(fileURLWithPath: Self.env["AETHER_QWEN35_REFERENCE"]!)))
         let bundleURL = URL(fileURLWithPath: Self.env["AETHER_QWEN35_BUNDLE"]!)
-        let bundle = try Self.localBundle(bundleURL)
+        let bundle = try InstalledBundle.local(url: bundleURL)
         let manifest = try Manifest.load(fromBundle: bundleURL)
         let metal = MTLCreateSystemDefaultDevice()
         let clock = ContinuousClock(), t0 = clock.now
@@ -164,7 +156,7 @@ struct Qwen35GateTests {
         let reference = try JSONDecoder().decode(
             Reference.self, from: Data(contentsOf: URL(fileURLWithPath: Self.env["AETHER_QWEN35_REFERENCE"]!)))
         let bundleURL = URL(fileURLWithPath: Self.env["AETHER_QWEN35_BUNDLE"]!)
-        let bundle = try Self.localBundle(bundleURL)
+        let bundle = try InstalledBundle.local(url: bundleURL)
         let manifest = try Manifest.load(fromBundle: bundleURL)
         let engine = try await DecoderEngine(bundle: bundle, manifest: manifest, device: .current,
                                              options: DecoderEngine.Options(capacity: 2048))
@@ -204,7 +196,7 @@ struct Qwen35GateTests {
         let reference = try JSONDecoder().decode(
             Reference.self, from: Data(contentsOf: URL(fileURLWithPath: Self.env["AETHER_QWEN35_REFERENCE"]!)))
         let bundleURL = URL(fileURLWithPath: Self.env["AETHER_QWEN35_BUNDLE"]!)
-        let engine = try await DecoderEngine(bundle: try Self.localBundle(bundleURL), manifest: try Manifest.load(fromBundle: bundleURL),
+        let engine = try await DecoderEngine(bundle: try InstalledBundle.local(url: bundleURL), manifest: try Manifest.load(fromBundle: bundleURL),
                                              device: .current, options: DecoderEngine.Options(capacity: 2048, canary: false))
         let text = reference.renderedTokenIDs.prefix(60).map(Int32.init).filter { $0 < 248_000 }
         var at = 0

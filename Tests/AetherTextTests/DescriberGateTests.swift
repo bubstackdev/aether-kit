@@ -66,14 +66,6 @@ struct DescriberGateTests {
 
     static func url(_ key: String) -> URL { URL(fileURLWithPath: env[key]!) }
 
-    static func localBundle(_ url: URL) throws -> InstalledBundle {
-        let manifest = try Manifest.load(fromBundle: url)
-        let ref = ModelRef(
-            catalogID: manifest.id, repo: "local/\(manifest.id)", revision: "local", variant: manifest.variant.platform.rawValue,
-            driver: manifest.driver, assets: [.init(name: "main", repo: "local/\(manifest.id)", revision: "local", subtree: "", files: [])])
-        return InstalledBundle(ref: ref, url: url, isStale: false)
-    }
-
     static func sha256(_ url: URL) throws -> String {
         SHA256.hash(data: try Data(contentsOf: url)).map { String(format: "%02x", $0) }.joined()
     }
@@ -115,7 +107,7 @@ struct DescriberGateTests {
         let (cases, reference) = try Self.load()
         let pictures = Self.url("AETHER_VLM_PICTURES")
         let bundleURL = Self.url("AETHER_VLM_BUNDLE")
-        let bundle = try Self.localBundle(bundleURL)
+        let bundle = try InstalledBundle.local(url: bundleURL)
         let manifest = try Manifest.load(fromBundle: bundleURL)
         let metal = MTLCreateSystemDefaultDevice()
         let clock = ContinuousClock(), t0 = clock.now

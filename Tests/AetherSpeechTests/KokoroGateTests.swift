@@ -40,20 +40,11 @@ struct KokoroGateTests {
         var float64_upstream: Floor
     }
 
-    /// A Forge export is laid out as an installed revision root; until it is catalogued its ref is local.
-    static func localBundle(_ url: URL) throws -> InstalledBundle {
-        let manifest = try Manifest.load(fromBundle: url)
-        let ref = ModelRef(
-            catalogID: manifest.id, repo: "local/\(manifest.id)", revision: "local", variant: manifest.variant.platform.rawValue,
-            driver: manifest.driver, assets: [.init(name: "main", repo: "local/\(manifest.id)", revision: "local", subtree: "", files: [])])
-        return InstalledBundle(ref: ref, url: url, isStale: false)
-    }
-
     @Test func kokoroMatchesUpstream() async throws {
         let index = try JSONDecoder().decode(Index.self, from: Data(contentsOf: Self.referenceURL.appending(path: "references.json")))
         let session = try await Registry.speech.load(
-            try Self.localBundle(Self.bundleURL), as: KokoroDriver.self,
-            options: LoadOptions(device: Self.mac, cachePolicy: .default, cache: .default)).session()
+            try InstalledBundle.local(url: Self.bundleURL), as: KokoroDriver.self,
+            options: LoadOptions(device: Self.mac)).session()
         #expect(session.voices.count == 54 && session.frameCap == 1024)
         for entry in index.cases {
             let directory = Self.referenceURL.appending(path: entry.name)

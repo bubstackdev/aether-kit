@@ -41,16 +41,6 @@ struct TextEmbedderGateTests {
         var tokens: Int, keptTokens: Int, truncated: Bool
     }
 
-    /// A Forge export is laid out as an installed revision root; until it is catalogued its ref is local. The
-    /// tokenizer's catalog hashes are absent, so the adapter reads its files unverified.
-    static func localBundle(_ url: URL) throws -> InstalledBundle {
-        let manifest = try Manifest.load(fromBundle: url)
-        let ref = ModelRef(
-            catalogID: manifest.id, repo: "local/\(manifest.id)", revision: "local", variant: manifest.variant.platform.rawValue,
-            driver: manifest.driver, assets: [.init(name: "main", repo: "local/\(manifest.id)", revision: "local", subtree: "", files: [])])
-        return InstalledBundle(ref: ref, url: url, isStale: false)
-    }
-
     static func load<T: BitwiseCopyable>(_ url: URL, as: T.Type) throws -> [T] {
         try Data(contentsOf: url).withUnsafeBytes { raw in
             (0..<(raw.count / MemoryLayout<T>.size)).map { raw.loadUnaligned(fromByteOffset: $0 * MemoryLayout<T>.size, as: T.self) }
@@ -59,9 +49,10 @@ struct TextEmbedderGateTests {
 
     @Test func embeddingGemma300mMatchesUpstream() async throws {
         let index = try JSONDecoder().decode(Index.self, from: Data(contentsOf: Self.referenceURL.appending(path: "references.json")))
+        // A local bundle has no catalog hashes for the tokenizer, so the adapter reads its files unverified.
         let model = try await Registry.embeddings.load(
-            try Self.localBundle(Self.bundleURL), as: TextEmbedderDriver.self,
-            options: LoadOptions(device: Self.mac, cachePolicy: .default, cache: .default))
+            try InstalledBundle.local(url: Self.bundleURL), as: TextEmbedderDriver.self,
+            options: LoadOptions(device: Self.mac))
         let embedder = try await model.embedder()
         #expect(embedder.postprocess == .init(normalized: .inGraph, pooling: .inGraph, similarity: .cosine))
         #expect(embedder.sequenceLength == 256)

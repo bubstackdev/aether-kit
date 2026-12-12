@@ -16,7 +16,7 @@ enum DetectorStub: ModelDriver {
 
 @Suite("Registry")
 struct RegistryTests {
-    static let options = LoadOptions(device: Device(platform: .macOS, architecture: "fake9"), cachePolicy: .default, cache: .default)
+    static let options = LoadOptions(device: Device(platform: .macOS, architecture: "fake9"))
 
     static func bundle(in root: URL, driver: DriverID) throws -> InstalledBundle {
         var manifest = try Fixtures.manifest("qwen3-0.6b")

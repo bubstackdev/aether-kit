@@ -109,10 +109,6 @@ enum Gate {
 
     static func availableMB() -> Double { Double(os_proc_available_memory()) / 1_048_576 }
 
-    static func localBundle(_ url: URL) throws -> InstalledBundle {
-        try InstalledBundle.local(url: url)
-    }
-
     static func writeF32(_ values: [Float], _ name: String) {
         let data = values.withUnsafeBufferPointer { Data(buffer: $0) }
         try? data.write(to: documents.appending(path: "out/\(name).f32"))
@@ -138,8 +134,8 @@ enum Gate {
         let before = availableMB()
         let started = ContinuousClock.now
         let pipeline = try await Registry.image.load(
-            try localBundle(bundleURL), as: LatentDiffusionDriver.self,
-            options: LoadOptions(device: .current, cachePolicy: .default, cache: .default)).pipeline()
+            try InstalledBundle.local(url: bundleURL), as: LatentDiffusionDriver.self,
+            options: LoadOptions()).pipeline()
         measure("sd-turbo.loadSeconds", seconds(ContinuousClock.now - started))
         measure("sd-turbo.budgetMB", Double((pipeline.options.memory ?? .imageGeneration).bytes(on: .current) >> 20))
         for (index, c) in reference.cases.enumerated() {
@@ -189,7 +185,7 @@ enum Gate {
         let index = try JSONDecoder().decode(KokoroIndex.self, from: Data(contentsOf: referenceURL.appending(path: "references.json")))
         let started = ContinuousClock.now
         let session = try await Registry.speech.load(
-            try localBundle(bundleURL), as: KokoroDriver.self, options: LoadOptions(device: .current, cachePolicy: .default, cache: .default)).session()
+            try InstalledBundle.local(url: bundleURL), as: KokoroDriver.self, options: LoadOptions()).session()
         measure("kokoro.loadSeconds", seconds(ContinuousClock.now - started))
         check("kokoro.frameCap", session.frameCap == 512, "iOS frame cap \(session.frameCap) (manifest: 512)")
         for entry in index.cases {
