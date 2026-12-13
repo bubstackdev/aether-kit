@@ -1960,31 +1960,16 @@
         "name": "Optional",
         "printedName": "AetherHost.GPUJob?",
         "usr": "s:Sq"
-       },
-       {
-        "children": [
-         {
-          "kind": "TypeNominal",
-          "name": "Speculation",
-          "printedName": "AetherText.Speculation",
-          "usr": "s:10AetherText11SpeculationV"
-         }
-        ],
-        "hasDefaultArg": true,
-        "kind": "TypeNominal",
-        "name": "Optional",
-        "printedName": "AetherText.Speculation?",
-        "usr": "s:Sq"
        }
       ],
       "declKind": "Constructor",
       "init_kind": "Designated",
       "kind": "Constructor",
-      "mangledName": "$s10AetherText20GenerationParametersV9maxTokens8sampling13stopSequences8thinking16logitsProcessors5tools3job11speculationACSi_0A7Runtime08SamplingD0VSaySSGSbSgSayAL15LogitsProcessor_pGSayAA14ToolDefinitionVG0A4Host6GPUJobCSgAA11SpeculationVSgtcfc",
+      "mangledName": "$s10AetherText20GenerationParametersV9maxTokens8sampling13stopSequences8thinking16logitsProcessors5tools3jobACSi_0A7Runtime08SamplingD0VSaySSGSbSgSayAK15LogitsProcessor_pGSayAA14ToolDefinitionVG0A4Host6GPUJobCSgtcfc",
       "moduleName": "AetherText",
       "name": "init",
-      "printedName": "init(maxTokens:sampling:stopSequences:thinking:logitsProcessors:tools:job:speculation:)",
-      "usr": "s:10AetherText20GenerationParametersV9maxTokens8sampling13stopSequences8thinking16logitsProcessors5tools3job11speculationACSi_0A7Runtime08SamplingD0VSaySSGSbSgSayAL15LogitsProcessor_pGSayAA14ToolDefinitionVG0A4Host6GPUJobCSgAA11SpeculationVSgtcfc"
+      "printedName": "init(maxTokens:sampling:stopSequences:thinking:logitsProcessors:tools:job:)",
+      "usr": "s:10AetherText20GenerationParametersV9maxTokens8sampling13stopSequences8thinking16logitsProcessors5tools3jobACSi_0A7Runtime08SamplingD0VSaySSGSbSgSayAK15LogitsProcessor_pGSayAA14ToolDefinitionVG0A4Host6GPUJobCSgtcfc"
      }
     ],
     "conformances": [
