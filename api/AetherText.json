@@ -1768,6 +1768,103 @@
       "usr": "s:10AetherText20GenerationParametersV3job0A4Host6GPUJobCSgvp"
      },
      {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Speculation",
+            "printedName": "AetherText.Speculation",
+            "usr": "s:10AetherText11SpeculationV"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Optional",
+          "printedName": "AetherText.Speculation?",
+          "usr": "s:Sq"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s10AetherText20GenerationParametersV11speculationAA11SpeculationVSgvg",
+        "moduleName": "AetherText",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:10AetherText20GenerationParametersV11speculationAA11SpeculationVSgvg"
+       },
+       {
+        "accessorKind": "set",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Void",
+          "printedName": "()"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Speculation",
+            "printedName": "AetherText.Speculation",
+            "usr": "s:10AetherText11SpeculationV"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Optional",
+          "printedName": "AetherText.Speculation?",
+          "usr": "s:Sq"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s10AetherText20GenerationParametersV11speculationAA11SpeculationVSgvs",
+        "moduleName": "AetherText",
+        "name": "Set",
+        "printedName": "Set()",
+        "usr": "s:10AetherText20GenerationParametersV11speculationAA11SpeculationVSgvs"
+       }
+      ],
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Speculation",
+          "printedName": "AetherText.Speculation",
+          "usr": "s:10AetherText11SpeculationV"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "AetherText.Speculation?",
+        "usr": "s:Sq"
+       }
+      ],
+      "declAttributes": [
+       "HasInitialValue",
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "kind": "Var",
+      "mangledName": "$s10AetherText20GenerationParametersV11speculationAA11SpeculationVSgvp",
+      "moduleName": "AetherText",
+      "name": "speculation",
+      "printedName": "speculation",
+      "usr": "s:10AetherText20GenerationParametersV11speculationAA11SpeculationVSgvp"
+     },
+     {
       "children": [
        {
         "kind": "TypeNominal",
@@ -1863,16 +1960,31 @@
         "name": "Optional",
         "printedName": "AetherHost.GPUJob?",
         "usr": "s:Sq"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Speculation",
+          "printedName": "AetherText.Speculation",
+          "usr": "s:10AetherText11SpeculationV"
+         }
+        ],
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "AetherText.Speculation?",
+        "usr": "s:Sq"
        }
       ],
       "declKind": "Constructor",
       "init_kind": "Designated",
       "kind": "Constructor",
-      "mangledName": "$s10AetherText20GenerationParametersV9maxTokens8sampling13stopSequences8thinking16logitsProcessors5tools3jobACSi_0A7Runtime08SamplingD0VSaySSGSbSgSayAK15LogitsProcessor_pGSayAA14ToolDefinitionVG0A4Host6GPUJobCSgtcfc",
+      "mangledName": "$s10AetherText20GenerationParametersV9maxTokens8sampling13stopSequences8thinking16logitsProcessors5tools3job11speculationACSi_0A7Runtime08SamplingD0VSaySSGSbSgSayAL15LogitsProcessor_pGSayAA14ToolDefinitionVG0A4Host6GPUJobCSgAA11SpeculationVSgtcfc",
       "moduleName": "AetherText",
       "name": "init",
-      "printedName": "init(maxTokens:sampling:stopSequences:thinking:logitsProcessors:tools:job:)",
-      "usr": "s:10AetherText20GenerationParametersV9maxTokens8sampling13stopSequences8thinking16logitsProcessors5tools3jobACSi_0A7Runtime08SamplingD0VSaySSGSbSgSayAK15LogitsProcessor_pGSayAA14ToolDefinitionVG0A4Host6GPUJobCSgtcfc"
+      "printedName": "init(maxTokens:sampling:stopSequences:thinking:logitsProcessors:tools:job:speculation:)",
+      "usr": "s:10AetherText20GenerationParametersV9maxTokens8sampling13stopSequences8thinking16logitsProcessors5tools3job11speculationACSi_0A7Runtime08SamplingD0VSaySSGSbSgSayAL15LogitsProcessor_pGSayAA14ToolDefinitionVG0A4Host6GPUJobCSgAA11SpeculationVSgtcfc"
      }
     ],
     "conformances": [
@@ -1912,6 +2024,222 @@
     "name": "GenerationParameters",
     "printedName": "GenerationParameters",
     "usr": "s:10AetherText20GenerationParametersV"
+   },
+   {
+    "children": [
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "DraftModel",
+          "printedName": "AetherRuntime.DraftModel",
+          "usr": "s:13AetherRuntime10DraftModelC"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s10AetherText11SpeculationV5draft0A7Runtime10DraftModelCvg",
+        "moduleName": "AetherText",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:10AetherText11SpeculationV5draft0A7Runtime10DraftModelCvg"
+       },
+       {
+        "accessorKind": "set",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Void",
+          "printedName": "()"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "DraftModel",
+          "printedName": "AetherRuntime.DraftModel",
+          "usr": "s:13AetherRuntime10DraftModelC"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s10AetherText11SpeculationV5draft0A7Runtime10DraftModelCvs",
+        "moduleName": "AetherText",
+        "name": "Set",
+        "printedName": "Set()",
+        "usr": "s:10AetherText11SpeculationV5draft0A7Runtime10DraftModelCvs"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "DraftModel",
+        "printedName": "AetherRuntime.DraftModel",
+        "usr": "s:13AetherRuntime10DraftModelC"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "kind": "Var",
+      "mangledName": "$s10AetherText11SpeculationV5draft0A7Runtime10DraftModelCvp",
+      "moduleName": "AetherText",
+      "name": "draft",
+      "printedName": "draft",
+      "usr": "s:10AetherText11SpeculationV5draft0A7Runtime10DraftModelCvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s10AetherText11SpeculationV11draftTokensSivg",
+        "moduleName": "AetherText",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:10AetherText11SpeculationV11draftTokensSivg"
+       },
+       {
+        "accessorKind": "set",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Void",
+          "printedName": "()"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s10AetherText11SpeculationV11draftTokensSivs",
+        "moduleName": "AetherText",
+        "name": "Set",
+        "printedName": "Set()",
+        "usr": "s:10AetherText11SpeculationV11draftTokensSivs"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "kind": "Var",
+      "mangledName": "$s10AetherText11SpeculationV11draftTokensSivp",
+      "moduleName": "AetherText",
+      "name": "draftTokens",
+      "printedName": "draftTokens",
+      "usr": "s:10AetherText11SpeculationV11draftTokensSivp"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Speculation",
+        "printedName": "AetherText.Speculation",
+        "usr": "s:10AetherText11SpeculationV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "DraftModel",
+        "printedName": "AetherRuntime.DraftModel",
+        "usr": "s:13AetherRuntime10DraftModelC"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Designated",
+      "kind": "Constructor",
+      "mangledName": "$s10AetherText11SpeculationV5draft0D6TokensAC0A7Runtime10DraftModelC_Sitcfc",
+      "moduleName": "AetherText",
+      "name": "init",
+      "printedName": "init(draft:draftTokens:)",
+      "usr": "s:10AetherText11SpeculationV5draft0D6TokensAC0A7Runtime10DraftModelC_Sitcfc"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Struct",
+    "kind": "TypeDecl",
+    "mangledName": "$s10AetherText11SpeculationV",
+    "moduleName": "AetherText",
+    "name": "Speculation",
+    "printedName": "Speculation",
+    "usr": "s:10AetherText11SpeculationV"
    },
    {
     "children": [
@@ -3210,6 +3538,103 @@
       "name": "decodeMode",
       "printedName": "decodeMode",
       "usr": "s:10AetherText17GenerationSummaryV10decodeModeSSvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "SpeculationSummary",
+            "printedName": "AetherRuntime.SpeculationSummary",
+            "usr": "s:13AetherRuntime18SpeculationSummaryV"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Optional",
+          "printedName": "AetherRuntime.SpeculationSummary?",
+          "usr": "s:Sq"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s10AetherText17GenerationSummaryV11speculation0A7Runtime011SpeculationD0VSgvg",
+        "moduleName": "AetherText",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:10AetherText17GenerationSummaryV11speculation0A7Runtime011SpeculationD0VSgvg"
+       },
+       {
+        "accessorKind": "set",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Void",
+          "printedName": "()"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "SpeculationSummary",
+            "printedName": "AetherRuntime.SpeculationSummary",
+            "usr": "s:13AetherRuntime18SpeculationSummaryV"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Optional",
+          "printedName": "AetherRuntime.SpeculationSummary?",
+          "usr": "s:Sq"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s10AetherText17GenerationSummaryV11speculation0A7Runtime011SpeculationD0VSgvs",
+        "moduleName": "AetherText",
+        "name": "Set",
+        "printedName": "Set()",
+        "usr": "s:10AetherText17GenerationSummaryV11speculation0A7Runtime011SpeculationD0VSgvs"
+       }
+      ],
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "SpeculationSummary",
+          "printedName": "AetherRuntime.SpeculationSummary",
+          "usr": "s:13AetherRuntime18SpeculationSummaryV"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "AetherRuntime.SpeculationSummary?",
+        "usr": "s:Sq"
+       }
+      ],
+      "declAttributes": [
+       "HasInitialValue",
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "kind": "Var",
+      "mangledName": "$s10AetherText17GenerationSummaryV11speculation0A7Runtime011SpeculationD0VSgvp",
+      "moduleName": "AetherText",
+      "name": "speculation",
+      "printedName": "speculation",
+      "usr": "s:10AetherText17GenerationSummaryV11speculation0A7Runtime011SpeculationD0VSgvp"
      },
      {
       "children": [
