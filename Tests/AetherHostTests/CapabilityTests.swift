@@ -21,7 +21,8 @@ struct CapabilityTests {
     @Test func aModelNotYetInstalledNeedsItsDownload() async throws {
         let ref = sizedRef(bytes: 5000)
         try await withStore(free: 1 << 30) { store in
-            #expect(try await host.capability(for: ref, store: store, registry: registry) == .needsDownload(bytes: 5000))
+            let capability = try await host.capability(for: ref, store: store, registry: registry)
+            #expect(capability == .needsDownload(bytes: 5000))
         }
     }
 
@@ -37,7 +38,8 @@ struct CapabilityTests {
     @Test func aDriverTheRegistryLacksIsUnsupported() async throws {
         let ref = sizedRef(bytes: 5000)
         try await withStore(free: 1 << 30) { store in
-            #expect(try await host.capability(for: ref, store: store, registry: .empty) == .unsupportedDriver(.decoderLM))
+            let capability = try await host.capability(for: ref, store: store, registry: .empty)
+            #expect(capability == .unsupportedDriver(.decoderLM))
         }
     }
 

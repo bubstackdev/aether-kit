@@ -23,7 +23,8 @@ extension ModelStoreTests {
             try FileManager.default.removeItem(at: staged)
 
             _ = try await store.install(bundle.ref)
-            #expect(try await store.pendingInstall(bundle.ref) == PendingInstall(missingBytes: 0, availableBytes: nil))
+            let done = try await store.pendingInstall(bundle.ref)
+            #expect(done == PendingInstall(missingBytes: 0, availableBytes: nil))
         }
     }
 
