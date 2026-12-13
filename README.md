@@ -60,19 +60,49 @@ before you ship a model.
 .package(url: "https://github.com/bubstackdev/aether-kit.git", from: "0.3.0")
 ```
 
-A one-call `ChatSession(catalog:)` arrives with `ModelHost` in M6. Today, a session is built from an installed bundle:
+Import the `Aether` umbrella and call a model by its catalog id. Each call resolves the model for this device,
+downloads it on first use (pinned revision, verified file by file), loads it through `ModelHost` and runs the request.
+The host keeps the model between calls and unloads it when it has been idle a while, under memory pressure, or to make
+room for another model.
 
-1. Resolve a catalog entry for the device (`ModelRef.resolve`).
-2. Install it (`ModelStore.install`).
-3. Load or synthesize its manifest (`BundleManifest.loadOrSynthesize`).
-4. Call `ChatSession.load(bundle:manifest:device:)`, then `respond(to:)`, which streams `GenerationEvent`s: `.text`,
-   `.thinking`, `.toolCall` and `.finished`.
+```swift
+import Aether
 
-[`Tests/AetherTextTests/TextGateTests.swift`](Tests/AetherTextTests/TextGateTests.swift) is the complete, gate-verified
-flow.
+// Chat: respond(to:) streams GenerationEvents (.text, .thinking, .toolCall, .finished).
+let chat = try await ChatSession(catalog: "qwen3-0.6b")
+for try await event in await chat.respond(to: "Name three rivers in Japan.") {
+    if case .text(let text) = event { print(text, terminator: "") }
+}
+
+// An image (SD-Turbo by default; also "flux2-klein-4b", or Krea 2 with your ContentFilter).
+let image = try await Aether.generateImage(ImageRequest(prompt: "a lighthouse at dusk", seed: 7, steps: 4))
+let png = try image.pngData()
+
+// Objects in a photo (RF-DETR nano by default).
+let objects = try await Aether.detect(ImageInput(contentsOf: URL(filePath: "/path/to/photo.jpg")))
+
+// Speech: text-to-phoneme is yours (no GPL G2P ships).
+let speech = try await Aether.speak("Hello there.", phonemizer: MyPhonemizer())
+
+// Embeddings: EmbeddingGemma's repo is gated, so pass a store with your Hugging Face token.
+let gated = ModelStore(root: try ModelStore.defaultRoot(), headers: ModelStore.huggingFaceAuthorization(token: token))
+let vectors = try await Aether.embed(["Mars is often called the Red Planet."], role: .document, store: gated)
+```
+
+Before a download, `Aether.capability(of:)` tells a settings screen whether a model is ready, needs a download (and how
+many bytes), doesn't fit on the disk, or has no variant for this device. `Aether.prepare(_:progress:)` prefetches one
+with progress. [`docs/COOKBOOK.md`](docs/COOKBOOK.md) has a recipe for each task, plus memory management, gated
+models, local bundles and the lower-level paths.
 
 Gemma 4 E2B supports multi-turn text chat. Set `GenerationParameters.thinking` to `true` to receive reasoning
 in separate `.thinking` events. Its catalog entry exposes text and reasoning capabilities.
+
+### Loading bundles yourself
+
+Below the one-call ops, you install bundles and load them with a registry. For chat,
+`ChatSession.load(bundle:manifest:device:)` takes an installed bundle and its manifest (`BundleManifest.loadOrSynthesize`
+makes one for a zoo bundle); [`Tests/AetherTextTests/TextGateTests.swift`](Tests/AetherTextTests/TextGateTests.swift)
+is that flow, gate-verified.
 
 Image, speech, vision and embedding bundles carry their manifest (`.aether/aether.json`), so they load directly once
 installed. Every family loads the same way: its task module's `Registry` (`.image`, `.vision`, `.speech`, `.video`,
