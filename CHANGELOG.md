@@ -4,6 +4,9 @@
 
 ### Added
 
+- **`aether mcp`: the models as MCP tools.** `list_models`, `chat`, `generate_image` (PNG), `speak` (WAV) and `embed`
+  over stdio JSON-RPC, validated by the same code as the HTTP endpoints, with tool failures returned as `isError`
+  results and `notifications/cancelled` support. See [docs/SERVER.md](docs/SERVER.md#mcp-server-aether-mcp). (#227)
 - **`aether serve` part 2: embeddings, images and speech.** `POST /v1/embeddings` (float or base64, `dimensions`
   truncation, a `query`/`document` `input_type`), `POST /v1/images/generations` (every image driver, Krea 2 included,
   as base64 PNG; `n`, `size`, `seed`, `steps`) and `POST /v1/audio/speech` (Kokoro as WAV or PCM; text through a

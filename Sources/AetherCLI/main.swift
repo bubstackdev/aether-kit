@@ -1,4 +1,5 @@
-// The `aether` command line tool (macOS). `aether serve` runs the OpenAI-compatible local server (AetherServer).
+// The `aether` command line tool (macOS). `aether serve` runs the OpenAI-compatible local server and `aether mcp`
+// the MCP server (AetherServer).
 #if os(macOS)
 import Aether
 import AetherCore
@@ -7,20 +8,25 @@ import Foundation
 
 let usage = """
     usage: aether serve [options]
+           aether mcp [options]
 
-    Serves the catalog's models over an OpenAI-compatible HTTP API: /v1/models, /v1/chat/completions,
+    serve: the catalog's models over an OpenAI-compatible HTTP API: /v1/models, /v1/chat/completions,
     /v1/embeddings, /v1/images/generations and /v1/audio/speech.
+    mcp: the same models as MCP tools (list_models, chat, generate_image, speak, embed) over stdio,
+    for an MCP client to launch. Status goes to standard error.
 
-    options:
+    options (serve only):
       --host ADDRESS        address to bind (default 127.0.0.1: this machine only)
       --port N              port to listen on (default 8080; 0 picks a free one)
       --api-key KEY         require `Authorization: Bearer KEY` (default: $AETHER_API_KEY, else none)
+
+    options (both):
       --prepare ID          install catalog model ID before serving (repeatable)
       --allow-downloads     let a request download a model that isn't installed
       --store PATH          the model store's folder (default: Application Support/Aether/Models)
       --hf-token TOKEN      Hugging Face token for gated models (default: $HF_TOKEN)
       --phonemizer-command CMD
-                            text-to-phoneme command for /v1/audio/speech (run with /bin/sh -c: text on
+                            text-to-phoneme command for speech (run with /bin/sh -c: text on
                             stdin, Kokoro phonemes out, one utterance per line; $AETHER_LANGUAGE and
                             $AETHER_BCP47 name the voice's language). Without it, speech takes phonemes only.
       -h, --help            show this help
@@ -75,34 +81,64 @@ func isLoopback(_ host: String) -> Bool {
     ["127.0.0.1", "localhost", "::1", "[::1]"].contains(host.lowercased())
 }
 
-func serve(_ options: ServeOptions) async throws {
+/// A status line: to standard output for `serve`, to standard error for `mcp` (whose standard output is the protocol).
+nonisolated(unsafe) var statusToStandardError = false
+
+func status(_ line: String) {
+    if statusToStandardError {
+        FileHandle.standardError.write(Data((line + "\n").utf8))
+    } else {
+        print(line)
+    }
+}
+
+/// The model source the options describe, with the `--prepare` models installed.
+func makeSource(_ options: ServeOptions) async throws -> (ModelSource, URL) {
     let headers: @Sendable (URL) -> [String: String]
     if let token = options.token { headers = ModelStore.huggingFaceAuthorization(token: token) } else { headers = { _ in [:] } }
     let root = try options.store.map { URL(fileURLWithPath: $0, isDirectory: true) } ?? ModelStore.defaultRoot()
     let source = ModelSource(store: ModelStore(root: root, headers: headers), allowDownloads: options.allowDownloads)
 
     for id in options.prepare {
-        print("preparing \(id)…")
+        status("preparing \(id)…")
         let last = LastPercent()
         _ = try await Aether.prepare(id, store: source.store, host: source.host, device: source.device) { progress in
-            if let percent = last.step(progress) { print("  \(id): \(percent)%") }
+            if let percent = last.step(progress) { status("  \(id): \(percent)%") }
         }
-        print("  \(id): ready")
+        status("  \(id): ready")
     }
+    return (source, root)
+}
+
+func makeMedia(_ source: ModelSource, _ options: ServeOptions) -> HostedMediaBackend {
+    HostedMediaBackend(source: source, phonemizer: options.phonemizer.map { CommandPhonemizer(command: $0) as any SpeechPhonemizer })
+}
+
+func mcp(_ options: ServeOptions) async throws {
+    statusToStandardError = true
+    let (source, root) = try await makeSource(options)
+    let server = MCPServer(chat: HostedChatBackend(source: source), media: makeMedia(source, options),
+                           directory: HostedModelDirectory(source: source))
+    status("aether mcp: serving on stdio (store: \(root.path))")
+    try await MCPStdio(server: server).run()
+}
+
+func serve(_ options: ServeOptions) async throws {
+    let (source, root) = try await makeSource(options)
 
     let loopback = isLoopback(options.host)
     if !loopback && options.apiKey == nil {
-        print("warning: serving on \(options.host) without --api-key: anyone who can reach this port can use your models")
+        status("warning: serving on \(options.host) without --api-key: anyone who can reach this port can use your models")
     }
     let router = OpenAIRouter(
         chat: HostedChatBackend(source: source),
-        media: HostedMediaBackend(source: source, phonemizer: options.phonemizer.map { CommandPhonemizer(command: $0) as any SpeechPhonemizer }),
+        media: makeMedia(source, options),
         directory: HostedModelDirectory(source: source),
         policy: OpenAIRouter.Policy(allowedHosts: loopback ? OpenAIRouter.Policy.loopbackHosts : nil, apiKey: options.apiKey))
     let server = try HTTPServer(host: options.host, port: options.port) { await router.handle($0) }
     let port = try await server.start()
     let shown = options.host.contains(":") && !options.host.hasPrefix("[") ? "[\(options.host)]" : options.host
-    print("aether serve: listening on http://\(shown):\(port)/v1 (store: \(root.path))")
+    status("aether serve: listening on http://\(shown):\(port)/v1 (store: \(root.path))")
     while true { try await Task.sleep(for: .seconds(3600)) }
 }
 
@@ -131,6 +167,12 @@ switch command {
 case "serve":
     do {
         try await serve(parse(arguments))
+    } catch {
+        fail("\(error)")
+    }
+case "mcp":
+    do {
+        try await mcp(parse(arguments))
     } catch {
         fail("\(error)")
     }

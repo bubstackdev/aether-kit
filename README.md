@@ -257,7 +257,8 @@ model re-exported, new model identities, and where 0.0.7's Krea, video and visio
 ## Local server
 
 `swift run -c release aether serve --prepare qwen3-0.6b` serves the catalog over an OpenAI-compatible API at
-`http://127.0.0.1:8080/v1`, for any OpenAI client. See [docs/SERVER.md](docs/SERVER.md).
+`http://127.0.0.1:8080/v1`, for any OpenAI client, and `aether mcp` serves the same models as MCP tools. See
+[docs/SERVER.md](docs/SERVER.md).
 
 ## Development
 

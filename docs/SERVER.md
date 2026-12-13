@@ -145,6 +145,39 @@ Without a phonemizer command, a text request is refused with a message that name
 `X-Aether-Priority: low | medium | high` sets the request's GPU priority (`GPUJob`). Waiting requests start highest
 priority first, in arrival order within a priority. Requests on one model run one at a time.
 
+## MCP server: `aether mcp`
+
+`aether mcp` serves the same models as MCP tools over standard input and output (JSON-RPC, one message per line),
+for an MCP client to launch. It takes the same model options as `serve` (`--prepare`, `--allow-downloads`,
+`--store`, `--hf-token`, `--phonemizer-command`). Status lines go to standard error, because standard output carries
+the protocol.
+
+| Tool | Arguments | Returns |
+| --- | --- | --- |
+| `list_models` | none | The catalog as JSON text, each model with its status here. |
+| `chat` | `model`, `prompt`, and optionally `system`, `max_tokens`, `temperature`, `thinking` | The reply as text. |
+| `generate_image` | `model`, `prompt`, and optionally `size`, `seed`, `steps` | A PNG image. |
+| `speak` | `model`, `input`, and optionally `input_format`, `voice`, `speed` | WAV audio. |
+| `embed` | `model`, `input` (an array of strings), and optionally `input_type`, `dimensions` | One vector per text, as JSON text. |
+
+The tools check their arguments with the same code as the HTTP endpoints. A failure comes back as a tool result
+with `isError: true` and the same message, so the model can see what went wrong. Requests run concurrently, and
+`notifications/cancelled` stops one.
+
+To add it to a client that reads an `mcpServers` config (Claude Desktop, for example), build it once with
+`swift build -c release` and point the client at the binary:
+
+```json
+{
+  "mcpServers": {
+    "aether": {
+      "command": "/path/to/aether-kit/.build/release/aether",
+      "args": ["mcp", "--prepare", "qwen3-0.6b"]
+    }
+  }
+}
+```
+
 ## Errors
 
 Errors use OpenAI's shape, `{"error": {"message", "type", "param", "code"}}`, with these statuses:
