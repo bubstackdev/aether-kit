@@ -136,3 +136,22 @@ struct InstallReceipt: Codable, Sendable {
         return try? decoder.decode(InstallReceipt.self, from: data)
     }
 }
+
+/// What installing a model still needs (``ModelStore/pendingInstall(_:)``).
+public struct PendingInstall: Sendable, Hashable {
+    /// The bytes left to download.
+    public var missingBytes: Int64
+    /// Free space on the volume the download would go to; nil when it can't be read or nothing is missing.
+    public var availableBytes: Int64?
+
+    public init(missingBytes: Int64, availableBytes: Int64?) {
+        self.missingBytes = missingBytes
+        self.availableBytes = availableBytes
+    }
+
+    /// Whether the volume is known to be too small for what is left.
+    public var exceedsAvailableSpace: Bool {
+        guard let availableBytes else { return false }
+        return missingBytes > availableBytes
+    }
+}

@@ -79,11 +79,7 @@ struct Installer: Sendable {
         let total = items.reduce(Int64(0)) { $0 + $1.file.size }
         // Refuse before the first byte if the volume can't hold what is still missing. Install is a rename, so the
         // missing bytes are all it needs.
-        let staged = items.reduce(Int64(0)) { sum, item in
-            let size = Self.size(of: staging.appending(path: item.local)) ?? 0
-            return sum + (size <= item.file.size ? size : 0)
-        }
-        let needed = total - staged
+        let needed = missingBytes()
         if needed > 0 {
             let available = try diskSpace(staging)
             guard available >= needed else { throw AetherError.capacity(what: "disk space", needed: needed, available: available) }
@@ -207,6 +203,17 @@ struct Installer: Sendable {
         guard isSafeRelativePath(path) else {
             throw AetherError.manifestInvalid(field: "files", reason: "'\(path)' is not a safe relative path")
         }
+    }
+
+    /// The bytes still to download: every file's size, less what staging already holds of it (a partial download
+    /// resumes).
+    func missingBytes() -> Int64 {
+        let total = items.reduce(Int64(0)) { $0 + $1.file.size }
+        let staged = items.reduce(Int64(0)) { sum, item in
+            let size = Self.size(of: staging.appending(path: item.local)) ?? 0
+            return sum + (size <= item.file.size ? size : 0)
+        }
+        return total - staged
     }
 
     static func size(of url: URL) -> Int64? {

@@ -122748,6 +122748,404 @@
         "children": [
          {
           "kind": "TypeNominal",
+          "name": "Int64",
+          "printedName": "Swift.Int64",
+          "usr": "s:s5Int64V"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s10AetherCore14PendingInstallV12missingBytess5Int64Vvg",
+        "moduleName": "AetherCore",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:10AetherCore14PendingInstallV12missingBytess5Int64Vvg"
+       },
+       {
+        "accessorKind": "set",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Void",
+          "printedName": "()"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "Int64",
+          "printedName": "Swift.Int64",
+          "usr": "s:s5Int64V"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s10AetherCore14PendingInstallV12missingBytess5Int64Vvs",
+        "moduleName": "AetherCore",
+        "name": "Set",
+        "printedName": "Set()",
+        "usr": "s:10AetherCore14PendingInstallV12missingBytess5Int64Vvs"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int64",
+        "printedName": "Swift.Int64",
+        "usr": "s:s5Int64V"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "kind": "Var",
+      "mangledName": "$s10AetherCore14PendingInstallV12missingBytess5Int64Vvp",
+      "moduleName": "AetherCore",
+      "name": "missingBytes",
+      "printedName": "missingBytes",
+      "usr": "s:10AetherCore14PendingInstallV12missingBytess5Int64Vvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Int64",
+            "printedName": "Swift.Int64",
+            "usr": "s:s5Int64V"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Optional",
+          "printedName": "Swift.Int64?",
+          "usr": "s:Sq"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s10AetherCore14PendingInstallV14availableBytess5Int64VSgvg",
+        "moduleName": "AetherCore",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:10AetherCore14PendingInstallV14availableBytess5Int64VSgvg"
+       },
+       {
+        "accessorKind": "set",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Void",
+          "printedName": "()"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Int64",
+            "printedName": "Swift.Int64",
+            "usr": "s:s5Int64V"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Optional",
+          "printedName": "Swift.Int64?",
+          "usr": "s:Sq"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s10AetherCore14PendingInstallV14availableBytess5Int64VSgvs",
+        "moduleName": "AetherCore",
+        "name": "Set",
+        "printedName": "Set()",
+        "usr": "s:10AetherCore14PendingInstallV14availableBytess5Int64VSgvs"
+       }
+      ],
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int64",
+          "printedName": "Swift.Int64",
+          "usr": "s:s5Int64V"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "Swift.Int64?",
+        "usr": "s:Sq"
+       }
+      ],
+      "declAttributes": [
+       "HasInitialValue",
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "kind": "Var",
+      "mangledName": "$s10AetherCore14PendingInstallV14availableBytess5Int64VSgvp",
+      "moduleName": "AetherCore",
+      "name": "availableBytes",
+      "printedName": "availableBytes",
+      "usr": "s:10AetherCore14PendingInstallV14availableBytess5Int64VSgvp"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "PendingInstall",
+        "printedName": "AetherCore.PendingInstall",
+        "usr": "s:10AetherCore14PendingInstallV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Int64",
+        "printedName": "Swift.Int64",
+        "usr": "s:s5Int64V"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int64",
+          "printedName": "Swift.Int64",
+          "usr": "s:s5Int64V"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "Swift.Int64?",
+        "usr": "s:Sq"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Designated",
+      "kind": "Constructor",
+      "mangledName": "$s10AetherCore14PendingInstallV12missingBytes09availableF0ACs5Int64V_AGSgtcfc",
+      "moduleName": "AetherCore",
+      "name": "init",
+      "printedName": "init(missingBytes:availableBytes:)",
+      "usr": "s:10AetherCore14PendingInstallV12missingBytes09availableF0ACs5Int64V_AGSgtcfc"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Bool",
+          "printedName": "Swift.Bool",
+          "usr": "s:Sb"
+         }
+        ],
+        "declKind": "Accessor",
+        "kind": "Accessor",
+        "mangledName": "$s10AetherCore14PendingInstallV21exceedsAvailableSpaceSbvg",
+        "moduleName": "AetherCore",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:10AetherCore14PendingInstallV21exceedsAvailableSpaceSbvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Bool",
+        "printedName": "Swift.Bool",
+        "usr": "s:Sb"
+       }
+      ],
+      "declKind": "Var",
+      "kind": "Var",
+      "mangledName": "$s10AetherCore14PendingInstallV21exceedsAvailableSpaceSbvp",
+      "moduleName": "AetherCore",
+      "name": "exceedsAvailableSpace",
+      "printedName": "exceedsAvailableSpace",
+      "usr": "s:10AetherCore14PendingInstallV21exceedsAvailableSpaceSbvp"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Bool",
+        "printedName": "Swift.Bool",
+        "usr": "s:Sb"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "PendingInstall",
+        "printedName": "AetherCore.PendingInstall",
+        "usr": "s:10AetherCore14PendingInstallV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "PendingInstall",
+        "printedName": "AetherCore.PendingInstall",
+        "usr": "s:10AetherCore14PendingInstallV"
+       }
+      ],
+      "declAttributes": [
+       "Implements"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "implicit": true,
+      "kind": "Function",
+      "mangledName": "$s10AetherCore14PendingInstallV23__derived_struct_equalsySbAC_ACtFZ",
+      "moduleName": "AetherCore",
+      "name": "__derived_struct_equals",
+      "printedName": "__derived_struct_equals(_:_:)",
+      "static": true,
+      "usr": "s:10AetherCore14PendingInstallV23__derived_struct_equalsySbAC_ACtFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Void",
+        "printedName": "()"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Hasher",
+        "paramValueOwnership": "InOut",
+        "printedName": "Swift.Hasher",
+        "usr": "s:s6HasherV"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "implicit": true,
+      "kind": "Function",
+      "mangledName": "$s10AetherCore14PendingInstallV4hash4intoys6HasherVz_tF",
+      "moduleName": "AetherCore",
+      "name": "hash",
+      "printedName": "hash(into:)",
+      "usr": "s:10AetherCore14PendingInstallV4hash4intoys6HasherVz_tF"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s10AetherCore14PendingInstallV9hashValueSivg",
+        "moduleName": "AetherCore",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:10AetherCore14PendingInstallV9hashValueSivg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declKind": "Var",
+      "implicit": true,
+      "kind": "Var",
+      "mangledName": "$s10AetherCore14PendingInstallV9hashValueSivp",
+      "moduleName": "AetherCore",
+      "name": "hashValue",
+      "printedName": "hashValue",
+      "usr": "s:10AetherCore14PendingInstallV9hashValueSivp"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sSQ",
+      "name": "Equatable",
+      "printedName": "Equatable",
+      "usr": "s:SQ"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sSH",
+      "name": "Hashable",
+      "printedName": "Hashable",
+      "usr": "s:SH"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Struct",
+    "kind": "TypeDecl",
+    "mangledName": "$s10AetherCore14PendingInstallV",
+    "moduleName": "AetherCore",
+    "name": "PendingInstall",
+    "printedName": "PendingInstall",
+    "usr": "s:10AetherCore14PendingInstallV"
+   },
+   {
+    "children": [
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
           "name": "URL",
           "printedName": "Foundation.URL",
           "usr": "s:10Foundation3URLV"
@@ -123069,6 +123467,31 @@
       "name": "installed",
       "printedName": "installed(_:)",
       "usr": "s:10AetherCore10ModelStoreC9installedyAA15InstalledBundleVSgAA0C3RefVF"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "PendingInstall",
+        "printedName": "AetherCore.PendingInstall",
+        "usr": "s:10AetherCore14PendingInstallV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "ModelRef",
+        "printedName": "AetherCore.ModelRef",
+        "usr": "s:10AetherCore8ModelRefV"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s10AetherCore10ModelStoreC14pendingInstallyAA07PendingF0VAA0C3RefVAA0A5ErrorOYKF",
+      "moduleName": "AetherCore",
+      "name": "pendingInstall",
+      "printedName": "pendingInstall(_:)",
+      "throwing": true,
+      "usr": "s:10AetherCore10ModelStoreC14pendingInstallyAA07PendingF0VAA0C3RefVAA0A5ErrorOYKF"
      },
      {
       "children": [

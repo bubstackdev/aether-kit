@@ -18,6 +18,13 @@
   evicted. New: `HostedDriver`, `HostedModel` (every pipeline conforms, so the host can free its graphs),
   `ModelHost.init(policy:monitor:clock:residency:)`, `residents()` and `residentBytes`. An evicted model unloads with
   reason `.memoryPressure`. API-additive. (#223)
+- **`capability(for:)` and `prepare(_:)` (M6, part 2).** `ModelHost.capability(for:in:store:registry:device:)` says
+  whether a catalog model can run here without downloading or reading model bytes: `.ready`,
+  `.needsDownload(bytes:)` (what an interrupted download staged isn't counted again),
+  `.insufficientStorage(needed:available:)`, `.unsupportedDevice` or `.unsupportedDriver(_:)`.
+  `ModelHost.prepare(_:in:store:registry:device:progress:)` prefetches one: it refuses a driver the registry lacks
+  before anything downloads, then installs. New `ModelStore.pendingInstall(_:)` (bytes left and free space) underneath.
+  API-additive. (#223)
 
 ## 0.3.0 — 2026-12-04
 
