@@ -113,6 +113,8 @@ final class LastPercent: @unchecked Sendable {
     }
 }
 
+// Line-buffered, so status lines reach a log file or pipe as they're printed (not only at a flush that a kill skips).
+setvbuf(stdout, nil, _IOLBF, 0)
 var arguments = Array(CommandLine.arguments.dropFirst())
 guard let command = arguments.first else { fail("no command\n\n\(usage)") }
 arguments.removeFirst()
