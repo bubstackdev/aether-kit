@@ -58,7 +58,7 @@ public final class HTTPServer: Sendable {
     // MARK: - Connections
 
     private static func serve(_ connection: Unchecked<NWConnection>, queue: DispatchQueue, parser: HTTPRequestParser,
-                              handler: Handler) async {
+                              handler: @escaping Handler) async {
         connection.value.start(queue: queue)
         defer { connection.value.cancel() }
         var buffer = Data()

@@ -81,7 +81,7 @@ func body(_ response: HTTPResponse) async throws -> Data {
 }
 
 func json(_ response: HTTPResponse) async throws -> JSONValue {
-    try JSONDecoder().decode(JSONValue.self, from: body(response))
+    try JSONDecoder().decode(JSONValue.self, from: await body(response))
 }
 
 /// The `data:` payloads of an event stream, in order.

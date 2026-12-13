@@ -1,6 +1,7 @@
 // The `aether` command line tool (macOS). `aether serve` runs the OpenAI-compatible local server (AetherServer).
 #if os(macOS)
 import Aether
+import AetherCore
 import AetherServer
 import Foundation
 
@@ -68,7 +69,8 @@ func isLoopback(_ host: String) -> Bool {
 }
 
 func serve(_ options: ServeOptions) async throws {
-    let headers: @Sendable (URL) -> [String: String] = options.token.map { ModelStore.huggingFaceAuthorization(token: $0) } ?? { _ in [:] }
+    let headers: @Sendable (URL) -> [String: String]
+    if let token = options.token { headers = ModelStore.huggingFaceAuthorization(token: token) } else { headers = { _ in [:] } }
     let root = try options.store.map { URL(fileURLWithPath: $0, isDirectory: true) } ?? ModelStore.defaultRoot()
     let source = ModelSource(store: ModelStore(root: root, headers: headers), allowDownloads: options.allowDownloads)
 

@@ -84,7 +84,7 @@ let package = Package(
             swiftSettings: common
         ),
         // The `aether` command. Its folder isn't Sources/aether: that would be Sources/Aether on a case-insensitive disk.
-        .executableTarget(name: "AetherCLI", dependencies: ["AetherServer", "Aether"], swiftSettings: common),
+        .executableTarget(name: "AetherCLI", dependencies: ["AetherServer", "Aether", "AetherCore"], swiftSettings: common),
 
         .testTarget(
             name: "AetherCoreTests",
