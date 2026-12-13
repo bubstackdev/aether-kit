@@ -123,6 +123,67 @@ struct SpeculationGateTests {
         }
     }
 
+    /// Where a round's time goes: the target fed 1…7 tokens with every row read back, one host step, the target's own
+    /// pipelined greedy decode per token, and the draft proposing 1…6 tokens. Recorded, not gated.
+    @Test func roundCost() async throws {
+        let target = try await Self.target()
+        let draft = try await Self.draft()
+        let engine = target.engine
+        let clock = ContinuousClock()
+        func ms(_ d: Duration) -> Double { d / .milliseconds(1) }
+        let prompt: [Int32] = Array((0..<300).map { Int32(1000 + $0 * 7 % 5000) })
+        _ = try await engine.prefill(prompt)
+        for n in [1, 2, 3, 4, 5, 7] {
+            var samples: [Double] = []
+            for _ in 0..<8 {
+                let t = clock.now
+                _ = try await engine.prefill(Array(prompt.prefix(n)), logits: .all)
+                samples.append(ms(clock.now - t))
+                try await engine.rewind(to: prompt.count)
+            }
+            let none = try await { () async throws -> Double in
+                let t = clock.now
+                _ = try await engine.prefill(Array(prompt.prefix(n)), logits: .none)
+                let d = ms(clock.now - t)
+                try await engine.rewind(to: prompt.count)
+                return d
+            }()
+            print(String(format: "GATE spec cost target feed %d rows all: median %.1f ms (min %.1f); no rows %.1f ms", n,
+                         samples.sorted()[samples.count / 2], samples.min()!, none))
+        }
+        var t = clock.now
+        try await engine.beginGreedy(first: 42, limit: 64)
+        var count = 0
+        while let _ = try await engine.nextGreedy() { count += 1 }
+        try await engine.endGreedy()
+        print(String(format: "GATE spec cost target pipelined greedy: %.1f ms/token over %d", ms(clock.now - t) / Double(count), count))
+        try await engine.rewind(to: prompt.count)
+        t = clock.now
+        for i in 0..<16 { _ = try await engine.step(Int32(2000 + i)) }
+        print(String(format: "GATE spec cost target host step: %.1f ms", ms(clock.now - t) / 16))
+        try await engine.rewind(to: prompt.count)
+
+        var context = prompt + [42]
+        _ = try await draft.propose(after: context, count: 1)
+        for k in [1, 2, 4, 6] {
+            var samples: [Double] = []
+            for i in 0..<8 {
+                context.append(Int32(3000 + i))
+                let t = clock.now
+                _ = try await draft.propose(after: context, count: k)
+                samples.append(ms(clock.now - t))
+            }
+            print(String(format: "GATE spec cost draft propose %d: median %.1f ms (min %.1f)", k, samples.sorted()[4], samples.min()!))
+        }
+        let draftEngine = draft.engine
+        try await draftEngine.reset()
+        _ = try await draftEngine.prefill(prompt)
+        t = clock.now
+        for i in 0..<16 { _ = try await draftEngine.step(Int32(2000 + i)) }
+        print(String(format: "GATE spec cost draft host step: %.1f ms; draft decode mode %@", ms(clock.now - t) / 16,
+                     await draftEngine.decodeModeDescription))
+    }
+
     /// What every row costs at prefill: the rows-all export against the default (last-row) one, on a prompt longer
     /// than one 512-token chunk. Recorded, not gated; skipped without the default export.
     @Test func prefillCostOfEveryRow() async throws {
