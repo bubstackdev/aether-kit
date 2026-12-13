@@ -1,4 +1,3 @@
-public import AetherCore
 public import AetherText
 
 /// What a chat request asks of the model, after the OpenAI request is translated.

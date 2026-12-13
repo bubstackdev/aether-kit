@@ -1,8 +1,8 @@
-public import Aether
+import Aether
 public import AetherCore
 public import AetherHost
 import AetherRuntime
-import AetherText
+public import AetherText
 import Foundation
 
 /// Where the server's models come from and how far it may go to get one.

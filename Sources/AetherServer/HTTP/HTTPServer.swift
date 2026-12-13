@@ -1,4 +1,4 @@
-public import Foundation
+import Foundation
 import Network
 
 /// A small HTTP/1.1 server on Network.framework: one request per connection (every response closes it), whole bodies

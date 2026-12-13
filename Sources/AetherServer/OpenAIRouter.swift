@@ -1,5 +1,5 @@
-public import AetherCore
-public import AetherText
+import AetherCore
+import AetherText
 import Foundation
 
 /// The OpenAI-compatible API over a ``ChatBackend`` and a ``ModelDirectory``:

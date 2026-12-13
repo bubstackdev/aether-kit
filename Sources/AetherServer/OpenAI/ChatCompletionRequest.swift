@@ -1,8 +1,8 @@
 public import AetherCore
-public import AetherHost
-public import AetherRuntime
+import AetherHost
+import AetherRuntime
 public import AetherText
-import Foundation
+public import Foundation
 
 /// A `POST /v1/chat/completions` body, translated to the kit's terms.
 ///
