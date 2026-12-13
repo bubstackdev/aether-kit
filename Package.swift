@@ -150,5 +150,7 @@ let package = Package(
             resources: [.copy("Fixtures")],
             swiftSettings: common
         ),
+        // The umbrella's one-call ops: refusals that happen before anything downloads.
+        .testTarget(name: "AetherTests", dependencies: ["Aether"], swiftSettings: common),
     ]
 )

@@ -204,3 +204,16 @@ func waitUntil(_ condition: @Sendable () -> Bool) async throws {
         try await Task.sleep(for: .milliseconds(5))
     }
 }
+
+extension ModelHostResidencyTests {
+    /// A model loaded without a request (an owner that keeps it, as a ChatSession does) is measured through its first
+    /// request, when its memory arrives.
+    @Test func aModelLoadedWithoutARequestIsMeasuredThroughItsFirstRequest() async throws {
+        let host = host(budget: 1 << 40), ref = sizedRef(bytes: 0)
+        let pipeline = try await host.load(ref) { FakePipeline(name: "kept") }
+        #expect(await host.lifecycleState(of: ref) == .loaded)
+        #expect(await measured(host, ref) == nil)
+        try await host.withModel(ref, load: { pipeline }) { (_: FakePipeline) in memory.allocate(700) }
+        #expect(await measured(host, ref) == 700)
+    }
+}
