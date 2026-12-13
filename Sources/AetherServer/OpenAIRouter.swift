@@ -1,4 +1,6 @@
 import AetherCore
+import AetherEmbeddings
+import AetherRuntime
 import AetherText
 import Foundation
 
@@ -6,6 +8,8 @@ import Foundation
 ///
 /// - `GET /v1/models`, `GET /v1/models/{id}`: the catalog, each model with its install status here (`aether`).
 /// - `POST /v1/chat/completions`: a reply, or a server-sent event stream with `"stream": true`.
+/// - `POST /v1/embeddings`, `POST /v1/images/generations`, `POST /v1/audio/speech`: on a ``MediaBackend``, when the
+///   router has one.
 /// - `GET /health`: `{"status": "ok"}`.
 ///
 /// Requests are checked before routing: the `Host` header must name an allowed host (``Policy/allowedHosts``; with
@@ -28,11 +32,13 @@ public struct OpenAIRouter: Sendable {
     }
 
     public let chat: any ChatBackend
+    public let media: (any MediaBackend)?
     public let directory: any ModelDirectory
     public let policy: Policy
 
-    public init(chat: any ChatBackend, directory: any ModelDirectory, policy: Policy = Policy()) {
+    public init(chat: any ChatBackend, media: (any MediaBackend)? = nil, directory: any ModelDirectory, policy: Policy = Policy()) {
         self.chat = chat
+        self.media = media
         self.directory = directory
         self.policy = policy
     }
@@ -89,6 +95,12 @@ public struct OpenAIRouter: Sendable {
             return .json(Self.model(model))
         case ("POST", "/v1/chat/completions"):
             return try await chatCompletions(request)
+        case ("POST", "/v1/embeddings") where media != nil:
+            return try await embeddings(request, media!)
+        case ("POST", "/v1/images/generations") where media != nil:
+            return try await images(request, media!)
+        case ("POST", "/v1/audio/speech") where media != nil:
+            return try await speech(request, media!)
         case (_, "/health"), (_, "/v1/models"), (_, "/v1/chat/completions"):
             throw APIError(status: 405, type: "invalid_request_error", message: "\(request.method) is not allowed on \(path).")
         default:
@@ -103,6 +115,55 @@ public struct OpenAIRouter: Sendable {
             "id": .string(listing.id), "object": .string("model"), "created": .int(0), "owned_by": .string("aether"),
             "aether": .object(aether),
         ])
+    }
+
+    // MARK: - Embeddings, images, speech
+
+    func embeddings(_ http: HTTPRequest, _ media: any MediaBackend) async throws -> HTTPResponse {
+        let request = try EmbeddingsRequest(body: http.body, priority: http.header(ChatCompletionRequest.priorityHeader))
+        let results = try await media.embed(model: request.model, texts: request.texts, role: request.role, job: request.job)
+        var data: [JSONValue] = []
+        var tokens = 0
+        for (index, (embedding, count)) in results.enumerated() {
+            var vector = embedding
+            if let dimensions = request.dimensions {
+                guard dimensions <= embedding.dimension else {
+                    throw APIError.invalidRequest("dimensions must be at most \(embedding.dimension) for \(request.model).",
+                                                  param: "dimensions")
+                }
+                vector = embedding.truncated(to: dimensions)
+            }
+            let value: JSONValue = request.base64
+                ? .string(vector.vector.withUnsafeBufferPointer { Data(buffer: $0) }.base64EncodedString())
+                : .array(vector.vector.map { .double(Double($0)) })
+            data.append(.object(["object": .string("embedding"), "index": .int(index), "embedding": value]))
+            tokens += count
+        }
+        return .json(.object([
+            "object": .string("list"), "data": .array(data), "model": .string(request.model),
+            "usage": .object(["prompt_tokens": .int(tokens), "total_tokens": .int(tokens)]),
+        ]))
+    }
+
+    func images(_ http: HTTPRequest, _ media: any MediaBackend) async throws -> HTTPResponse {
+        let request = try ImageGenerationRequest(body: http.body, priority: http.header(ChatCompletionRequest.priorityHeader))
+        try await media.validate(model: request.model, family: .images)
+        var data: [JSONValue] = []
+        for image in request.requests {
+            let generated = try await media.generateImage(model: request.model, request: image)
+            data.append(.object(["b64_json": .string(try generated.pngData().base64EncodedString())]))
+        }
+        return .json(.object(["created": .int(Int(Date().timeIntervalSince1970)), "data": .array(data)]))
+    }
+
+    func speech(_ http: HTTPRequest, _ media: any MediaBackend) async throws -> HTTPResponse {
+        let request = try SpeechGenerationRequest(body: http.body, priority: http.header(ChatCompletionRequest.priorityHeader))
+        let audio = try await media.speak(model: request.model, input: request.input, request: request.request)
+        if request.pcm {
+            return HTTPResponse(status: 200, headers: [("Content-Type", "audio/pcm"), ("X-Sample-Rate", "\(audio.sampleRate)")],
+                                body: .data(pcm16(audio.samples)))
+        }
+        return HTTPResponse(status: 200, headers: [("Content-Type", "audio/wav")], body: .data(try audio.wavData(encoding: .pcm16)))
     }
 
     // MARK: - Chat completions

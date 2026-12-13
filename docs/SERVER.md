@@ -23,6 +23,7 @@ swift run -c release aether serve --prepare qwen3-0.6b
 | `--allow-downloads` | off | Let a request download a model that isn't installed. |
 | `--store PATH` | `Application Support/Aether/Models` | The model store's folder. |
 | `--hf-token TOKEN` | `$HF_TOKEN` | Hugging Face token for gated models (`embeddinggemma-300m`, Krea 2). |
+| `--phonemizer-command CMD` | none | Text-to-phoneme command for speech (see below). Without it, speech takes phonemes only. |
 
 A request for a model that isn't installed fails with `404 model_not_installed` unless the server was started with
 `--allow-downloads`: a request should not start a multi-gigabyte download by surprise.
@@ -90,6 +91,50 @@ Other OpenAI fields (`user`, `frequency_penalty`, …) are accepted and ignored.
 
 `finish_reason` is `stop` for a stop token or sequence, `length` for the token limit or the context capacity, and
 `tool_calls` when the reply called tools. Usage counts the prompt and generated tokens.
+
+### `POST /v1/embeddings`
+
+Runs on `text-embedder@1` models (`embeddinggemma-300m`).
+
+| Field | Support |
+| --- | --- |
+| `input` | A string, or an array of up to 2048 strings. Token arrays are refused. |
+| `encoding_format` | `float` (default) or `base64` (little-endian float32). |
+| `dimensions` | Keeps the first N values and renormalizes (Matryoshka). EmbeddingGemma supports 768, 512, 256 and 128. |
+| `input_type` (extension) | `document` (default) or `query`. Retrieval models embed the two differently, so embed searches as `query`. |
+
+Usage counts each text's tokens.
+
+### `POST /v1/images/generations`
+
+Runs on every image driver the kit links: `sd-turbo`, `flux2-klein-4b` and the Krea 2 models. Krea 2 runs
+through a content filter that allows everything. What you generate, and the model licenses, are yours to manage.
+
+| Field | Support |
+| --- | --- |
+| `prompt` | Required. |
+| `n` | 1 to 4. Image *i* uses `seed + i`. |
+| `size` | `WIDTHxHEIGHT`, or `auto` (the default) for the export's own size. |
+| `response_format` | `b64_json` only (PNG). The server keeps no files, so it can't return URLs. |
+| `seed`, `steps` (extensions) | Seed (default 0) and denoising steps (default: the model's). |
+
+### `POST /v1/audio/speech`
+
+Runs on `kokoro@1` (`kokoro-82m`) and returns `audio/wav` (16-bit), or `audio/pcm` (raw 16-bit little-endian mono
+at 24 kHz) with `"response_format": "pcm"`. `voice` is a Kokoro voice such as `af_heart` or `bf_emma`. OpenAI's
+voice names (`alloy`, `nova`, …) map to `af_heart`. `speed` ranges from 0.25 to 4.
+
+Kokoro reads phonemes, and the kit ships no grapheme-to-phoneme converter (the usual one, espeak-ng, is GPL).
+Two ways in:
+
+- **Text**, through `--phonemizer-command`. The server runs the command with `/bin/sh -c`, writes the text to its
+  standard input, and reads Kokoro phonemes from its standard output, one utterance per line. `AETHER_LANGUAGE`
+  holds the voice's Kokoro language letter (`a`, `b`, …) and `AETHER_BCP47` its tag (`en-US`, …). For example,
+  with misaki installed: `--phonemizer-command 'python3 -m my_misaki_wrapper'`.
+- **Phonemes**, with `"input_format": "phonemes"`. The input is used as it is, split at spaces into
+  utterances of at most 510 scalars.
+
+Without a phonemizer command, a text request is refused with a message that names both options.
 
 ### `GET /health`
 

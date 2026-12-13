@@ -80,7 +80,10 @@ let package = Package(
         // its API is not frozen (scripts/api-freeze.json).
         .target(
             name: "AetherServer",
-            dependencies: ["Aether", "AetherText", "AetherHost", "AetherRuntime", "AetherCore"],
+            dependencies: [
+                "Aether", "AetherText", "AetherEmbeddings", "AetherImage", "AetherSpeech", "AetherHost", "AetherRuntime",
+                "AetherCore",
+            ],
             swiftSettings: common
         ),
         // The `aether` command. Its folder isn't Sources/aether: that would be Sources/Aether on a case-insensitive disk.
