@@ -519,6 +519,12 @@ public actor Generator {
 
     // MARK: - The loop
 
+    /// Feeds the draft model the prompt; a failure is left to the first round (the draft resyncs there).
+    nonisolated static func prefillDraft(_ speculation: Speculation?, _ prompt: [Int32]) async {
+        guard let speculation else { return }
+        try? await speculation.draft.prefill(prompt)
+    }
+
     private func run(
         _ rendered: RenderedPrompt, _ parameters: GenerationParameters,
         _ continuation: AsyncThrowingStream<GenerationEvent, any Error>.Continuation, boundaries: Boundaries = Boundaries(),
@@ -551,10 +557,15 @@ public actor Generator {
         }
         let (logits, reused): (Logits, Int)
         var constraint = base
+        // A draft model takes the prompt beside the target's prefill (a failure there only costs speculation's first
+        // round a prefill: the draft resyncs then).
+        let speculation = pipelined && imaging == nil && !engine.hasRecurrentState ? parameters.speculation : nil
         do {
             async let first = Self.begin(processors, history, base: base)
+            async let drafted: Void = Self.prefillDraft(speculation, prompt)
             (logits, reused) = try await prepare(prompt, boundaries: boundaries.inPlan(imaging?.plan), images: imaging)
             constraint = try await first
+            await drafted
         } catch {
             liveValid = false
             mirror = []
@@ -585,7 +596,7 @@ public actor Generator {
             stop = state.accept(token)
             if pipelined {
                 mode = await engine.decodeModeDescription
-                if !stop, let speculation = parameters.speculation, !engine.hasRecurrentState, imaging == nil {
+                if !stop, let speculation {
                     var decoder = try SpeculativeGreedyDecoder(
                         target: engine, draft: speculation.draft, draftTokens: speculation.draftTokens, context: prompt,
                         first: token, limit: state.maxTokens - 1)

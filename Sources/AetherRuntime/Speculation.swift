@@ -26,6 +26,34 @@ public actor DraftModel {
     /// The tokens the draft engine holds (tests and diagnostics).
     public var mirroredTokens: [Int32] { mirror }
 
+    /// Feeds the draft `context` (reusing the longest common prefix it holds), so the first ``propose(after:count:)``
+    /// after it feeds nothing but its newest token. The Generator calls it beside the target's prefill, so a long
+    /// prompt's draft prefill doesn't land in the first round.
+    public func prefill(_ context: [Int32]) async throws(AetherError) {
+        guard context.count < engine.maxCapacity else { return }
+        try await sync(to: context, fed: context.count)
+    }
+
+    /// Rewinds to the common prefix of the mirror and `context.prefix(fed)`, then feeds the rest of that prefix.
+    private func sync(to context: [Int32], fed: Int) async throws(AetherError) {
+        do throws(AetherError) {
+            let position = await engine.position
+            var keep = valid && position == mirror.count ? Self.commonPrefix(mirror, context, limit: fed) : 0
+            if keep > position { keep = position }
+            try await engine.rewind(to: keep)
+            mirror = Array(context.prefix(keep))
+            valid = true
+            if keep < fed {
+                _ = try await engine.prefill(Array(context[keep..<fed]), logits: .none)
+                mirror = Array(context.prefix(fed))
+            }
+        } catch {
+            valid = false
+            mirror = []
+            throw error
+        }
+    }
+
     /// Brings the draft to `context` and drafts up to `count` greedy tokens after it. The last token of `context` is
     /// the newest chosen one, not yet fed to either model. Returns fewer tokens at the draft's capacity, and none
     /// when `count` is 0.
@@ -35,16 +63,8 @@ public actor DraftModel {
         let room = engine.maxCapacity - fed
         let count = min(count, room - 1)
         guard count > 0 else { return [] }
+        try await sync(to: context, fed: fed)
         do throws(AetherError) {
-            let position = await engine.position
-            var keep = valid && position == mirror.count ? Self.commonPrefix(mirror, context, limit: fed) : 0
-            if keep > position { keep = position }
-            try await engine.rewind(to: keep)
-            mirror = Array(context.prefix(keep))
-            if keep < fed {
-                _ = try await engine.prefill(Array(context[keep..<fed]), logits: .none)
-                mirror = Array(context.prefix(fed))
-            }
             var drafted: [Int32] = []
             drafted.reserveCapacity(count)
             try await engine.beginGreedy(first: first, limit: count)

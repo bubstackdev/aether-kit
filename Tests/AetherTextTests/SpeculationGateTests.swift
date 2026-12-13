@@ -8,7 +8,7 @@ import Testing
 /// default; run with
 /// `AETHER_GATES=1 scripts/gpu-lease -- swift test --no-parallel --filter SpeculationGateTests`.
 ///
-/// For each of the export gate's prompts it decodes greedily without speculation, then with 2, 4 and 6 draft tokens a
+/// For each of the export gate's prompts it decodes greedily without speculation, then with 2, 3 and 4 draft tokens a
 /// round, and prints decode tok/s, the acceptance rate and tokens per target feed (`GATE spec …`), plus the
 /// rows-all export's prefill time against the default export's when that is present. `AETHER_SPEC_REPORT=<path>`
 /// writes the numbers as JSON.
@@ -87,7 +87,7 @@ struct SpeculationGateTests {
             rows.append(Row(id: c.id, draftTokens: 0, tokens: plain.tokens.count, decodeSeconds: plain.decodeSeconds,
                             tokensPerSecond: Double(plain.tokens.count) / plain.decodeSeconds, identical: true,
                             decodeMode: plain.decodeMode))
-            for k in [2, 4, 6] {
+            for k in [2, 3, 4] {
                 let s = try await Self.reply(target, messages, maxTokens: maxTokens, speculation: Speculation(draft: draft, draftTokens: k))
                 let summary = try #require(s.speculation)
                 #expect(summary.fallback == nil, "\(c.id) k \(k): \(summary.fallback ?? "")")
@@ -110,7 +110,7 @@ struct SpeculationGateTests {
                   + (r.acceptanceRate.map { String(format: ", acceptance %.2f, %.2f tokens/feed", $0, r.tokensPerRound ?? 0) } ?? "")
                   + (r.identical ? "" : ", diverged at \(r.divergedAt ?? -1) (near tie)"))
         }
-        for k in [0, 2, 4, 6] {
+        for k in [0, 2, 3, 4] {
             let these = rows.filter { $0.draftTokens == k }
             let tokens = these.map(\.tokens).reduce(0, +)
             let seconds = these.map(\.decodeSeconds).reduce(0, +)
