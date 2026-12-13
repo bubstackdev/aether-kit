@@ -38,6 +38,13 @@
   with `ModelHost`, local bundles and the errors. The README quick start now leads with `import Aether`. A new opt-in
   gate (`CatalogChatGateTests`) runs `ChatSession(catalog: "qwen3-0.6b")` end to end: install, manifest synthesis,
   host-managed turns across an unload, and token parity with the checked-in manifest. (#223)
+- **Speculative decoding, greedy (part 1).** `GenerationParameters.speculation` (off by default) takes a
+  `Speculation(draft:draftTokens:)`: a `DraftModel` (a small model from the target's tokenizer family, such as
+  qwen3-0.6b for a Qwen3 4B) proposes a few tokens a round, and the target checks them in one feed and keeps those it
+  agrees with. Replies are token-identical to the target's own greedy decode. It applies to plain greedy text replies on
+  a target without recurrent state; a target whose graph returns only the last logits row falls back to its own
+  greedy path. `GenerationSummary.speculation` (`SpeculationSummary`) reports rounds, drafted and accepted tokens. The
+  loop is `SpeculativeGreedyDecoder` in `AetherRuntime`. API-additive. (#225)
 
 ## 0.3.0 — 2026-12-04
 
