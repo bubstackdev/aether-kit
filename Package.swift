@@ -29,7 +29,7 @@ let package = Package(
         .library(name: "AetherDecide", targets: ["AetherDecide"]),
         .library(name: "Aether", targets: ["Aether"]),
         // `aether serve`: the OpenAI-compatible local server (macOS). Outside the frozen library API.
-        .executable(name: "aether", targets: ["aether"]),
+        .executable(name: "aether", targets: ["AetherCLI"]),
     ],
     dependencies: [
         // The only third-party dependency (DESIGN.md §3): tokenizers and Jinja chat templates, for AetherText alone.
@@ -83,7 +83,8 @@ let package = Package(
             dependencies: ["Aether", "AetherText", "AetherHost", "AetherRuntime", "AetherCore"],
             swiftSettings: common
         ),
-        .executableTarget(name: "aether", dependencies: ["AetherServer", "Aether"], swiftSettings: common),
+        // The `aether` command. Its folder isn't Sources/aether: that would be Sources/Aether on a case-insensitive disk.
+        .executableTarget(name: "AetherCLI", dependencies: ["AetherServer", "Aether"], swiftSettings: common),
 
         .testTarget(
             name: "AetherCoreTests",
