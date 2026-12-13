@@ -1,0 +1,17 @@
+{
+  "model": "qwen3-0.6b",
+  "messages": [{"role": "user", "content": "Extract: Alice is 30."}],
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "person",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {"name": {"type": "string"}, "age": {"type": "integer"}},
+        "required": ["name", "age"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

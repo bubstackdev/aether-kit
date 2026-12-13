@@ -254,6 +254,11 @@ model re-exported, new model identities, and where 0.0.7's Krea, video and visio
 - **Model bundles:** 0.1.0 reads `aether.json` per [MANIFEST.md](docs/MANIFEST.md). The 0.0.x prototype manifests, which
   are also named `aether.json`, are rejected as `unknownDriver`.
 
+## Local server
+
+`swift run -c release aether serve --prepare qwen3-0.6b` serves the catalog over an OpenAI-compatible API at
+`http://127.0.0.1:8080/v1`, for any OpenAI client. See [docs/SERVER.md](docs/SERVER.md).
+
 ## Development
 
 ```bash

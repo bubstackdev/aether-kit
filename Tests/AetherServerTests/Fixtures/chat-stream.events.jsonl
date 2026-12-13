@@ -1,0 +1,6 @@
+{"id":"<id>","object":"chat.completion.chunk","created":"<created>","model":"qwen3-0.6b","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null,"logprobs":null}]}
+{"id":"<id>","object":"chat.completion.chunk","created":"<created>","model":"qwen3-0.6b","choices":[{"index":0,"delta":{"content":"Hi"},"finish_reason":null,"logprobs":null}]}
+{"id":"<id>","object":"chat.completion.chunk","created":"<created>","model":"qwen3-0.6b","choices":[{"index":0,"delta":{"content":" there"},"finish_reason":null,"logprobs":null}]}
+{"id":"<id>","object":"chat.completion.chunk","created":"<created>","model":"qwen3-0.6b","choices":[{"index":0,"delta":{},"finish_reason":"length","logprobs":null}]}
+{"id":"<id>","object":"chat.completion.chunk","created":"<created>","model":"qwen3-0.6b","choices":[],"usage":{"prompt_tokens":11,"completion_tokens":8,"total_tokens":19}}
+[DONE]
