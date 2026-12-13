@@ -12,7 +12,8 @@ mixture-of-experts (`qwen3_moe`) and any non-`full_attention` layer type.
 * `position_ids` int32 [1, T] (T dynamic): the running positions 0..T-1, the last S of them the fed tokens';
 * states `keyCache`, `valueCache` [layers, 1, kv_heads, C, head_dim] (C dynamic, the sequence axis 3), written in place
   at rows T-S..T-1;
-* output `logits` [1, 1, vocab]: the last fed row only (`rows: last`).
+* output `logits` [1, 1, vocab]: the last fed row only (`rows: last`, the default); with `rows="all"`, [1, S, vocab],
+  one row per fed token (`rows: all`), which speculative decoding needs to verify a draft's tokens in one call.
 
 Arithmetic (the recipe the 0.0.x Qwen3 exports were qualified with, kept so their greedy output carries over): weights
 and KV stored in float16 (`storage`); the residual stream, matmuls and the head in `dtype` (float16); SDPA in `attention`
@@ -170,9 +171,12 @@ class Decoder(nn.Module):
 
     def __init__(self, cfg: dict, weights: dict[str, torch.Tensor], dtype: torch.dtype = torch.float16,
                  attention: torch.dtype = torch.float32, storage: torch.dtype = torch.float16,
-                 logits: torch.dtype = torch.float16, context: int = CONTEXT_MAX) -> None:
+                 logits: torch.dtype = torch.float16, context: int = CONTEXT_MAX, rows: str = "last") -> None:
         super().__init__()
         check_config(cfg)
+        if rows not in ("last", "all"):
+            raise SystemExit(f"logits rows {rows!r}: last or all")
+        self.rows = rows
         self.cfg, self.dtype, self.storage, self.logits_dtype, self.context = cfg, dtype, storage, logits, context
         self.vocab, self.eps = cfg["vocab_size"], cfg["rms_norm_eps"]
         self.tied = bool(cfg.get("tie_word_embeddings", False))
@@ -205,7 +209,7 @@ class Decoder(nn.Module):
         mask = (positions[None, :] <= p[:, None])[None, None]                        # row i sees keys 0..total-s+i
         for i, layer in enumerate(self.layers):
             x = layer(x, cos, sin, key_cache, value_cache, i, total - s, total, mask)
-        hidden = rms_normalize(x[:, -1:], self.eps) * self.norm.to(self.dtype)
+        hidden = rms_normalize(x if self.rows == "all" else x[:, -1:], self.eps) * self.norm.to(self.dtype)
         head = self.embed if self.head is None else self.head
         return F.linear(hidden, head.to(self.dtype)).to(self.logits_dtype)
 
@@ -244,6 +248,11 @@ def load_weights(checkpoint: Path) -> dict[str, torch.Tensor]:
 
 def step(decoder: Decoder, ids: list[int], start: int, key_cache, value_cache) -> torch.Tensor:
     """One host call, as the engine makes it: feeds `ids` at positions start..start+len-1; last-row logits [vocab]."""
+    return rows(decoder, ids, start, key_cache, value_cache)[-1]
+
+
+def rows(decoder: Decoder, ids: list[int], start: int, key_cache, value_cache) -> torch.Tensor:
+    """One host call returning every row the graph gives: [1, vocab] (`rows: last`) or [len(ids), vocab] (`all`)."""
     total = start + len(ids)
     return decoder(torch.tensor([ids], dtype=torch.int32), torch.arange(total, dtype=torch.int32)[None],
-                   key_cache, value_cache)[0, 0]
+                   key_cache, value_cache)[0]

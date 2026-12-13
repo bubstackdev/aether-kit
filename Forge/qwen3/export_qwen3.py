@@ -18,7 +18,8 @@ The output directory is laid out as an installed revision root, a local bundle o
     OUTPUT/
       .aether/aether.json     the Aether manifest (MANIFEST.md §1.1 `decoder-lm@1`, §2)
       decoder.aimodel         input_ids, position_ids i32 [1,S] / [1,T]; states keyCache/valueCache f16
-                              [layers,1,kv_heads,C,head_dim]; logits [1,1,vocab] (the last fed row)
+                              [layers,1,kv_heads,C,head_dim]; logits [1,1,vocab] (the last fed row), or
+                              [1,S,vocab] with `--logits-rows all` (every fed row, for speculative decoding)
       tokenizer/              the checkpoint's tokenizer files and chat template, unmodified
       LICENSE, NOTICE, README.md
       SHA256SUMS, export-report.json, forge-log.jsonl
@@ -219,7 +220,7 @@ def thinking(template: str) -> dict | None:
 # MARK: the manifest (MANIFEST.md §1.1 decoder-lm@1, §2.3 graphs, §2.4 tokenizer)
 
 def manifest(files: dict[str, dict], report: dict, platform_name: str, prec: dict, pin: dict, stops: list[tuple[int, str]],
-             template: str, context: int, template_sha: str = "0" * 64) -> dict:
+             template: str, context: int, template_sha: str = "0" * 64, rows: str = "last") -> dict:
     ref = f"{pin['repository']}@{pin['revision']}"
     return {
         "schema": 1,
@@ -232,13 +233,14 @@ def manifest(files: dict[str, dict], report: dict, platform_name: str, prec: dic
             "decoder": {
                 "file": f"main:{DECODER_ASSET}", "function": FUNCTION,
                 "inputs": {"tokens": "input_ids", "positions": "position_ids"},
-                "outputs": {"logits": {"name": "logits", "rows": "last"}},
+                "outputs": {"logits": {"name": "logits", "rows": rows}},
                 "states": {"sequence": [{"tensors": DECODER_STATES, "kind": "kv", "seqAxis": 3}]},
                 "limits": {"maxContext": context, "prefillChunk": g.PREFILL_MAX},
                 "compute": COMPUTE, "expectFrequentReshapes": True,
                 "x-notes": (f"Running contract: input_ids [1,S] (S 1..{g.PREFILL_MAX}), position_ids [1,T] = 0..T-1 "
                             "(the last S are the fed tokens'), keyCache/valueCache written in place at rows T-S..T-1; "
-                            f"logits are the last fed row only. maxContext is the graph's position and KV axis bound "
+                            + ("logits are the last fed row only. " if rows == "last" else "logits are one row per fed token. ")
+                            + f"maxContext is the graph's position and KV axis bound "
                             f"(the checkpoint declares {report.get('declaredContext', 'its own')})."),
             },
         },
@@ -286,7 +288,10 @@ def sample_manifest(platform_name: str) -> dict:
                     [(151645, "<|im_end|>"), (151643, "<|endoftext|>")], "", g.CONTEXT_MAX)
 
 
-def notice(pin: dict, cfg: dict, weights: str) -> str:
+ROWS_TEXT = {"last": "last-row logits", "all": "logits for every fed token"}
+
+
+def notice(pin: dict, cfg: dict, weights: str, rows: str = "last") -> str:
     base = f", a derivative of {pin['base']}," if pin.get("base") else ""
     return "\n".join([
         f"{pin['repository']} (Aether-Kit Core AI export)",
@@ -295,7 +300,7 @@ def notice(pin: dict, cfg: dict, weights: str) -> str:
         f"licensed under the {pin['license']} license (LICENSE).",
         "",
         "Modifications: Aether-Kit's Forge exporter (Forge/qwen3/) re-expressed the decoder as one Core AI graph with",
-        f"in-place KV states ({cfg['num_hidden_layers']} layers) and last-row logits; the q/k/v projections are",
+        f"in-place KV states ({cfg['num_hidden_layers']} layers) and {ROWS_TEXT[rows]}; the q/k/v projections are",
         "concatenated, " + ("and the weights were rounded from bfloat16 to float16." if weights == "float16"
                             else "and the weights were widened from bfloat16 to float32."),
         "The tokenizer files and chat template are the checkpoint's, unmodified.",
@@ -304,7 +309,7 @@ def notice(pin: dict, cfg: dict, weights: str) -> str:
     ])
 
 
-def readme(pin: dict, cfg: dict, prec: dict, context: int) -> str:
+def readme(pin: dict, cfg: dict, prec: dict, context: int, rows: str = "last") -> str:
     return "\n".join([
         "---",
         f"license: {pin['license'].lower()}",
@@ -319,7 +324,7 @@ def readme(pin: dict, cfg: dict, prec: dict, context: int) -> str:
         "by [Aether-Kit](https://github.com/bubstackdev/aether-kit)'s Forge exporter (`Forge/qwen3/`) as one Core AI graph",
         f"(`{DECODER_ASSET}`): the Qwen3 decoder ({cfg['num_hidden_layers']} layers, hidden {cfg['hidden_size']},",
         f"{cfg['num_attention_heads']} query / {cfg['num_key_value_heads']} KV heads) with in-place KV states, up to",
-        f"{context} positions, and last-row logits. Precision: {prec['components']['decoder']}.",
+        f"{context} positions, and {ROWS_TEXT[rows]}. Precision: {prec['components']['decoder']}.",
         "",
         "Load it with Aether-Kit (`decoder-lm@1`, macOS) from its folder; the manifest is `.aether/aether.json`.",
         "",
@@ -341,6 +346,8 @@ def main() -> None:
     parser.add_argument("--compute", choices=["float16", "float32"], default=DECODER_COMPUTE)
     parser.add_argument("--attention", choices=["float16", "float32"], default=ATTENTION)
     parser.add_argument("--logits", choices=["float16", "float32"], default=LOGITS)
+    parser.add_argument("--logits-rows", choices=["last", "all"], default="last",
+                        help="logits for the last fed token only, or for every fed token (speculative decoding)")
     parser.add_argument("--layers", type=int, help="debug: keep only the first N decoder layers")
     parser.add_argument("--creation-date", default=CREATION_DATE)
     args = parser.parse_args()
@@ -374,7 +381,7 @@ def main() -> None:
                    "verified": {}},
         "precision": prec,
         "precisionArgs": {"weights": args.weights, "compute": args.compute, "attention": args.attention,
-                          "logits": args.logits},
+                          "logits": args.logits, "logitsRows": args.logits_rows},
         "prefillMax": g.PREFILL_MAX, "contextMax": args.context, "compute": COMPUTE, "conversion": {}, "stages": {},
     }
     report_path = args.output / "export-report.json"
@@ -403,14 +410,16 @@ def main() -> None:
                    if not k.startswith("model.layers.") or int(k.split(".")[2]) < args.layers}
         report["debugLayers"] = args.layers
     decoder = g.Decoder(cfg, weights, dtype=g.DTYPES[args.compute], attention=g.DTYPES[args.attention],
-                        storage=g.DTYPES[args.weights], logits=g.DTYPES[args.logits], context=args.context).eval()
+                        storage=g.DTYPES[args.weights], logits=g.DTYPES[args.logits], context=args.context,
+                        rows=args.logits_rows).eval()
     del weights
     gc.collect()
     report["stages"]["load-weights"] = log.done("load-weights")
 
     log.start("export-decoder")
     description = (f"Qwen3 decoder ({pin['repository']}@{pin['revision'][:12]}): input_ids, position_ids i32 with "
-                   f"in-place keyCache/valueCache states -> last-row logits {SHORT[args.logits]} [1,1,{cfg['vocab_size']}].")
+                   f"in-place keyCache/valueCache states -> {ROWS_TEXT[args.logits_rows]} {SHORT[args.logits]} "
+                   f"[1,{1 if args.logits_rows == 'last' else 'S'},{cfg['vocab_size']}].")
     report["conversion"]["decoder"] = convert(decoder, args.output / DECODER_ASSET, creation_date, description, pin)
     del decoder
     gc.collect()
@@ -425,8 +434,8 @@ def main() -> None:
     (args.output / "tokenizer/chat_template.jinja").write_text(template, encoding="utf-8", newline="")
     shutil.copyfile(HERE.parent.parent / "LICENSE" if pin["license"] == "Apache-2.0" else snapshot / "LICENSE",
                     args.output / "LICENSE")
-    (args.output / "NOTICE").write_text(notice(pin, cfg, args.weights))
-    (args.output / "README.md").write_text(readme(pin, cfg, prec, args.context))
+    (args.output / "NOTICE").write_text(notice(pin, cfg, args.weights, args.logits_rows))
+    (args.output / "README.md").write_text(readme(pin, cfg, prec, args.context, args.logits_rows))
     files = {str(p.relative_to(args.output)): {"bytes": p.stat().st_size, "sha256": g.sha256_file(p)}
              for p in tree_files(args.output) if str(p.relative_to(args.output)) not in NOT_BUNDLE}
     report["bundleBytes"] = sum(f["bytes"] for f in files.values())
@@ -435,7 +444,7 @@ def main() -> None:
     (args.output / ".aether").mkdir()
     manifest_path = args.output / ".aether/aether.json"
     doc = manifest(files, report, args.platform, prec, pin, stops, template, args.context,
-                   template_sha=g.sha256_file(args.output / "tokenizer/chat_template.jinja"))
+                   template_sha=g.sha256_file(args.output / "tokenizer/chat_template.jinja"), rows=args.logits_rows)
     manifest_path.write_text(json.dumps(doc, indent=2) + "\n")
     report["aetherJSONSHA256"] = g.sha256_file(manifest_path)
     save()
