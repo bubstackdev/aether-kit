@@ -28,6 +28,8 @@ let package = Package(
         .library(name: "AetherEmbeddings", targets: ["AetherEmbeddings"]),
         .library(name: "AetherDecide", targets: ["AetherDecide"]),
         .library(name: "Aether", targets: ["Aether"]),
+        // `aether serve`: the OpenAI-compatible local server (macOS). Outside the frozen library API.
+        .executable(name: "aether", targets: ["aether"]),
     ],
     dependencies: [
         // The only third-party dependency (DESIGN.md §3): tokenizers and Jinja chat templates, for AetherText alone.
@@ -74,6 +76,14 @@ let package = Package(
             ],
             swiftSettings: common
         ),
+        // The local server behind `aether serve` (OpenAI-compatible HTTP over the one-call ops). Not a library product:
+        // its API is not frozen (scripts/api-freeze.json).
+        .target(
+            name: "AetherServer",
+            dependencies: ["Aether", "AetherText", "AetherHost", "AetherRuntime", "AetherCore"],
+            swiftSettings: common
+        ),
+        .executableTarget(name: "aether", dependencies: ["AetherServer", "Aether"], swiftSettings: common),
 
         .testTarget(
             name: "AetherCoreTests",
@@ -152,5 +162,13 @@ let package = Package(
         ),
         // The umbrella's one-call ops: refusals that happen before anything downloads.
         .testTarget(name: "AetherTests", dependencies: ["Aether"], swiftSettings: common),
+        // The server's HTTP parsing and OpenAI translation, against recorded OpenAI-format fixtures and a scripted
+        // backend (no model, no GPU), plus one loopback round trip.
+        .testTarget(
+            name: "AetherServerTests",
+            dependencies: ["AetherServer", "AetherText", "AetherCore"],
+            resources: [.copy("Fixtures")],
+            swiftSettings: common
+        ),
     ]
 )

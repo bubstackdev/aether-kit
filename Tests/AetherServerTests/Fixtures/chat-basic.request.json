@@ -1,0 +1,14 @@
+{
+  "model": "qwen3-0.6b",
+  "messages": [
+    {"role": "developer", "content": "You are a helpful assistant."},
+    {"role": "user", "content": "Hello!"}
+  ],
+  "max_completion_tokens": 64,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "seed": 42,
+  "stop": ["\n\n"],
+  "user": "ignored-by-the-server",
+  "frequency_penalty": 0
+}

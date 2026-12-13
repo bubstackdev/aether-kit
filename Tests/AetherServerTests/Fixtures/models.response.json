@@ -1,0 +1,7 @@
+{
+  "object": "list",
+  "data": [
+    {"id": "qwen3-0.6b", "object": "model", "created": 0, "owned_by": "aether", "aether": {"task": "text-generation", "status": "ready"}},
+    {"id": "sd-turbo", "object": "model", "created": 0, "owned_by": "aether", "aether": {"task": "text-to-image", "status": "needs_download", "download_bytes": 2500000000}}
+  ]
+}

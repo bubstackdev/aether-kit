@@ -4,6 +4,12 @@
 
 ### Added
 
+- **`aether serve`: an OpenAI-compatible local server (part 1).** A new `aether` executable serves the catalog's
+  models over HTTP on this Mac: `GET /v1/models` (with each model's install status) and `POST /v1/chat/completions`
+  (streaming, tools, `json_schema` structured output, images as `data:` URLs, `reasoning_content`), every model hosted
+  through `ModelHost`. Binds to `127.0.0.1` by default, checks `Host` against DNS rebinding, and takes an optional API
+  key and an `X-Aether-Priority` GPU priority header. Outside the frozen API. See [docs/SERVER.md](docs/SERVER.md).
+  (#227)
 - **One loading path per model.** `LoadOptions.init` defaults every parameter (`device: .current`, `.default` cache
   policy and cache), so `LoadOptions()` and `LoadOptions(device:)` replace the spelled-out form. New
   `InstalledBundle.local(url:)` makes a bundle from a model on disk (an H3 or Forge export) from its manifest, without

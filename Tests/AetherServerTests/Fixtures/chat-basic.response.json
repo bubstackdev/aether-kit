@@ -1,0 +1,19 @@
+{
+  "id": "<id>",
+  "object": "chat.completion",
+  "created": "<created>",
+  "model": "qwen3-0.6b",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Hello! How can I help you today?",
+        "reasoning_content": "The user greets me."
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "usage": {"prompt_tokens": 19, "completion_tokens": 10, "total_tokens": 29}
+}
