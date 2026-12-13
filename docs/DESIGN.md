@@ -832,7 +832,7 @@ ready to promote when:
 | M3 | AetherFoundationModels | Two-turn `LanguageModelSession` recall, a tool call (Hermes), and `@Generable` guided output |
 | M4 | AetherVision + AetherEmbeddings | Detector, depth, CLIP and embedder parity gates |
 | M5 | AetherDecide (LM readout) | Matches recorded distributions on a decision fixture |
-| M6 | AetherHost + `Aether` ops + doctor | Capability/prepare/residency tests; ops cookbook |
+| M6 | AetherHost + `Aether` ops + doctor | Capability/prepare/residency tests; ops cookbook ([COOKBOOK.md](COOKBOOK.md)) |
 
 ## 15. Risks and unknowns (each should become a lab question)
 
