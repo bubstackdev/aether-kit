@@ -45,6 +45,13 @@
   a target without recurrent state; a target whose graph returns only the last logits row falls back to its own
   greedy path. `GenerationSummary.speculation` (`SpeculationSummary`) reports rounds, drafted and accepted tokens. The
   loop is `SpeculativeGreedyDecoder` in `AetherRuntime`. API-additive. (#225)
+- **Speculative decoding on a real pair (part 2).** `Forge/qwen3/export_qwen3.py --logits-rows all` exports a Qwen3
+  decoder whose logits keep every fed row (`rows: all`), so a target can check a draft's tokens in one feed. On an
+  M-series Mac, prefill took no longer (1,200 tokens: 0.95 s against 1.06 s for the last-row export), and a feed of up
+  to 7 tokens costs about one decode step (21–22 ms on the 4B). `SpeculationGateTests` runs qwen3-0.6b drafting for the
+  Forge Qwen3 4B with every row: replies equal plain greedy up to near ties, and decoding went from 51.8 to about 65 tok/s
+  overall (k = 2–4, release build), up to 2× on copy edits. The draft now takes the prompt beside the target's prefill
+  (`DraftModel.prefill(_:)`), and `Speculation`'s default is 3 draft tokens a round. (#225)
 
 ## 0.3.0 — 2026-12-04
 

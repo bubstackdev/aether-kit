@@ -42,10 +42,11 @@ public struct GenerationParameters: Sendable {
 /// (``SpeculativeGreedyDecoder``).
 public struct Speculation: Sendable {
     public var draft: DraftModel
-    /// Tokens the draft proposes per round (default 4).
+    /// Tokens the draft proposes per round. The default, 3, was the steadiest for qwen3-0.6b drafting for a Qwen3 4B
+    /// (SpeculationGateTests).
     public var draftTokens: Int
 
-    public init(draft: DraftModel, draftTokens: Int = 4) {
+    public init(draft: DraftModel, draftTokens: Int = 3) {
         self.draft = draft
         self.draftTokens = draftTokens
     }

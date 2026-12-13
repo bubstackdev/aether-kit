@@ -6,7 +6,12 @@ import Testing
 /// `AETHER_LAB_MODELS`) drafting for the Forge Qwen3 4B exported with `--logits-rows all`
 /// (`forge-outputs/huihui-qwen3-4b-instruct-2507-abliterated-rows-all`, or `AETHER_QWEN3_ROWS_ALL_EXPORT`). Off by
 /// default; run with
-/// `AETHER_GATES=1 scripts/gpu-lease -- swift test --no-parallel --filter SpeculationGateTests`.
+/// `AETHER_GATES=1 scripts/gpu-lease -- swift test -c release -Xswiftc -enable-testing --scratch-path .build-release
+/// --no-parallel --filter SpeculationGateTests`. Time it in release with the GPU otherwise idle: a debug build's host
+/// work (logits readback, the draft's steps) costs more than speculation saves.
+///
+/// 2026-12-13, M-series Mac, release: plain greedy 51.8 tok/s overall; 66.9, 64.3 and 65.9 tok/s with 2, 3 and 4 draft
+/// tokens a round (acceptance 0.12–0.75 by prompt); a feed of 1–7 tokens with every row 20.8–22.5 ms.
 ///
 /// For each of the export gate's prompts it decodes greedily without speculation, then with 2, 3 and 4 draft tokens a
 /// round, and prints decode tok/s, the acceptance rate and tokens per target feed (`GATE spec …`), plus the
