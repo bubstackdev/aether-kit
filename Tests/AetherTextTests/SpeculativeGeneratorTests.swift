@@ -1,0 +1,99 @@
+import Foundation
+import Testing
+@testable import AetherText
+import AetherTestSupport
+
+/// `GenerationParameters.speculation` through the Generator (issue #225): the same replies as without it, the
+/// accounting in the summary, prefix reuse kept, and the replies that ignore it.
+@Suite("Generator speculative decoding (fake)")
+struct SpeculativeGeneratorTests {
+    /// The echo reply with every third letter wrong: a draft from the same "tokenizer" that is often right.
+    static let sloppy: @Sendable ([Int32]) -> [Int32] = { prefix in
+        FakeChat.echo(prefix).enumerated().map { i, t in i % 3 == 2 ? 10 + (t - 10 + 1) % 26 : t }
+    }
+
+    static func draft(_ reply: @escaping @Sendable ([Int32]) -> [Int32] = sloppy) async throws -> DraftModel {
+        let fake = FakeLM(FakeLM.Config(predict: FakeChat.scripted(reply)))
+        let engine = try await DecoderEngine(
+            step: fake, graph: fake.manifestGraph(), device: FakeChat.device, options: DecoderEngine.Options(memoryBudget: .bytes(1 << 30)))
+        return try DraftModel(engine: engine)
+    }
+
+    static let conversations: [[ChatMessage]] = [
+        [.user("hello there")],
+        [.system("be brief"), .user("what is the plan for today")],
+        [.user("a")],
+    ]
+
+    @Test(arguments: [1, 2, 4, 6])
+    func repliesEqualTheTargetsWithoutSpeculation(draftTokens: Int) async throws {
+        let plain = try await FakeChat.generator()
+        let speculative = try await FakeChat.generator()
+        let speculation = Speculation(draft: try await Self.draft(), draftTokens: draftTokens)
+        for messages in Self.conversations {
+            let expected = try await FakeChat.collect(plain.generate(messages, parameters: GenerationParameters(maxTokens: 32)))
+            let got = try await FakeChat.collect(speculative.generate(
+                messages, parameters: GenerationParameters(maxTokens: 32, speculation: speculation)))
+            let a = try #require(expected.summary), b = try #require(got.summary)
+            #expect(got.text == expected.text)
+            #expect(b.tokens == a.tokens)
+            #expect(b.stopReason == a.stopReason)
+            let s = try #require(b.speculation)
+            #expect(s.fallback == nil)
+            #expect(s.rounds > 0)
+            // A stop token can end the reply before the round's last accepted token.
+            #expect(s.accepted + s.rounds >= b.tokens.count - 1)
+            #expect(b.decodeMode.hasPrefix("speculative greedy"))
+            #expect(a.speculation == nil)
+        }
+    }
+
+    @Test func aMaxTokensLimitEndsTheReplyAtTheSameToken() async throws {
+        let plain = try await FakeChat.generator(reply: { _ in Vocab.tokens("abcdefghijklmnopqrstuvwxyz") })
+        let speculative = try await FakeChat.generator(reply: { _ in Vocab.tokens("abcdefghijklmnopqrstuvwxyz") })
+        let speculation = Speculation(draft: try await Self.draft { _ in Vocab.tokens("abcdefghijklmnopqrstuvwxyz") })
+        for limit in [1, 2, 5, 9] {
+            let messages: [ChatMessage] = [.user("go")]
+            let a = try #require(try await FakeChat.collect(plain.generate(messages, parameters: GenerationParameters(maxTokens: limit))).summary)
+            let b = try #require(try await FakeChat.collect(speculative.generate(
+                messages, parameters: GenerationParameters(maxTokens: limit, speculation: speculation))).summary)
+            #expect(b.tokens == a.tokens && b.tokens.count == limit)
+            #expect(b.stopReason == .maxTokens)
+        }
+    }
+
+    /// The Generator's mirror stays in step with the target, so the next turn reuses the reply's prefix exactly as
+    /// without speculation.
+    @Test func theNextTurnReusesThePrefix() async throws {
+        let plain = ChatSession(generator: try await FakeChat.generator(), configuration: .init(parameters: GenerationParameters(maxTokens: 32)))
+        let speculation = Speculation(draft: try await Self.draft())
+        let fast = ChatSession(generator: try await FakeChat.generator(),
+                               configuration: .init(parameters: GenerationParameters(maxTokens: 32, speculation: speculation)))
+        for turn in ["hello there", "and now", "one more"] {
+            let a = try await FakeChat.collect(await plain.respond(to: turn))
+            let b = try await FakeChat.collect(await fast.respond(to: turn))
+            #expect(a.text == b.text)
+            #expect(a.summary?.reusedTokens == b.summary?.reusedTokens)
+        }
+    }
+
+    /// Speculation is a greedy-path feature: sampling, a repetition penalty or a logits processor ignore it.
+    @Test func sampledRepliesIgnoreIt() async throws {
+        let g = try await FakeChat.generator()
+        var parameters = GenerationParameters(maxTokens: 16, speculation: Speculation(draft: try await Self.draft()))
+        parameters.sampling = SamplingParameters(temperature: 0.7, seed: 3)
+        let reply = try await FakeChat.collect(g.generate([.user("hello")], parameters: parameters))
+        #expect(reply.summary?.speculation == nil)
+        #expect(reply.summary?.decodeMode.hasPrefix("speculative") == false)
+    }
+
+    @Test func aRecurrentTargetIgnoresIt() async throws {
+        let plain = try await FakeChat.generator(recurrent: true)
+        let g = try await FakeChat.generator(recurrent: true)
+        let speculation = Speculation(draft: try await Self.draft())
+        let a = try await FakeChat.collect(plain.generate([.user("hello")], parameters: GenerationParameters(maxTokens: 16)))
+        let b = try await FakeChat.collect(g.generate([.user("hello")], parameters: GenerationParameters(maxTokens: 16, speculation: speculation)))
+        #expect(a.text == b.text)
+        #expect(b.summary?.speculation == nil)
+    }
+}

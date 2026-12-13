@@ -33,6 +33,13 @@
   family before anything downloads, then runs through the host. New: `ModelStore.shared` (the default store),
   `ModelHost.load(_:policy:load:)` (a model kept by its owner, measured through its first request),
   `DecoderEngine.releaseGraphs()`, and `Generator: HostedModel`. The `Aether` module joins the API freeze. (#223)
+- **Speculative decoding, greedy (part 1).** `GenerationParameters.speculation` (off by default) takes a
+  `Speculation(draft:draftTokens:)`: a `DraftModel` (a small model from the target's tokenizer family, such as
+  qwen3-0.6b for a Qwen3 4B) proposes a few tokens a round, and the target checks them in one feed and keeps those it
+  agrees with. Replies are token-identical to the target's own greedy decode. It applies to plain greedy text replies on
+  a target without recurrent state; a target whose graph returns only the last logits row falls back to its own
+  greedy path. `GenerationSummary.speculation` (`SpeculationSummary`) reports rounds, drafted and accepted tokens. The
+  loop is `SpeculativeGreedyDecoder` in `AetherRuntime`. API-additive. (#225)
 
 ## 0.3.0 — 2026-12-04
 

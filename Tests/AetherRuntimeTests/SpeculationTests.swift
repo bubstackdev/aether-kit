@@ -1,0 +1,186 @@
+import Foundation
+import Testing
+@testable import AetherRuntime
+import AetherTestSupport
+
+/// Speculative decoding on the fake decoder (issue #225): the output is the target's greedy output token for token,
+/// whatever the draft proposes, and the acceptance accounting matches what the draft got right.
+@Suite("Speculative decoding (fake)")
+struct SpeculationTests {
+    typealias T = DecoderEngineTests
+    static let target = FakeLM.mixing(vocab: 64)
+
+    /// A draft that agrees with the target except where `wrong(context)` says it doesn't.
+    static func draftPredict(wrong: @escaping @Sendable ([Int32]) -> Bool) -> @Sendable ([Int32]) -> Int32 {
+        { context in
+            let t = target(context)
+            return wrong(context) ? (t + 1) % 64 : t
+        }
+    }
+
+    static func engines(
+        draft: @escaping @Sendable ([Int32]) -> Int32, targetConfig: FakeLM.Config = FakeLM.Config(), capacity: Int? = nil
+    ) async throws -> (target: DecoderEngine, draft: DraftModel) {
+        let (target, _, _) = try await T.engine(targetConfig, options: T.options(capacity: capacity))
+        let (draftEngine, _, _) = try await T.engine(FakeLM.Config(predict: draft))
+        return (target, try DraftModel(engine: draftEngine))
+    }
+
+    /// Prefills `prompt` on the target, decodes speculatively and returns the tokens after the first, the first and
+    /// the decoder's summary. `stopAfter` stops consuming early.
+    static func speculate(
+        _ target: DecoderEngine, _ draft: DraftModel, prompt: [Int32], k: Int = 4, limit: Int, stopAfter: Int? = nil
+    ) async throws -> (first: Int32, tokens: [Int32], summary: SpeculationSummary) {
+        let logits = try #require(try await target.prefill(prompt))
+        let first = try Logits.argmax(logits.last)
+        var decoder = try SpeculativeGreedyDecoder(target: target, draft: draft, draftTokens: k, context: prompt, first: first, limit: limit)
+        var out: [Int32] = []
+        while out.count < (stopAfter ?? .max), let next = try await decoder.next() { out.append(next) }
+        let returned = try await decoder.end()
+        #expect(returned == out.count)
+        return (first, out, decoder.summary)
+    }
+
+    /// Greedy from the prompt's end, the first token included.
+    static func reference(_ prompt: [Int32], count: Int) -> [Int32] { T.expectedGreedy(prompt, count: count) }
+
+    @Test func outputIsTheTargetsGreedyWhateverTheDraftProposes() async throws {
+        let prompt = T.prompt(37)
+        for wrong in [{ (_: [Int32]) in false }, { $0.count % 3 == 0 }, { $0.count % 2 == 1 }, { _ in true }]
+            as [@Sendable ([Int32]) -> Bool]
+        {
+            for k in [1, 3, 4, 7] {
+                let (target, draft) = try await Self.engines(draft: Self.draftPredict(wrong: wrong))
+                let run = try await Self.speculate(target, draft, prompt: prompt, k: k, limit: 40)
+                #expect([run.first] + run.tokens == Self.reference(prompt, count: 41), "k \(k)")
+                // The target holds the prompt, the first token and every returned token but the last.
+                #expect(await target.position == prompt.count + run.tokens.count)
+                #expect(run.summary.accepted <= run.summary.drafted)
+                #expect(run.summary.accepted + run.summary.rounds == run.tokens.count)
+                #expect(run.summary.fallback == nil)
+            }
+        }
+    }
+
+    @Test func aPerfectDraftReturnsDraftTokensPlusOnePerRound() async throws {
+        let (target, draft) = try await Self.engines(draft: Self.target)
+        let run = try await Self.speculate(target, draft, prompt: T.prompt(20), k: 4, limit: 20)
+        #expect(run.tokens.count == 20)
+        #expect(run.summary.rounds == 4)
+        #expect(run.summary.drafted == 16)
+        #expect(run.summary.accepted == 16)
+        #expect(run.summary.acceptanceRate == 1)
+        #expect(run.summary.tokensPerRound == 5)
+    }
+
+    @Test func aDraftThatIsAlwaysWrongCostsOneRoundPerToken() async throws {
+        let (target, draft) = try await Self.engines(draft: Self.draftPredict(wrong: { _ in true }))
+        let prompt = T.prompt(20)
+        let run = try await Self.speculate(target, draft, prompt: prompt, k: 3, limit: 12)
+        #expect([run.first] + run.tokens == Self.reference(prompt, count: 13))
+        #expect(run.summary.rounds == 12)
+        #expect(run.summary.accepted == 0)
+        // Three proposals a round until three tokens are left, then 2, 1 and none (the last token is the target's own).
+        #expect(run.summary.drafted == 9 * 3 + 2 + 1 + 0)
+        #expect(run.summary.acceptanceRate == 0)
+    }
+
+    /// The accounting, counted against the draft's own rule: a draft wrong exactly where the context length is a
+    /// multiple of 5 accepts every proposal before that position in a round.
+    @Test func acceptanceAccountingMatchesWhereTheDraftIsWrong() async throws {
+        let wrongAt: @Sendable (Int) -> Bool = { $0 % 5 == 0 }
+        let wrong: @Sendable ([Int32]) -> Bool = { wrongAt($0.count) }
+        let (target, draft) = try await Self.engines(draft: Self.draftPredict(wrong: wrong))
+        let prompt = T.prompt(21)
+        let k = 4, limit = 30
+        let run = try await Self.speculate(target, draft, prompt: prompt, k: k, limit: limit)
+        let full = Self.reference(prompt, count: limit + 1)
+        #expect([run.first] + run.tokens == full)
+        // Simulate: each round the draft proposes min(k, remaining - 1) tokens after the newest chosen one; the i-th
+        // proposal follows a context of `held + i` tokens (held: the prompt and every token chosen before it).
+        var rounds = 0, drafted = 0, accepted = 0, returned = 0
+        while returned < limit {
+            let proposals = min(k, limit - returned - 1)
+            let held = prompt.count + 1 + returned
+            var a = 0
+            while a < proposals, !wrongAt(held + a) { a += 1 }
+            rounds += 1
+            drafted += proposals
+            accepted += a
+            returned += a + 1
+        }
+        #expect(run.summary == SpeculationSummary(rounds: rounds, drafted: drafted, accepted: accepted))
+    }
+
+    @Test func stoppingEarlyLeavesTheTargetAtTheReturnedTokens() async throws {
+        let (target, draft) = try await Self.engines(draft: Self.target)
+        let prompt = T.prompt(15)
+        // Mid-round: the first round returns five tokens; stop after three.
+        let run = try await Self.speculate(target, draft, prompt: prompt, k: 4, limit: 20, stopAfter: 3)
+        #expect(run.tokens.count == 3)
+        #expect(await target.position == prompt.count + 3)
+        // And the state is the greedy one: continuing by stepping gives the reference.
+        let full = Self.reference(prompt, count: 10)
+        #expect([run.first] + run.tokens == Array(full.prefix(4)))
+        let logits = try await target.step(run.tokens.last!)
+        #expect(try Logits.argmax(logits.last) == full[4])
+    }
+
+    @Test func endingBeforeAnyTokenLeavesTheFirstUnfed() async throws {
+        let (target, draft) = try await Self.engines(draft: Self.target)
+        let prompt = T.prompt(9)
+        let run = try await Self.speculate(target, draft, prompt: prompt, limit: 10, stopAfter: 0)
+        #expect(run.tokens.isEmpty)
+        #expect(await target.position == prompt.count)
+    }
+
+    @Test func theDraftReusesItsStateAcrossRoundsAndRequests() async throws {
+        let (target, draft) = try await Self.engines(draft: Self.draftPredict(wrong: { $0.count % 4 == 0 }))
+        let prompt = T.prompt(30)
+        let run = try await Self.speculate(target, draft, prompt: prompt, limit: 16)
+        let mirrored = await draft.mirroredTokens
+        #expect(mirrored.starts(with: prompt + [run.first]))
+        #expect(await draft.engine.position == mirrored.count)
+        // A second request on a shorter prompt rewinds the draft and stays exact.
+        try await target.rewind(to: 0)
+        let shorter = Array(prompt.prefix(12))
+        let again = try await Self.speculate(target, draft, prompt: shorter, limit: 16)
+        #expect([again.first] + again.tokens == Self.reference(shorter, count: 17))
+    }
+
+    @Test func aTargetWithOnlyTheLastRowFallsBackToItsOwnGreedyDecode() async throws {
+        var config = FakeLM.Config()
+        config.lastRowOnly = true
+        let (target, draft) = try await Self.engines(draft: Self.target, targetConfig: config)
+        let prompt = T.prompt(18)
+        let run = try await Self.speculate(target, draft, prompt: prompt, limit: 12)
+        #expect([run.first] + run.tokens == Self.reference(prompt, count: 13))
+        #expect(run.summary.fallback != nil)
+        #expect(run.summary.rounds == 0)
+        #expect(await target.position == prompt.count + 12)
+    }
+
+    @Test func decodingStopsAtTheTargetsCapacity() async throws {
+        let (target, draft) = try await Self.engines(draft: Self.target, capacity: 40)
+        let prompt = T.prompt(30)
+        let run = try await Self.speculate(target, draft, prompt: prompt, limit: 100)
+        // 30 prompt tokens and room for 10 more fed: the first and nine returned, then one more chosen.
+        #expect(run.tokens.count == 10)
+        #expect([run.first] + run.tokens == Self.reference(prompt, count: 11))
+        #expect(await target.position == 40)
+    }
+
+    @Test func recurrentEnginesAreRefused() async throws {
+        let (recurrent, _, _) = try await T.engine(FakeLM.Config(recurrent: true))
+        #expect(throws: AetherError.self) { _ = try DraftModel(engine: recurrent) }
+        let (plain, _, _) = try await T.engine()
+        let draft = try DraftModel(engine: plain)
+        #expect(throws: AetherError.self) {
+            _ = try SpeculativeGreedyDecoder(target: recurrent, draft: draft, draftTokens: 4, context: [], first: 1, limit: 4)
+        }
+        let (target, _, _) = try await T.engine()
+        #expect(throws: AetherError.self) {
+            _ = try SpeculativeGreedyDecoder(target: target, draft: draft, draftTokens: 0, context: [], first: 1, limit: 4)
+        }
+    }
+}

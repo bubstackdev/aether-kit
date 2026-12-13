@@ -1,0 +1,228 @@
+/// A small model that drafts tokens for a larger one (speculative decoding, issue #225): the draft proposes a few
+/// tokens greedily, the target checks them all in one feed, and every token the target agrees with costs one draft
+/// step instead of one target step. The output is the target's own: speculation changes how fast tokens come, never
+/// which ones.
+///
+/// A `DraftModel` owns its engine and a mirror of the tokens that engine holds, so consecutive requests (and
+/// consecutive rounds of one request) reuse the draft's state by rewinding to the longest common prefix. The draft
+/// must share the target's tokenizer (Qwen3 0.6B drafting for Qwen3 4B): its token ids are read as the target's.
+/// One draft can serve several generators; its calls are serialized by the actor, and a context switch costs a
+/// rewind and a prefill.
+///
+/// The draft engine must not have recurrent state (it is rewound to arbitrary positions every round).
+public actor DraftModel {
+    public nonisolated let engine: any LanguageEngine
+    /// The tokens the draft engine holds (its position, when `valid`).
+    private var mirror: [Int32] = []
+    private var valid = true
+
+    public init(engine: any LanguageEngine) throws(AetherError) {
+        guard !engine.hasRecurrentState else {
+            throw .unsupportedOperation("a draft model with recurrent state (speculation rewinds the draft every round)")
+        }
+        self.engine = engine
+    }
+
+    /// The tokens the draft engine holds (tests and diagnostics).
+    public var mirroredTokens: [Int32] { mirror }
+
+    /// Brings the draft to `context` and drafts up to `count` greedy tokens after it. The last token of `context` is
+    /// the newest chosen one, not yet fed to either model. Returns fewer tokens at the draft's capacity, and none
+    /// when `count` is 0.
+    public func propose(after context: [Int32], count: Int) async throws(AetherError) -> [Int32] {
+        guard count > 0, let first = context.last else { return [] }
+        let fed = context.count - 1
+        let room = engine.maxCapacity - fed
+        let count = min(count, room - 1)
+        guard count > 0 else { return [] }
+        do throws(AetherError) {
+            let position = await engine.position
+            var keep = valid && position == mirror.count ? Self.commonPrefix(mirror, context, limit: fed) : 0
+            if keep > position { keep = position }
+            try await engine.rewind(to: keep)
+            mirror = Array(context.prefix(keep))
+            if keep < fed {
+                _ = try await engine.prefill(Array(context[keep..<fed]), logits: .none)
+                mirror = Array(context.prefix(fed))
+            }
+            var drafted: [Int32] = []
+            drafted.reserveCapacity(count)
+            try await engine.beginGreedy(first: first, limit: count)
+            do throws(AetherError) {
+                while drafted.count < count, let next = try await engine.nextGreedy() { drafted.append(next) }
+            } catch {
+                _ = try? await engine.endGreedy()
+                throw error
+            }
+            try await engine.endGreedy()
+            // Fed: `first` and every drafted token but the last.
+            mirror = context + drafted.dropLast()
+            valid = await engine.position == mirror.count
+            return drafted
+        } catch {
+            valid = false
+            mirror = []
+            throw error
+        }
+    }
+
+    static func commonPrefix(_ a: [Int32], _ b: [Int32], limit: Int) -> Int {
+        var n = 0
+        while n < a.count, n < b.count, n < limit, a[n] == b[n] { n += 1 }
+        return n
+    }
+}
+
+/// What speculation did for one reply: rounds, drafted and accepted tokens.
+public struct SpeculationSummary: Sendable, Hashable {
+    /// Verification feeds of the target.
+    public var rounds: Int
+    /// Tokens the draft proposed.
+    public var drafted: Int
+    /// Of `drafted`, those the target agreed with.
+    public var accepted: Int
+    /// Why speculation stopped for this reply (the target can't return a logits row per fed token, …); nil when it
+    /// ran to the end.
+    public var fallback: String?
+
+    public init(rounds: Int = 0, drafted: Int = 0, accepted: Int = 0, fallback: String? = nil) {
+        self.rounds = rounds
+        self.drafted = drafted
+        self.accepted = accepted
+        self.fallback = fallback
+    }
+
+    /// Accepted over drafted (0 when nothing was drafted).
+    public var acceptanceRate: Double { drafted == 0 ? 0 : Double(accepted) / Double(drafted) }
+    /// Tokens produced per target feed: accepted plus the target's own token each round.
+    public var tokensPerRound: Double { rounds == 0 ? 0 : Double(accepted + rounds) / Double(rounds) }
+}
+
+/// Greedy speculative decoding on a target engine, the same shape as the engine's own greedy decode
+/// (``LanguageEngine/beginGreedy(first:limit:)``): create it after the prompt, call ``next()`` until it returns nil or
+/// the caller stops, and always ``end()``.
+///
+/// Each round the draft proposes up to `draftTokens` tokens after the newest chosen one; the target is fed that token
+/// and the proposals in one call, reading one logits row per fed token; the proposals are accepted while they equal
+/// the target's argmax, and the target's own argmax at the first disagreement (or after the last proposal) follows
+/// them. So every token returned is the target's greedy choice, exactly as stepping would produce, and each round
+/// returns at least one. The target is then rewound past the rejected proposals.
+///
+/// Needs a target without recurrent state whose feeds can return every row (`LogitsSelection.all`). A target that
+/// refuses that (a `rows: last` graph) is detected on the first round, before anything is fed, and the rest of the
+/// reply runs on the target's own greedy path (``SpeculationSummary/fallback`` says why).
+public struct SpeculativeGreedyDecoder {
+    public let target: any LanguageEngine
+    public let draft: DraftModel
+    public let draftTokens: Int
+    /// Speculation's accounting so far.
+    public private(set) var summary = SpeculationSummary()
+
+    /// The context the target held at ``init``, the first token and every token returned since.
+    private var chosen: [Int32]
+    /// Tokens of the current round's verification not yet returned (the target already holds all but the last).
+    private var pending: [Int32] = []
+    private var remaining: Int
+    private var returned = 0
+    private let start: Int
+    /// The target's own greedy decode, once speculation fell back to it.
+    private var fallback = false
+    private var ended = false
+
+    /// `context`: the tokens the target holds (its position must equal `context.count`); `first`: the caller's pick
+    /// from the context's last logits, not yet fed; `limit`: the most tokens to return after it.
+    public init(target: any LanguageEngine, draft: DraftModel, draftTokens: Int, context: [Int32], first: Int32, limit: Int)
+        throws(AetherError)
+    {
+        guard !target.hasRecurrentState else {
+            throw .unsupportedOperation("speculative decoding on a target with recurrent state (snapshot verification is later work)")
+        }
+        guard draftTokens >= 1 else { throw .generation(.invalidParameters("draftTokens \(draftTokens); at least 1")) }
+        self.target = target
+        self.draft = draft
+        self.draftTokens = draftTokens
+        self.chosen = context + [first]
+        self.start = context.count
+        self.remaining = max(0, limit)
+    }
+
+    /// The next greedy token of the target; nil at the limit or when the calling task is cancelled.
+    public mutating func next() async throws(AetherError) -> Int32? {
+        guard !ended, remaining > 0, !Task.isCancelled else { return nil }
+        if fallback {
+            guard let token = try await target.nextGreedy() else { return nil }
+            return deliver(token)
+        }
+        if pending.isEmpty {
+            // At capacity the newest chosen token can't be fed: the reply ends there, as stepping would end it.
+            guard await target.position < target.maxCapacity else { return nil }
+            try await round()
+        }
+        if fallback { return try await next() }
+        return deliver(pending.removeFirst())
+    }
+
+    private mutating func deliver(_ token: Int32) -> Int32 {
+        chosen.append(token)
+        returned += 1
+        remaining -= 1
+        return token
+    }
+
+    /// One draft-and-verify round: fills `pending` with the accepted proposals and the target's next token, and
+    /// leaves the target holding every chosen token and the accepted proposals (all of `pending` but its last).
+    private mutating func round() async throws(AetherError) {
+        let position = await target.position
+        let room = target.maxCapacity - position
+        // The round returns accepted + 1 tokens; feeding the newest chosen token and k proposals needs k + 1 slots.
+        let k = max(0, min(draftTokens, remaining - 1, room - 1))
+        var proposals = try await draft.propose(after: chosen, count: k)
+        // A draft token outside the target's head can't be accepted: stop the proposals there.
+        if let bad = proposals.firstIndex(where: { $0 < 0 || Int($0) >= target.vocab }) { proposals.removeSubrange(bad...) }
+        let fed = [chosen[chosen.count - 1]] + proposals
+        let logits: Logits
+        do throws(AetherError) {
+            guard let rows = try await target.prefill(fed, logits: .all) else {
+                throw AetherError.unsupportedOperation("the target returned no logits for a verification feed")
+            }
+            logits = rows
+        } catch .manifestMismatch(let field, _, let found) where field.hasSuffix("logits.rows") && fed.count > 1 {
+            // Refused before anything was fed: decode the rest on the target's own greedy path.
+            summary.fallback = "the target returns one logits row per feed (\(found))"
+            fallback = true
+            try await target.beginGreedy(first: chosen[chosen.count - 1], limit: remaining)
+            return
+        }
+        guard logits.rows == fed.count else {
+            throw .manifestMismatch(field: "logits rows", expected: "\(fed.count)", found: "\(logits.rows)")
+        }
+        var accepted = 0
+        var next = try Logits.argmax(logits.row(0))
+        while accepted < proposals.count, next == proposals[accepted] {
+            accepted += 1
+            next = try Logits.argmax(logits.row(accepted))
+        }
+        summary.rounds += 1
+        summary.drafted += proposals.count
+        summary.accepted += accepted
+        // Keep the newest chosen token and the accepted proposals; drop the rejected ones.
+        try await target.rewind(to: position + 1 + accepted)
+        pending = Array(proposals.prefix(accepted)) + [next]
+    }
+
+    /// Ends the decode: the target holds every chosen token but the last (as ``LanguageEngine/endGreedy()`` leaves it),
+    /// so the caller's mirror is `context + [first] + returned.dropLast()`. Returns how many tokens were returned.
+    @discardableResult
+    public mutating func end() async throws(AetherError) -> Int {
+        guard !ended else { return returned }
+        ended = true
+        if fallback {
+            try await target.endGreedy()
+            return returned
+        }
+        // context + [first] + returned.dropLast(): the first token is fed once anything followed it.
+        let fed = start + returned
+        if await target.position != fed { try await target.rewind(to: fed) }
+        return returned
+    }
+}

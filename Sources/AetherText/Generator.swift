@@ -17,10 +17,16 @@ public struct GenerationParameters: Sendable {
     public var tools: [ToolDefinition]
     /// The reply's GPU priority (absent: `.medium`). Keep the job to change it while the reply waits for the GPU.
     public var job: GPUJob?
+    /// Speculative decoding with a draft model (off by default). The reply's tokens are the same as without it; only
+    /// how fast they come changes. Used by plain greedy decoding (no repetition penalty, no logits processor) on a
+    /// text-only prompt on a target without recurrent state; other replies ignore it, and
+    /// ``GenerationSummary/speculation`` stays nil.
+    public var speculation: Speculation?
 
     public init(
         maxTokens: Int = 512, sampling: SamplingParameters = .greedy, stopSequences: [String] = [], thinking: Bool? = nil,
-        logitsProcessors: [any LogitsProcessor] = [], tools: [ToolDefinition] = [], job: GPUJob? = nil
+        logitsProcessors: [any LogitsProcessor] = [], tools: [ToolDefinition] = [], job: GPUJob? = nil,
+        speculation: Speculation? = nil
     ) {
         self.maxTokens = maxTokens
         self.sampling = sampling
@@ -29,6 +35,21 @@ public struct GenerationParameters: Sendable {
         self.logitsProcessors = logitsProcessors
         self.tools = tools
         self.job = job
+        self.speculation = speculation
+    }
+}
+
+/// Speculative decoding for a reply (``GenerationParameters/speculation``): a small draft model from the target's
+/// tokenizer family proposes `draftTokens` tokens a round, and the target checks them in one feed
+/// (``SpeculativeGreedyDecoder``).
+public struct Speculation: Sendable {
+    public var draft: DraftModel
+    /// Tokens the draft proposes per round (default 4).
+    public var draftTokens: Int
+
+    public init(draft: DraftModel, draftTokens: Int = 4) {
+        self.draft = draft
+        self.draftTokens = draftTokens
     }
 }
 
@@ -73,6 +94,8 @@ public struct GenerationSummary: Sendable, Equatable {
     public var prefillSeconds: Double
     public var decodeSeconds: Double
     public var decodeMode: String
+    /// Rounds, drafted and accepted tokens when the reply decoded speculatively; nil otherwise.
+    public var speculation: SpeculationSummary? = nil
 }
 
 /// The single decode loop (DESIGN.md §7), shared by ChatSession, the FoundationModels executor and future
@@ -558,12 +581,30 @@ public actor Generator {
         var token: Int32
         var stop: Bool
         var mode = "host"
+        var speculated: SpeculationSummary?
         do {
             token = try choose(logits.last, constraint)
             stop = state.accept(token)
             if pipelined {
                 mode = await engine.decodeModeDescription
-                if !stop {
+                if !stop, let speculation = parameters.speculation, !engine.hasRecurrentState, imaging == nil {
+                    var decoder = try SpeculativeGreedyDecoder(
+                        target: engine, draft: speculation.draft, draftTokens: speculation.draftTokens, context: prompt,
+                        first: token, limit: state.maxTokens - 1)
+                    do {
+                        while !stop, !Task.isCancelled, let next = try await decoder.next() { stop = state.accept(next) }
+                    } catch {
+                        _ = try? await decoder.end()
+                        throw error
+                    }
+                    try await decoder.end()
+                    speculated = decoder.summary
+                    if speculated?.fallback == nil {
+                        mode = "speculative greedy (draft \(speculation.draftTokens) tokens/round, host verify)"
+                    } else {
+                        mode = "speculative greedy fell back to " + (await engine.decodeModeDescription)
+                    }
+                } else if !stop {
                     try await engine.beginGreedy(first: token, limit: state.maxTokens - 1)
                     // The first greedy decode may have qualified a deeper pipeline (the engine's canary).
                     mode = await engine.decodeModeDescription
@@ -605,7 +646,7 @@ public actor Generator {
         continuation.yield(.finished(GenerationSummary(
             promptTokens: prompt.count, reusedTokens: reused, tokens: state.chosen, thinkingTokens: state.thinkingTokens,
             stopReason: state.reason ?? .capacity, prefillSeconds: (t1 - t0) / .seconds(1),
-            decodeSeconds: (t2 - t1) / .seconds(1), decodeMode: mode)))
+            decodeSeconds: (t2 - t1) / .seconds(1), decodeMode: mode, speculation: speculated)))
     }
 
     /// Per-request output state: stop checks, token text, tag parser, stop sequences on the response text.
