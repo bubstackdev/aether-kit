@@ -478,6 +478,129 @@
        },
        {
         "kind": "TypeNominal",
+        "name": "String",
+        "printedName": "Swift.String",
+        "usr": "s:SS"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Catalog",
+        "printedName": "AetherCore.Catalog",
+        "usr": "s:10AetherCore7CatalogV"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "ModelStore",
+        "printedName": "AetherCore.ModelStore",
+        "usr": "s:10AetherCore10ModelStoreC"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "ModelHost",
+        "printedName": "AetherHost.ModelHost",
+        "usr": "s:10AetherHost05ModelB0C"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Device",
+        "printedName": "AetherCore.Device",
+        "usr": "s:10AetherCore6DeviceV"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Options",
+        "printedName": "AetherRuntime.DecoderEngine.Options",
+        "usr": "s:13AetherRuntime13DecoderEngineC7OptionsV"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Configuration",
+        "printedName": "AetherText.ChatSession.Configuration",
+        "usr": "s:10AetherText11ChatSessionC13ConfigurationV"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "ModelLifecyclePolicy",
+          "printedName": "AetherHost.ModelLifecyclePolicy",
+          "usr": "s:10AetherHost20ModelLifecyclePolicyV"
+         }
+        ],
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "AetherHost.ModelLifecyclePolicy?",
+        "usr": "s:Sq"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "GPUAdmissionOwner",
+        "printedName": "AetherHost.GPUAdmissionOwner",
+        "usr": "s:10AetherHost17GPUAdmissionOwnerV"
+       },
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Void",
+              "printedName": "()"
+             }
+            ],
+            "kind": "TypeNameAlias",
+            "name": "Void",
+            "printedName": "Swift.Void"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "InstallProgress",
+            "printedName": "AetherCore.InstallProgress",
+            "usr": "s:10AetherCore15InstallProgressV"
+           }
+          ],
+          "kind": "TypeFunc",
+          "name": "Function",
+          "printedName": "(AetherCore.InstallProgress) -> Swift.Void"
+         }
+        ],
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "((AetherCore.InstallProgress) -> Swift.Void)?",
+        "usr": "s:Sq"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Convenience",
+      "kind": "Constructor",
+      "mangledName": "$s10AetherText11ChatSessionC7catalog2in5store4host6device6engine13configuration6policy3gpu8progressACSS_0A4Core7CatalogVAN10ModelStoreC0A4Host0qS0CAN6DeviceV0A7Runtime13DecoderEngineC7OptionsVAC13ConfigurationVAS0Q15LifecyclePolicyVSgAS17GPUAdmissionOwnerVyAN15InstallProgressVYbcSgtYaKcfc",
+      "moduleName": "AetherText",
+      "name": "init",
+      "printedName": "init(catalog:in:store:host:device:engine:configuration:policy:gpu:progress:)",
+      "throwing": true,
+      "usr": "s:10AetherText11ChatSessionC7catalog2in5store4host6device6engine13configuration6policy3gpu8progressACSS_0A4Core7CatalogVAN10ModelStoreC0A4Host0qS0CAN6DeviceV0A7Runtime13DecoderEngineC7OptionsVAC13ConfigurationVAS0Q15LifecyclePolicyVSgAS17GPUAdmissionOwnerVyAN15InstallProgressVYbcSgtYaKcfc"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "ChatSession",
+        "printedName": "AetherText.ChatSession",
+        "usr": "s:10AetherText11ChatSessionC"
+       },
+       {
+        "kind": "TypeNominal",
         "name": "InstalledBundle",
         "printedName": "AetherCore.InstalledBundle",
         "usr": "s:10AetherCore15InstalledBundleV"
@@ -1008,6 +1131,7 @@
      }
     ],
     "declKind": "Class",
+    "hasMissingDesignatedInitializers": true,
     "kind": "TypeDecl",
     "mangledName": "$s10AetherText11ChatSessionC",
     "moduleName": "AetherText",
@@ -4029,9 +4153,34 @@
       "name": "unownedExecutor",
       "printedName": "unownedExecutor",
       "usr": "s:10AetherText9GeneratorC15unownedExecutorScevp"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Void",
+        "printedName": "()"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "isFromExtension": true,
+      "kind": "Function",
+      "mangledName": "$s10AetherText9GeneratorC6unloadyyYaF",
+      "moduleName": "AetherText",
+      "name": "unload",
+      "printedName": "unload()",
+      "usr": "s:10AetherText9GeneratorC6unloadyyYaF"
      }
     ],
     "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost11HostedModelP",
+      "name": "HostedModel",
+      "printedName": "HostedModel",
+      "usr": "s:10AetherHost11HostedModelP"
+     },
      {
       "kind": "Conformance",
       "mangledName": "$ss8CopyableP",

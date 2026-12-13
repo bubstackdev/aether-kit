@@ -123387,6 +123387,57 @@
       "usr": "s:10AetherCore10ModelStoreC24huggingFaceAuthorization5tokenSDyS2SG10Foundation3URLVYbcSS_tFZ"
      },
      {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "ModelStore",
+          "printedName": "AetherCore.ModelStore",
+          "usr": "s:10AetherCore10ModelStoreC"
+         }
+        ],
+        "declAttributes": [
+         "Final",
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s10AetherCore10ModelStoreC6sharedACvgZ",
+        "moduleName": "AetherCore",
+        "name": "Get",
+        "printedName": "Get()",
+        "static": true,
+        "usr": "s:10AetherCore10ModelStoreC6sharedACvgZ"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "ModelStore",
+        "printedName": "AetherCore.ModelStore",
+        "usr": "s:10AetherCore10ModelStoreC"
+       }
+      ],
+      "declAttributes": [
+       "Final",
+       "HasInitialValue",
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s10AetherCore10ModelStoreC6sharedACvpZ",
+      "moduleName": "AetherCore",
+      "name": "shared",
+      "printedName": "shared",
+      "static": true,
+      "usr": "s:10AetherCore10ModelStoreC6sharedACvpZ"
+     },
+     {
       "children": [
        {
         "kind": "TypeNominal",

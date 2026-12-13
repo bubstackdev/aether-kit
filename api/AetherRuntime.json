@@ -11316,6 +11316,28 @@
       "children": [
        {
         "kind": "TypeNominal",
+        "name": "Bool",
+        "printedName": "Swift.Bool",
+        "usr": "s:Sb"
+       }
+      ],
+      "declAttributes": [
+       "DiscardableResult"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime13DecoderEngineC13releaseGraphsSby0A4Core0A5ErrorOYKF",
+      "moduleName": "AetherRuntime",
+      "name": "releaseGraphs",
+      "printedName": "releaseGraphs()",
+      "throwing": true,
+      "usr": "s:13AetherRuntime13DecoderEngineC13releaseGraphsSby0A4Core0A5ErrorOYKF"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
         "name": "Int64",
         "printedName": "Swift.Int64",
         "usr": "s:s5Int64V"
