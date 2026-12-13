@@ -126,6 +126,12 @@ struct MediaRoutesTests {
         #expect(await bare.handle(post("/v1/embeddings", Data(#"{"model":"m","input":"a"}"#.utf8))).status == 404)
     }
 
+    @Test func gatedDownloadsAreTheOperatorsToFix() {
+        let error = APIError.from(AetherError.download(file: ".aether/aether.json", reason: .http(status: 401)))
+        #expect(error.status == 403 && error.code == "model_gated" && error.message.contains("--hf-token"))
+        #expect(APIError.from(AetherError.download(file: "x", reason: .http(status: 500))).status == 500)
+    }
+
     @Test func phonemesSplitIntoUtterancesOfAtMost510Scalars() async throws {
         let word = String(repeating: "ə", count: 300)
         let segments = try await PhonemeSegmenter().phonemize([word, word, String(repeating: "a", count: 1200)].joined(separator: " "),

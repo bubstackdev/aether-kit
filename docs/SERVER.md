@@ -154,6 +154,7 @@ Errors use OpenAI's shape, `{"error": {"message", "type", "param", "code"}}`, wi
 | 400 | An invalid or unsupported request; `param` names the field. |
 | 401 | `--api-key` is set and the request doesn't carry it. |
 | 404 | An unknown model (`model_not_found`), a model that isn't installed (`model_not_installed`), or an unknown path. |
+| 403 | A gated model's download was refused (`model_gated`): pass `--hf-token` or set `HF_TOKEN`. |
 | 415 | A `POST` body that isn't `application/json`. |
 | 421 | A `Host` the server doesn't answer for. |
 | 503 | Memory pressure or GPU admission refused the request; retry later. |
