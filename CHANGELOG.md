@@ -25,6 +25,14 @@
   `ModelHost.prepare(_:in:store:registry:device:progress:)` prefetches one: it refuses a driver the registry lacks
   before anything downloads, then installs. New `ModelStore.pendingInstall(_:)` (bytes left and free space) underneath.
   API-additive. (#223)
+- **One-call ops (M6, part 3).** `ChatSession(catalog:)` resolves, installs and loads a chat model through
+  `ModelHost` in one call; each turn is a host request, so the host can drop the decoder's graphs when the model is
+  idle, under pressure or to make room, and the next turn loads them again with the conversation's prefix reuse kept.
+  The `Aether` umbrella adds `Aether.generateImage(_:)`, `speak(_:phonemizer:)`, `embed(_:role:)` and `detect(_:)`
+  (plus `capability(of:)`, `prepare(_:)` and `Aether.registry`, every linked driver): each refuses a model of another
+  family before anything downloads, then runs through the host. New: `ModelStore.shared` (the default store),
+  `ModelHost.load(_:policy:load:)` (a model kept by its owner, measured through its first request),
+  `DecoderEngine.releaseGraphs()`, and `Generator: HostedModel`. The `Aether` module joins the API freeze. (#223)
 
 ## 0.3.0 — 2026-12-04
 

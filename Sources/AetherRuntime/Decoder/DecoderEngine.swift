@@ -682,6 +682,21 @@ public actor DecoderEngine: LanguageEngine {
         return true
     }
 
+    /// Drops the decoder's graphs so the model's memory can go while the engine stays (a host unloading an idle chat
+    /// model). The KV state, position, images and statics stay, so the next request still reuses its prefix; its first
+    /// feed loads the graphs again from the bundle. Returns false, dropping nothing, for an engine that cannot reload
+    /// (one built without a bundle) or while a reload is in progress; throws `unsupportedOperation` while a feed,
+    /// decode or bind is in progress.
+    @discardableResult
+    public func releaseGraphs() throws(AetherError) -> Bool {
+        guard reloader != nil, !reloading else { return false }
+        try core.unloadGraphs()
+        return true
+    }
+
+    /// Whether the decoder's graphs are loaded (tests).
+    var graphsLoaded: Bool { core.graphsLoaded }
+
     /// The engine's own buffers: its arena and the tower's.
     private var ownedBufferBytes: Int64 { Int64(core.arena.byteCount + (imageBinder?.arena.byteCount ?? 0)) }
 

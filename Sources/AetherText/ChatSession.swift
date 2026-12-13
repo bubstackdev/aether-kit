@@ -23,9 +23,54 @@ public actor ChatSession {
     /// current.
     private var historyGeneration = 0
 
+    /// How a session made by ``init(catalog:in:store:host:device:engine:configuration:policy:gpu:progress:)`` runs its
+    /// turns through a ``ModelHost``.
+    struct Hosting: Sendable {
+        let host: ModelHost
+        let ref: ModelRef
+        let policy: ModelLifecyclePolicy?
+        /// Returns the session's generator to the host when the host doesn't hold it.
+        let load: @Sendable () async throws -> Generator
+    }
+
+    /// Set for a session whose turns go through a host.
+    private let hosting: Hosting?
+
     public init(generator: Generator, configuration: Configuration = Configuration()) {
         self.generator = generator
         self.configuration = configuration
+        self.hosting = nil
+    }
+
+    init(generator: Generator, configuration: Configuration, hosting: Hosting?) {
+        self.generator = generator
+        self.configuration = configuration
+        self.hosting = hosting
+    }
+
+    /// A session on catalog model `id`, in one call (DESIGN.md §10): resolves it for `device`, installs it into `store`
+    /// if needed (reporting `progress`; a driver AetherText lacks is refused before anything downloads), and loads it
+    /// through `host`.
+    ///
+    /// The host manages the model: each turn runs as a host request (so the model is pinned while it replies), the
+    /// model unloads its graphs when it has been idle a while, under memory pressure or to make room for another model,
+    /// and the next turn loads them again, keeping the conversation's prefix reuse. Sessions on the same model share
+    /// the host's generator while it is resident. A zoo bundle without a manifest has one synthesized on first load.
+    public init(
+        catalog id: String, in catalog: Catalog = .builtin, store: ModelStore = .shared, host: ModelHost = .shared,
+        device: Device = .current, engine options: DecoderEngine.Options = .init(),
+        configuration: Configuration = Configuration(), policy: ModelLifecyclePolicy? = nil,
+        gpu: GPUAdmissionOwner = GPUAdmission.shared.owner("text"), progress: (@Sendable (InstallProgress) -> Void)? = nil
+    ) async throws {
+        let bundle = try await host.prepare(id, in: catalog, store: store, registry: .text, device: device, progress: progress)
+        let generator = try await host.load(bundle.ref, policy: policy) {
+            let manifest = try await BundleManifest.loadOrSynthesize(
+                bundle, inspectingWith: GraphOptions(computeUnit: .gpu, expectFrequentReshapes: false,
+                                                     cachePolicy: options.cachePolicy, cache: options.cache))
+            return try await ChatSession.generator(bundle: bundle, manifest: manifest, device: device, engine: options, gpu: gpu)
+        }
+        self.init(generator: generator, configuration: configuration,
+                  hosting: Hosting(host: host, ref: bundle.ref, policy: policy, load: { generator }))
     }
 
     /// Loads a chat model from an installed bundle: the `decoder-lm@1` engine (or a `vlm-static-inject@1` one, which
@@ -201,13 +246,24 @@ public actor ChatSession {
                     // A consumer that stops listening cancels the turn, as `onTermination` does, without waiting for that
                     // cancellation to arrive: a reply nobody reads isn't finished, nor kept in the history.
                     var abandoned = false
-                    for try await event in generator.generate(messages, parameters: parameters ?? configuration.parameters) {
-                        if case .text(let delta) = event { reply += delta }
-                        if case .finished(let s) = event { summary = s }
-                        if case .terminated = continuation.yield(event) {
-                            abandoned = true
-                            break
+                    let parameters = parameters ?? configuration.parameters
+                    func stream(_ generator: Generator) async throws {
+                        for try await event in generator.generate(messages, parameters: parameters) {
+                            if case .text(let delta) = event { reply += delta }
+                            if case .finished(let s) = event { summary = s }
+                            if case .terminated = continuation.yield(event) {
+                                abandoned = true
+                                break
+                            }
                         }
+                    }
+                    if let hosting {
+                        // A host request: the model is pinned while it replies, and loads again if the host released it.
+                        try await hosting.host.withModel(hosting.ref, policy: hosting.policy, load: hosting.load) {
+                            (hosted: Generator) in try await stream(hosted)
+                        }
+                    } else {
+                        try await stream(generator)
                     }
                     if let summary, !abandoned, !Task.isCancelled {
                         try check?(reply, summary)

@@ -65,6 +65,12 @@ public actor ModelStore {
         { url in url.host?.lowercased() == "huggingface.co" ? ["Authorization": "Bearer " + token] : [:] }
     }
 
+    /// The store the one-call entry points use by default (`ChatSession(catalog:)`, `Aether.generateImage`, …): at
+    /// ``defaultRoot()``, with no request headers. An app that needs a token for a gated repo, or another folder,
+    /// passes its own store. Falls back to a folder in the temporary directory if Application Support can't be made.
+    public static let shared = ModelStore(
+        root: (try? defaultRoot()) ?? FileManager.default.temporaryDirectory.appending(path: "Aether/Models", directoryHint: .isDirectory))
+
     /// `Application Support/Aether/Models` in the app's container.
     public static func defaultRoot() throws(AetherError) -> URL {
         do {

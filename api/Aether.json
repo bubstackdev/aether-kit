@@ -1,0 +1,659 @@
+{
+ "ABIRoot": {
+  "children": [
+   {
+    "children": [
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Registry",
+          "printedName": "AetherRuntime.Registry",
+          "usr": "s:13AetherRuntime8RegistryV"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s6AetherAAO8registry0A7Runtime8RegistryVvgZ",
+        "moduleName": "Aether",
+        "name": "Get",
+        "printedName": "Get()",
+        "static": true,
+        "usr": "s:6AetherAAO8registry0A7Runtime8RegistryVvgZ"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Registry",
+        "printedName": "AetherRuntime.Registry",
+        "usr": "s:13AetherRuntime8RegistryV"
+       }
+      ],
+      "declAttributes": [
+       "HasInitialValue",
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s6AetherAAO8registry0A7Runtime8RegistryVvpZ",
+      "moduleName": "Aether",
+      "name": "registry",
+      "printedName": "registry",
+      "static": true,
+      "usr": "s:6AetherAAO8registry0A7Runtime8RegistryVvpZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "ModelCapability",
+        "printedName": "AetherHost.ModelCapability",
+        "usr": "s:10AetherHost15ModelCapabilityO"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "String",
+        "printedName": "Swift.String",
+        "usr": "s:SS"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "ModelStore",
+        "printedName": "AetherCore.ModelStore",
+        "usr": "s:10AetherCore10ModelStoreC"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "ModelHost",
+        "printedName": "AetherHost.ModelHost",
+        "usr": "s:10AetherHost05ModelB0C"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Device",
+        "printedName": "AetherCore.Device",
+        "usr": "s:10AetherCore6DeviceV"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s6AetherAAO10capability2of5store4host6device0A4Host15ModelCapabilityOSS_0A4Core0H5StoreCAH0hG0CAK6DeviceVtYaKFZ",
+      "moduleName": "Aether",
+      "name": "capability",
+      "printedName": "capability(of:store:host:device:)",
+      "static": true,
+      "throwing": true,
+      "usr": "s:6AetherAAO10capability2of5store4host6device0A4Host15ModelCapabilityOSS_0A4Core0H5StoreCAH0hG0CAK6DeviceVtYaKFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "InstalledBundle",
+        "printedName": "AetherCore.InstalledBundle",
+        "usr": "s:10AetherCore15InstalledBundleV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "String",
+        "printedName": "Swift.String",
+        "usr": "s:SS"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "ModelStore",
+        "printedName": "AetherCore.ModelStore",
+        "usr": "s:10AetherCore10ModelStoreC"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "ModelHost",
+        "printedName": "AetherHost.ModelHost",
+        "usr": "s:10AetherHost05ModelB0C"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Device",
+        "printedName": "AetherCore.Device",
+        "usr": "s:10AetherCore6DeviceV"
+       },
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Void",
+              "printedName": "()"
+             }
+            ],
+            "kind": "TypeNameAlias",
+            "name": "Void",
+            "printedName": "Swift.Void"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "InstallProgress",
+            "printedName": "AetherCore.InstallProgress",
+            "usr": "s:10AetherCore15InstallProgressV"
+           }
+          ],
+          "kind": "TypeFunc",
+          "name": "Function",
+          "printedName": "(AetherCore.InstallProgress) -> Swift.Void"
+         }
+        ],
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "((AetherCore.InstallProgress) -> Swift.Void)?",
+        "usr": "s:Sq"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated",
+       "DiscardableResult"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s6AetherAAO7prepare_5store4host6device8progress0A4Core15InstalledBundleVSS_AH10ModelStoreC0A4Host0jL0CAH6DeviceVyAH15InstallProgressVYbcSgtYaKFZ",
+      "moduleName": "Aether",
+      "name": "prepare",
+      "printedName": "prepare(_:store:host:device:progress:)",
+      "static": true,
+      "throwing": true,
+      "usr": "s:6AetherAAO7prepare_5store4host6device8progress0A4Core15InstalledBundleVSS_AH10ModelStoreC0A4Host0jL0CAH6DeviceVyAH15InstallProgressVYbcSgtYaKFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "GeneratedImage",
+        "printedName": "AetherRuntime.GeneratedImage",
+        "usr": "s:13AetherRuntime14GeneratedImageV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "ImageRequest",
+        "printedName": "AetherImage.ImageRequest",
+        "usr": "s:11AetherImage0B7RequestV"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "String",
+        "printedName": "Swift.String",
+        "usr": "s:SS"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "ContentFilter",
+          "printedName": "any AetherImage.ContentFilter",
+          "usr": "s:11AetherImage13ContentFilterP"
+         }
+        ],
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "(any AetherImage.ContentFilter)?",
+        "usr": "s:Sq"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "ModelStore",
+        "printedName": "AetherCore.ModelStore",
+        "usr": "s:10AetherCore10ModelStoreC"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "ModelHost",
+        "printedName": "AetherHost.ModelHost",
+        "usr": "s:10AetherHost05ModelB0C"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Device",
+        "printedName": "AetherCore.Device",
+        "usr": "s:10AetherCore6DeviceV"
+       },
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Void",
+              "printedName": "()"
+             }
+            ],
+            "kind": "TypeNameAlias",
+            "name": "Void",
+            "printedName": "Swift.Void"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "InstallProgress",
+            "printedName": "AetherCore.InstallProgress",
+            "usr": "s:10AetherCore15InstallProgressV"
+           }
+          ],
+          "kind": "TypeFunc",
+          "name": "Function",
+          "printedName": "(AetherCore.InstallProgress) -> Swift.Void"
+         }
+        ],
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "((AetherCore.InstallProgress) -> Swift.Void)?",
+        "usr": "s:Sq"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s6AetherAAO13generateImage_5model6filter5store4host6device8progress0A7Runtime09GeneratedC0V0aC00C7RequestV_SSAM13ContentFilter_pSg0A4Core10ModelStoreC0A4Host0pR0CAR6DeviceVyAR15InstallProgressVYbcSgtYaKFZ",
+      "moduleName": "Aether",
+      "name": "generateImage",
+      "printedName": "generateImage(_:model:filter:store:host:device:progress:)",
+      "static": true,
+      "throwing": true,
+      "usr": "s:6AetherAAO13generateImage_5model6filter5store4host6device8progress0A7Runtime09GeneratedC0V0aC00C7RequestV_SSAM13ContentFilter_pSg0A4Core10ModelStoreC0A4Host0pR0CAR6DeviceVyAR15InstallProgressVYbcSgtYaKFZ"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "KokoroSpeech",
+          "printedName": "AetherSpeech.KokoroSpeech",
+          "usr": "s:12AetherSpeech06KokoroB0V"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[AetherSpeech.KokoroSpeech]",
+        "usr": "s:Sa"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "String",
+        "printedName": "Swift.String",
+        "usr": "s:SS"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "SpeechPhonemizer",
+        "printedName": "any AetherSpeech.SpeechPhonemizer",
+        "usr": "s:12AetherSpeech0B10PhonemizerP"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "SpeechRequest",
+        "printedName": "AetherSpeech.SpeechRequest",
+        "usr": "s:12AetherSpeech0B7RequestV"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "String",
+        "printedName": "Swift.String",
+        "usr": "s:SS"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "ModelStore",
+        "printedName": "AetherCore.ModelStore",
+        "usr": "s:10AetherCore10ModelStoreC"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "ModelHost",
+        "printedName": "AetherHost.ModelHost",
+        "usr": "s:10AetherHost05ModelB0C"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Device",
+        "printedName": "AetherCore.Device",
+        "usr": "s:10AetherCore6DeviceV"
+       },
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Void",
+              "printedName": "()"
+             }
+            ],
+            "kind": "TypeNameAlias",
+            "name": "Void",
+            "printedName": "Swift.Void"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "InstallProgress",
+            "printedName": "AetherCore.InstallProgress",
+            "usr": "s:10AetherCore15InstallProgressV"
+           }
+          ],
+          "kind": "TypeFunc",
+          "name": "Function",
+          "printedName": "(AetherCore.InstallProgress) -> Swift.Void"
+         }
+        ],
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "((AetherCore.InstallProgress) -> Swift.Void)?",
+        "usr": "s:Sq"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s6AetherAAO5speak_10phonemizer_5model5store4host6device8progressSay0A6Speech06KokoroI0VGSS_AJ0I10Phonemizer_pAJ0I7RequestVSS0A4Core10ModelStoreC0A4Host0nP0CAQ6DeviceVyAQ15InstallProgressVYbcSgtYaKFZ",
+      "moduleName": "Aether",
+      "name": "speak",
+      "printedName": "speak(_:phonemizer:_:model:store:host:device:progress:)",
+      "static": true,
+      "throwing": true,
+      "usr": "s:6AetherAAO5speak_10phonemizer_5model5store4host6device8progressSay0A6Speech06KokoroI0VGSS_AJ0I10Phonemizer_pAJ0I7RequestVSS0A4Core10ModelStoreC0A4Host0nP0CAQ6DeviceVyAQ15InstallProgressVYbcSgtYaKFZ"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Embedding",
+          "printedName": "AetherRuntime.Embedding",
+          "usr": "s:13AetherRuntime9EmbeddingV"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[AetherRuntime.Embedding]",
+        "usr": "s:Sa"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "String",
+          "printedName": "Swift.String",
+          "usr": "s:SS"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[Swift.String]",
+        "usr": "s:Sa"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "EmbeddingRole",
+        "printedName": "AetherEmbeddings.EmbeddingRole",
+        "usr": "s:16AetherEmbeddings13EmbeddingRoleV"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "String",
+        "printedName": "Swift.String",
+        "usr": "s:SS"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "ModelStore",
+        "printedName": "AetherCore.ModelStore",
+        "usr": "s:10AetherCore10ModelStoreC"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "ModelHost",
+        "printedName": "AetherHost.ModelHost",
+        "usr": "s:10AetherHost05ModelB0C"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Device",
+        "printedName": "AetherCore.Device",
+        "usr": "s:10AetherCore6DeviceV"
+       },
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Void",
+              "printedName": "()"
+             }
+            ],
+            "kind": "TypeNameAlias",
+            "name": "Void",
+            "printedName": "Swift.Void"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "InstallProgress",
+            "printedName": "AetherCore.InstallProgress",
+            "usr": "s:10AetherCore15InstallProgressV"
+           }
+          ],
+          "kind": "TypeFunc",
+          "name": "Function",
+          "printedName": "(AetherCore.InstallProgress) -> Swift.Void"
+         }
+        ],
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "((AetherCore.InstallProgress) -> Swift.Void)?",
+        "usr": "s:Sq"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s6AetherAAO5embed_4role5model5store4host6device8progressSay0A7Runtime9EmbeddingVGSaySSG_0A10Embeddings0J4RoleVSS0A4Core10ModelStoreC0A4Host0nP0CAR6DeviceVyAR15InstallProgressVYbcSgtYaKFZ",
+      "moduleName": "Aether",
+      "name": "embed",
+      "printedName": "embed(_:role:model:store:host:device:progress:)",
+      "static": true,
+      "throwing": true,
+      "usr": "s:6AetherAAO5embed_4role5model5store4host6device8progressSay0A7Runtime9EmbeddingVGSaySSG_0A10Embeddings0J4RoleVSS0A4Core10ModelStoreC0A4Host0nP0CAR6DeviceVyAR15InstallProgressVYbcSgtYaKFZ"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Detection",
+          "printedName": "AetherVision.Detection",
+          "usr": "s:12AetherVision9DetectionV"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[AetherVision.Detection]",
+        "usr": "s:Sa"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "ImageInput",
+        "printedName": "AetherRuntime.ImageInput",
+        "usr": "s:13AetherRuntime10ImageInputV"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "DetectionRequest",
+        "printedName": "AetherVision.DetectionRequest",
+        "usr": "s:12AetherVision16DetectionRequestV"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "String",
+        "printedName": "Swift.String",
+        "usr": "s:SS"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "ModelStore",
+        "printedName": "AetherCore.ModelStore",
+        "usr": "s:10AetherCore10ModelStoreC"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "ModelHost",
+        "printedName": "AetherHost.ModelHost",
+        "usr": "s:10AetherHost05ModelB0C"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Device",
+        "printedName": "AetherCore.Device",
+        "usr": "s:10AetherCore6DeviceV"
+       },
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Void",
+              "printedName": "()"
+             }
+            ],
+            "kind": "TypeNameAlias",
+            "name": "Void",
+            "printedName": "Swift.Void"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "InstallProgress",
+            "printedName": "AetherCore.InstallProgress",
+            "usr": "s:10AetherCore15InstallProgressV"
+           }
+          ],
+          "kind": "TypeFunc",
+          "name": "Function",
+          "printedName": "(AetherCore.InstallProgress) -> Swift.Void"
+         }
+        ],
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "((AetherCore.InstallProgress) -> Swift.Void)?",
+        "usr": "s:Sq"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s6AetherAAO6detect__5model5store4host6device8progressSay0A6Vision9DetectionVG0A7Runtime10ImageInputV_AI0I7RequestVSS0A4Core10ModelStoreC0A4Host0oQ0CAR6DeviceVyAR15InstallProgressVYbcSgtYaKFZ",
+      "moduleName": "Aether",
+      "name": "detect",
+      "printedName": "detect(_:_:model:store:host:device:progress:)",
+      "static": true,
+      "throwing": true,
+      "usr": "s:6AetherAAO6detect__5model5store4host6device8progressSay0A6Vision9DetectionVG0A7Runtime10ImageInputV_AI0I7RequestVSS0A4Core10ModelStoreC0A4Host0oQ0CAR6DeviceVyAR15InstallProgressVYbcSgtYaKFZ"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     }
+    ],
+    "declKind": "Enum",
+    "isEnumExhaustive": true,
+    "kind": "TypeDecl",
+    "mangledName": "$s6AetherAAO",
+    "moduleName": "Aether",
+    "name": "Aether",
+    "printedName": "Aether",
+    "usr": "s:6AetherAAO"
+   }
+  ],
+  "json_format_version": 8,
+  "kind": "Root",
+  "name": "Aether",
+  "printedName": "Aether"
+ }
+}

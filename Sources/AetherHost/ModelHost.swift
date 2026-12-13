@@ -158,6 +158,20 @@ public actor ModelHost {
         }
     }
 
+    /// Loads the model for `ref` with `load` if it isn't resident, and returns it without running a request: for an
+    /// owner that keeps the model between requests (a `ChatSession` holds its `Generator`). The measurement of a model
+    /// loaded this way stays open through its first ``withModel(_:policy:load:_:)`` request, since its memory arrives
+    /// when it first runs. Use the model only inside ``withModel(_:policy:load:_:)`` requests (with a `load` that
+    /// returns it again), so the host can pin, measure and release it.
+    public nonisolated func load<Model: Sendable>(
+        _ ref: ModelRef, policy: ModelLifecyclePolicy? = nil, load: @escaping @Sendable () async throws -> Model
+    ) async throws -> Model {
+        try Task.checkCancellation()
+        let model: Model = try await acquire(ref, policy: policy, load: load)
+        await relinquish(ref, measuring: false)
+        return model
+    }
+
     /// Unloads `ref` with reason `.requested`: now if it's idle, or when its last running request ends.
     public func unload(_ ref: ModelRef) {
         guard var resident = models[ref] else { return }
@@ -421,12 +435,12 @@ public actor ModelHost {
 
     /// A request ended. The last one leaves the model idle: the idle timer starts, and a requested unload or a
     /// pressure notice that arrived while it ran releases it now.
-    private func relinquish(_ ref: ModelRef) {
+    private func relinquish(_ ref: ModelRef, measuring: Bool = true) {
         guard var resident = models[ref] else { return }
         resident.pins = max(0, resident.pins - 1)
         resident.lastUsed = clock.now()
         models[ref] = resident
-        if resident.measureFrom != nil { measure(ref) }
+        if measuring, resident.measureFrom != nil { measure(ref) }
         guard let idle = models[ref], idle.pins == 0, idle.model != nil else { return }
         if idle.unloadRequested {
             release(ref, reason: .requested)

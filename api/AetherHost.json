@@ -12422,6 +12422,66 @@
       "children": [
        {
         "kind": "TypeNominal",
+        "name": "GenericTypeParam",
+        "printedName": "Model"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "ModelRef",
+        "printedName": "AetherCore.ModelRef",
+        "usr": "s:10AetherCore8ModelRefV"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "ModelLifecyclePolicy",
+          "printedName": "AetherHost.ModelLifecyclePolicy",
+          "usr": "s:10AetherHost20ModelLifecyclePolicyV"
+         }
+        ],
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "AetherHost.ModelLifecyclePolicy?",
+        "usr": "s:Sq"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "GenericTypeParam",
+          "printedName": "Model"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "Void",
+          "printedName": "()"
+         }
+        ],
+        "kind": "TypeFunc",
+        "name": "Function",
+        "printedName": "() async throws -> Model"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "genericSig": "<Model where Model : Swift.Sendable>",
+      "kind": "Function",
+      "mangledName": "$s10AetherHost05ModelB0C4load_6policyADx0A4Core0C3RefV_AA0C15LifecyclePolicyVSgxyYaYbKYCctYaKs8SendableRzlF",
+      "moduleName": "AetherHost",
+      "name": "load",
+      "printedName": "load(_:policy:load:)",
+      "throwing": true,
+      "usr": "s:10AetherHost05ModelB0C4load_6policyADx0A4Core0C3RefV_AA0C15LifecyclePolicyVSgxyYaYbKYCctYaKs8SendableRzlF"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
         "name": "Void",
         "printedName": "()"
        },

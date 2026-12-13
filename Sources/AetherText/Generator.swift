@@ -679,3 +679,11 @@ public actor Generator {
         }
     }
 }
+
+/// A ``ModelHost`` that releases a hosted Generator (``ChatSession/init(catalog:in:store:host:device:engine:configuration:policy:gpu:progress:)``)
+/// drops its decoder's graphs; the engine's state stays, and the next request loads them again.
+extension Generator: HostedModel {
+    public func unload() async {
+        _ = try? await (engine as? DecoderEngine)?.releaseGraphs()
+    }
+}
