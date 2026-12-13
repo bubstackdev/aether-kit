@@ -1228,3 +1228,5 @@ enum Krea2Rotary {
         return values
     }
 }
+
+extension Krea2Pipeline: HostedModel {}

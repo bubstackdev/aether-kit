@@ -104,9 +104,80 @@
       "name": "Loaded",
       "printedName": "Loaded",
       "usr": "s:12AetherVision20DepthEstimatorDriverO6Loadeda"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "DepthEstimator",
+        "printedName": "AetherVision.DepthEstimator",
+        "usr": "s:12AetherVision14DepthEstimatorC"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "DepthEstimatorModel",
+        "printedName": "AetherVision.DepthEstimatorModel",
+        "usr": "s:12AetherVision19DepthEstimatorModelV"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "isFromExtension": true,
+      "kind": "Function",
+      "mangledName": "$s12AetherVision20DepthEstimatorDriverO10makeHostedyAA0cD0CAA0cD5ModelVYaKFZ",
+      "moduleName": "AetherVision",
+      "name": "makeHosted",
+      "printedName": "makeHosted(_:)",
+      "static": true,
+      "throwing": true,
+      "usr": "s:12AetherVision20DepthEstimatorDriverO10makeHostedyAA0cD0CAA0cD5ModelVYaKFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "DepthEstimator",
+        "printedName": "AetherVision.DepthEstimator",
+        "usr": "s:12AetherVision14DepthEstimatorC"
+       }
+      ],
+      "declKind": "TypeAlias",
+      "implicit": true,
+      "isFromExtension": true,
+      "kind": "TypeAlias",
+      "mangledName": "$s12AetherVision20DepthEstimatorDriverO6Hosteda",
+      "moduleName": "AetherVision",
+      "name": "Hosted",
+      "printedName": "Hosted",
+      "usr": "s:12AetherVision20DepthEstimatorDriverO6Hosteda"
      }
     ],
     "conformances": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "DepthEstimator",
+          "printedName": "AetherVision.DepthEstimator",
+          "usr": "s:12AetherVision14DepthEstimatorC"
+         }
+        ],
+        "kind": "TypeWitness",
+        "name": "Hosted",
+        "printedName": "Hosted"
+       }
+      ],
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost12HostedDriverP",
+      "name": "HostedDriver",
+      "printedName": "HostedDriver",
+      "usr": "s:10AetherHost12HostedDriverP"
+     },
      {
       "children": [
        {
@@ -2119,6 +2190,13 @@
      }
     ],
     "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost11HostedModelP",
+      "name": "HostedModel",
+      "printedName": "HostedModel",
+      "usr": "s:10AetherHost11HostedModelP"
+     },
      {
       "kind": "Conformance",
       "mangledName": "$ss8CopyableP",
@@ -4920,9 +4998,80 @@
       "name": "Loaded",
       "printedName": "Loaded",
       "usr": "s:12AetherVision18DetrDetectorDriverO6Loadeda"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "ObjectDetector",
+        "printedName": "AetherVision.ObjectDetector",
+        "usr": "s:12AetherVision14ObjectDetectorC"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "ObjectDetectorModel",
+        "printedName": "AetherVision.ObjectDetectorModel",
+        "usr": "s:12AetherVision19ObjectDetectorModelV"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "isFromExtension": true,
+      "kind": "Function",
+      "mangledName": "$s12AetherVision18DetrDetectorDriverO10makeHostedyAA06ObjectD0CAA0hD5ModelVYaKFZ",
+      "moduleName": "AetherVision",
+      "name": "makeHosted",
+      "printedName": "makeHosted(_:)",
+      "static": true,
+      "throwing": true,
+      "usr": "s:12AetherVision18DetrDetectorDriverO10makeHostedyAA06ObjectD0CAA0hD5ModelVYaKFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "ObjectDetector",
+        "printedName": "AetherVision.ObjectDetector",
+        "usr": "s:12AetherVision14ObjectDetectorC"
+       }
+      ],
+      "declKind": "TypeAlias",
+      "implicit": true,
+      "isFromExtension": true,
+      "kind": "TypeAlias",
+      "mangledName": "$s12AetherVision18DetrDetectorDriverO6Hosteda",
+      "moduleName": "AetherVision",
+      "name": "Hosted",
+      "printedName": "Hosted",
+      "usr": "s:12AetherVision18DetrDetectorDriverO6Hosteda"
      }
     ],
     "conformances": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "ObjectDetector",
+          "printedName": "AetherVision.ObjectDetector",
+          "usr": "s:12AetherVision14ObjectDetectorC"
+         }
+        ],
+        "kind": "TypeWitness",
+        "name": "Hosted",
+        "printedName": "Hosted"
+       }
+      ],
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost12HostedDriverP",
+      "name": "HostedDriver",
+      "printedName": "HostedDriver",
+      "usr": "s:10AetherHost12HostedDriverP"
+     },
      {
       "children": [
        {
@@ -5086,9 +5235,80 @@
       "name": "Loaded",
       "printedName": "Loaded",
       "usr": "s:12AetherVision22ImageTextEncoderDriverO6Loadeda"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "ImageTextEncoder",
+        "printedName": "AetherVision.ImageTextEncoder",
+        "usr": "s:12AetherVision16ImageTextEncoderC"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "ImageTextEncoderModel",
+        "printedName": "AetherVision.ImageTextEncoderModel",
+        "usr": "s:12AetherVision21ImageTextEncoderModelV"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "isFromExtension": true,
+      "kind": "Function",
+      "mangledName": "$s12AetherVision22ImageTextEncoderDriverO10makeHostedyAA0cdE0CAA0cdE5ModelVYaKFZ",
+      "moduleName": "AetherVision",
+      "name": "makeHosted",
+      "printedName": "makeHosted(_:)",
+      "static": true,
+      "throwing": true,
+      "usr": "s:12AetherVision22ImageTextEncoderDriverO10makeHostedyAA0cdE0CAA0cdE5ModelVYaKFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "ImageTextEncoder",
+        "printedName": "AetherVision.ImageTextEncoder",
+        "usr": "s:12AetherVision16ImageTextEncoderC"
+       }
+      ],
+      "declKind": "TypeAlias",
+      "implicit": true,
+      "isFromExtension": true,
+      "kind": "TypeAlias",
+      "mangledName": "$s12AetherVision22ImageTextEncoderDriverO6Hosteda",
+      "moduleName": "AetherVision",
+      "name": "Hosted",
+      "printedName": "Hosted",
+      "usr": "s:12AetherVision22ImageTextEncoderDriverO6Hosteda"
      }
     ],
     "conformances": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "ImageTextEncoder",
+          "printedName": "AetherVision.ImageTextEncoder",
+          "usr": "s:12AetherVision16ImageTextEncoderC"
+         }
+        ],
+        "kind": "TypeWitness",
+        "name": "Hosted",
+        "printedName": "Hosted"
+       }
+      ],
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost12HostedDriverP",
+      "name": "HostedDriver",
+      "printedName": "HostedDriver",
+      "usr": "s:10AetherHost12HostedDriverP"
+     },
      {
       "children": [
        {
@@ -6661,6 +6881,13 @@
     "conformances": [
      {
       "kind": "Conformance",
+      "mangledName": "$s10AetherHost11HostedModelP",
+      "name": "HostedModel",
+      "printedName": "HostedModel",
+      "usr": "s:10AetherHost11HostedModelP"
+     },
+     {
+      "kind": "Conformance",
       "mangledName": "$ss8CopyableP",
       "name": "Copyable",
       "printedName": "Copyable",
@@ -6807,9 +7034,80 @@
       "name": "Loaded",
       "printedName": "Loaded",
       "usr": "s:12AetherVision19DenseDetectorDriverO6Loadeda"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "ObjectDetector",
+        "printedName": "AetherVision.ObjectDetector",
+        "usr": "s:12AetherVision14ObjectDetectorC"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "ObjectDetectorModel",
+        "printedName": "AetherVision.ObjectDetectorModel",
+        "usr": "s:12AetherVision19ObjectDetectorModelV"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "isFromExtension": true,
+      "kind": "Function",
+      "mangledName": "$s12AetherVision19DenseDetectorDriverO10makeHostedyAA06ObjectD0CAA0hD5ModelVYaKFZ",
+      "moduleName": "AetherVision",
+      "name": "makeHosted",
+      "printedName": "makeHosted(_:)",
+      "static": true,
+      "throwing": true,
+      "usr": "s:12AetherVision19DenseDetectorDriverO10makeHostedyAA06ObjectD0CAA0hD5ModelVYaKFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "ObjectDetector",
+        "printedName": "AetherVision.ObjectDetector",
+        "usr": "s:12AetherVision14ObjectDetectorC"
+       }
+      ],
+      "declKind": "TypeAlias",
+      "implicit": true,
+      "isFromExtension": true,
+      "kind": "TypeAlias",
+      "mangledName": "$s12AetherVision19DenseDetectorDriverO6Hosteda",
+      "moduleName": "AetherVision",
+      "name": "Hosted",
+      "printedName": "Hosted",
+      "usr": "s:12AetherVision19DenseDetectorDriverO6Hosteda"
      }
     ],
     "conformances": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "ObjectDetector",
+          "printedName": "AetherVision.ObjectDetector",
+          "usr": "s:12AetherVision14ObjectDetectorC"
+         }
+        ],
+        "kind": "TypeWitness",
+        "name": "Hosted",
+        "printedName": "Hosted"
+       }
+      ],
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost12HostedDriverP",
+      "name": "HostedDriver",
+      "printedName": "HostedDriver",
+      "usr": "s:10AetherHost12HostedDriverP"
+     },
      {
       "children": [
        {
@@ -7730,6 +8028,13 @@
      }
     ],
     "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost11HostedModelP",
+      "name": "HostedModel",
+      "printedName": "HostedModel",
+      "usr": "s:10AetherHost11HostedModelP"
+     },
      {
       "kind": "Conformance",
       "mangledName": "$ss8CopyableP",

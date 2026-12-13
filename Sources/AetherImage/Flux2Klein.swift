@@ -512,3 +512,9 @@ extension Registry {
     /// The drivers AetherImage links: `latent-diffusion@1`, `flux2-klein@1` and `krea2@1`.
     public static let image = Registry([LatentDiffusionDriver.self, Flux2KleinDriver.self, Krea2Driver.self])
 }
+
+extension Flux2KleinDriver: HostedDriver {
+    public static func makeHosted(_ loaded: Flux2KleinModel) async throws -> Flux2KleinPipeline { try await loaded.pipeline() }
+}
+
+extension Flux2KleinPipeline: HostedModel {}

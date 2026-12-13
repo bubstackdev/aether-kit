@@ -18,7 +18,7 @@ AetherKit 0.0.x, which lives on at the `0.0.7` tag and the `legacy/0.0.x` branch
 | `AetherRuntime` | Core AI graphs with manifest-driven specialization, a tensor arena, bindings and snapshot/restore state, plus a driver registry. `DecoderEngine` runs causal LMs with memory-sized KV charged against the model's measured (or kit-qualified) memory, the manifest's prefill schedule (in calls of at most 32 tokens on reshaping Core AI graphs, with a reload budget for what Core AI retains), O(1) rewind or hybrid snapshots, and token-exact pipelined greedy decode guarded by a canary before its first use. The `vlm-static-inject@1` driver loads a decoder and a grid-static vision tower into one `DecoderEngine` (an `ImageConditionedEngine`) for vision-language models, Qwen3-VL first. |
 | `AetherText` | Tokenizer adapter (template-owned BOS, pinned sources), the Generator (prefix reuse, stop and tag parsing, a seeded sampler, JSON-schema structured output, Hermes tool calls) and `ChatSession`, whose user turns can carry images on a `vlm-static-inject@1` bundle (`ChatMessage.user(_:images:)`, `respond(to:images:)`). |
 | `AetherFoundationModels` | `AetherLanguageModel`: any supported catalog model behind Apple's `LanguageModelSession`, with guided generation (`@Generable`) and tool calling. |
-| `AetherHost` | The shared GPU lease (wire-compatible with Atelier's lock), GPU admission (enforced by default, with per-job priorities), `ResourceCoordinator` (an explicitly shared memory budget), the generative pipelines' `PipelineOptions`, and `ModelHost`'s model lifecycle: idle unload and memory-pressure release for models loaded through it. |
+| `AetherHost` | The shared GPU lease (wire-compatible with Atelier's lock), GPU admission (enforced by default, with per-job priorities), `ResourceCoordinator` (an explicitly shared memory budget), the generative pipelines' `PipelineOptions`, and `ModelHost`: every family's models loaded through it (`Registry.withModel`), with idle unload, memory-pressure release, measured residency and LRU eviction under a budget. |
 | `AetherImage` | Image generation from a seed, with measured residency planning: `LatentDiffusionPipeline` runs SD-Turbo (`latent-diffusion@1`), `Flux2KleinPipeline` runs FLUX.2 [klein] 4B (`flux2-klein@1`, macOS only), `Krea2Pipeline` runs Krea 2 Turbo, vanilla and realism (`krea2@1`, macOS only), with progress and metrics, CPU prompt preparation, reusable conditioning, reference images, refine and residency control. SD-Turbo is under the Stability AI Community License; check its terms before shipping it. FLUX.2 [klein] is Apache-2.0. Krea 2 is under the Krea 2 Community License, which requires a content filter: a Krea pipeline is only built with your `ContentFilter`, and what it allows is your responsibility. |
 | `AetherSpeech` | Speech from phonemes: `KokoroSpeechSession` runs Kokoro-82M (`kokoro@1`, 54 voices, 24 kHz), on macOS and iOS. Text-to-phoneme is the app's (`SpeechPhonemizer`): no GPL G2P ships. Apache-2.0. |
 | `AetherVideo` | Video with audio: `MiniMaxH3Pipeline` runs MiniMax H3 (`minimax-h3@1`, 5 s and 10 s clips from 704×704 to 1280×704 at 24 fps with 32 kHz stereo audio, each profile admitted under its measured memory envelope), from text or anchored to a first frame, a last frame or both (FL2VA keyframes), macOS only. MiniMax H3 Community License: its territory excludes the EU, UK, South Korea and USA, and the bundle is not publicly hosted: it runs from a bundle you export yourself (`Forge/h3/`). |
@@ -176,9 +176,29 @@ let start = try VideoKeyframe(rgb: pixels, width: 960, height: 544)
 let anchored = try await h3.generate(VideoRequest(prompt: "waves on a pebble beach at dawn", keyframes: .first(start)))
 ```
 
-The image, speech and video pipelines are not managed by `ModelHost`: call `unload()` to release their graphs.
-A pipeline or engine loaded from a store's bundle holds the bundle's reader lease until `unload()` (or until it is
-released), so `store.remove(_:)` throws `inUse` meanwhile; the next request after `unload()` leases it again.
+To have `ModelHost` manage a model's memory, load it with the registry's `withModel(_:as:)` instead of `load`. The
+host loads the bundle on first use and keeps the pipeline (or session, detector, embedder, engine) between requests.
+It unloads the model when it has been idle for a while (5 min on the Mac, 60 s on iOS), when the system reports memory
+pressure, or when another model needs the room. It records each model's measured memory and evicts the least
+recently used idle models first. A model is never unloaded while a request is using it.
+
+```swift
+let image = try await Registry.image.withModel(turbo, as: LatentDiffusionDriver.self) { pipeline in
+    try await pipeline.generate(ImageRequest(prompt: "a lighthouse at dusk", seed: 7, steps: 4))
+}
+let kreaImage = try await Registry.image.withModel(kreaBundle, as: Krea2Driver.self,
+                                                   make: { try await $0.pipeline(filter: MyFilter()) }) {
+    try await $0.generate(ImageRequest(prompt: "a fox in a birch forest"))
+}
+let residents = await ModelHost.shared.residents()   // each model's state, measured bytes and last use
+```
+
+Don't keep the object past the closure: ask the host for it each time. `ModelHost(residency:)` sets another memory
+budget (half of RAM on the Mac by default, on iOS what the process may still allocate less 512 MB), and
+`ModelHost.shared.unload(_:)` unloads a model by its `ModelRef`. A pipeline loaded with `load` is the app's to manage:
+call `unload()` to release its graphs. A pipeline or engine loaded from a store's bundle holds the bundle's reader
+lease until `unload()` (or until it is released), so `store.remove(_:)` throws `inUse` meanwhile; the next request
+after `unload()` leases it again.
 
 `FLUX.2` works like SD-Turbo (`Registry.image.load(_:as: Flux2KleinDriver.self, options:)`, then `pipeline()`, which
 is `async`); its requests need a `width` and `height`. A gated repo needs a token: `ModelStore(root:headers: ModelStore.huggingFaceAuthorization(token:))`.

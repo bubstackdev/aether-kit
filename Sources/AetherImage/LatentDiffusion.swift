@@ -254,3 +254,9 @@ public actor LatentDiffusionPipeline {
         return try GeneratedImage(width: size.width, height: size.height, planarRGB: try output.readFloats())
     }
 }
+
+extension LatentDiffusionDriver: HostedDriver {
+    public static func makeHosted(_ loaded: LatentDiffusionModel) async throws -> LatentDiffusionPipeline { try loaded.pipeline() }
+}
+
+extension LatentDiffusionPipeline: HostedModel {}

@@ -104,9 +104,80 @@
       "name": "Loaded",
       "printedName": "Loaded",
       "usr": "s:12AetherSpeech12KokoroDriverO6Loadeda"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "KokoroSpeechSession",
+        "printedName": "AetherSpeech.KokoroSpeechSession",
+        "usr": "s:12AetherSpeech06KokoroB7SessionC"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "KokoroModel",
+        "printedName": "AetherSpeech.KokoroModel",
+        "usr": "s:12AetherSpeech11KokoroModelV"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "isFromExtension": true,
+      "kind": "Function",
+      "mangledName": "$s12AetherSpeech12KokoroDriverO10makeHostedyAA0cB7SessionCAA0C5ModelVYaKFZ",
+      "moduleName": "AetherSpeech",
+      "name": "makeHosted",
+      "printedName": "makeHosted(_:)",
+      "static": true,
+      "throwing": true,
+      "usr": "s:12AetherSpeech12KokoroDriverO10makeHostedyAA0cB7SessionCAA0C5ModelVYaKFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "KokoroSpeechSession",
+        "printedName": "AetherSpeech.KokoroSpeechSession",
+        "usr": "s:12AetherSpeech06KokoroB7SessionC"
+       }
+      ],
+      "declKind": "TypeAlias",
+      "implicit": true,
+      "isFromExtension": true,
+      "kind": "TypeAlias",
+      "mangledName": "$s12AetherSpeech12KokoroDriverO6Hosteda",
+      "moduleName": "AetherSpeech",
+      "name": "Hosted",
+      "printedName": "Hosted",
+      "usr": "s:12AetherSpeech12KokoroDriverO6Hosteda"
      }
     ],
     "conformances": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "KokoroSpeechSession",
+          "printedName": "AetherSpeech.KokoroSpeechSession",
+          "usr": "s:12AetherSpeech06KokoroB7SessionC"
+         }
+        ],
+        "kind": "TypeWitness",
+        "name": "Hosted",
+        "printedName": "Hosted"
+       }
+      ],
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost12HostedDriverP",
+      "name": "HostedDriver",
+      "printedName": "HostedDriver",
+      "usr": "s:10AetherHost12HostedDriverP"
+     },
      {
       "children": [
        {
@@ -2413,6 +2484,13 @@
      }
     ],
     "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost11HostedModelP",
+      "name": "HostedModel",
+      "printedName": "HostedModel",
+      "usr": "s:10AetherHost11HostedModelP"
+     },
      {
       "kind": "Conformance",
       "mangledName": "$ss8CopyableP",

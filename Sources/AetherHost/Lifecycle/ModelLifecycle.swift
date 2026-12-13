@@ -30,7 +30,8 @@ public enum ModelUnloadReason: Sendable, Hashable {
     case requested
     /// The policy's idle time passed.
     case idle
-    /// The system reported memory pressure.
+    /// The system reported memory pressure, or the host evicted the idle model to fit another under its budget
+    /// (``ModelHost/Residency``).
     case memoryPressure
 }
 

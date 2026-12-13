@@ -752,7 +752,8 @@ runtime pieces:
   - The budget is `os_proc_available_memory()` on iOS and a configurable fraction of RAM on macOS.
   - Idle models are dropped under memory pressure.
 - **Lifecycle** (ported from 0.0.x, validated on an iPhone under real pressure). The entry point is
-  `withModel(_:policy:load:_:)`, keyed by `ModelRef`; it goes through the Registry once M6 wires it in.
+  `withModel(_:policy:load:_:)`, keyed by `ModelRef`; `Registry.withModel(_:as:)` routes every family through it
+  (a `HostedDriver` makes the pipeline, session or engine the host keeps, and a `HostedModel` frees its graphs on release).
   - **Idle unload** after 60 s on iOS and 5 min on the Mac, with one release per pressure notice.
   - **A load gate under critical pressure** that throws `memoryPressure`.
   - **Easing** once 2× the recovered memory is free, or after 60 s, because iOS never sends "normal" after a

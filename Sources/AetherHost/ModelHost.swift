@@ -1,9 +1,9 @@
 public import Foundation
 
-/// The single place models are loaded (DESIGN.md §10). This is the first slice: per-model lifecycle (ported from
-/// AetherKit 0.0.7's `ModelLifecycle`). Residency across models (measured bytes, a budget, LRU eviction) is M6; the
-/// seam it needs is here: every resident records its pins and when it was last used, and ``release(_:reason:)`` is
-/// the one way a model leaves memory.
+/// The single place models are loaded (DESIGN.md §10): per-model lifecycle (ported from AetherKit 0.0.7's
+/// `ModelLifecycle`) and residency across models (measured bytes, a budget, LRU eviction with pins). Every family loads
+/// through it with `Registry.withModel(_:as:options:host:policy:_:)`; ``withModel(_:policy:load:_:)`` is the low-level
+/// entry point for anything else.
 ///
 /// - **Requests.** ``withModel(_:policy:load:_:)`` loads the model on first use (concurrent first uses join one load),
 ///   pins it for the body, and unpins it afterwards. A pinned model is `running` and is never released; an unpinned
@@ -20,19 +20,63 @@ public import Foundation
 /// - **Cancellation.** A caller cancelled while a load is in flight stops waiting at once (`CancellationError`). The
 ///   load carries on for the callers still waiting; when none remain it is cancelled and detached, and whatever it
 ///   returns is dropped, so the model doesn't stay resident for nobody. The next request starts a fresh load.
+/// - **Measured residency.** A model's bytes are measured with the host's ``Residency/probe`` (the larger of Metal's
+///   `currentAllocatedSize` and `phys_footprint`, DESIGN.md §6.4) from just before its load to the end of its first
+///   requests, since a load alone allocates almost nothing and the memory arrives when the model first runs. The
+///   probe is process-wide, so anything else allocating in that window is counted too: that errs towards evicting.
+///   Until a model has been measured, its files' size (``ModelRef/bytes``) stands in. A model that is loaded again
+///   keeps the largest measurement.
+/// - **Budget and eviction.** Before a load, and after a measurement, the host evicts idle models, least recently used
+///   first, until what is resident fits ``Residency/budget`` (on iOS, what the process may still allocate, plus what
+///   the host's models already hold). A pinned or loading model is never evicted, and neither is one whose policy
+///   doesn't release under memory pressure. An evicted model unloads with reason `.memoryPressure`. If the pinned
+///   models alone exceed the budget, the load still goes ahead: the pipelines' own admission is the hard gate.
 ///
-/// Releasing drops the host's reference to the model; the model's owner (an engine actor) frees its native resources
-/// when the last reference goes. Isolation makes "release only if idle" exact: the host decides it, so a release can
-/// never race a request.
+/// Releasing drops the host's reference to the model, and a ``HostedModel`` is also asked to ``HostedModel/unload()``,
+/// so its graphs go even if the app kept a reference; any other model's owner (an engine actor) frees its native
+/// resources when the last reference goes. Isolation makes "release only if idle" exact: the host decides it, so a
+/// release can never race a request.
 public actor ModelHost {
     /// The process's host, with the platform's default policy and the system memory-pressure monitor.
     public static let shared = ModelHost()
 
+    /// How much memory the host's models may hold, and how it is measured.
+    public struct Residency: Sendable {
+        /// What the resident models together may hold. Default: ``MemoryBudget/platformDefault`` (half of RAM on
+        /// macOS; on iOS, what the process may still allocate less 512 MB).
+        public var budget: MemoryBudget
+        /// What each model's bytes are measured with. Tests pass a probe they drive.
+        public var probe: GPUMemoryProbe
+        /// The device ``budget`` is read for.
+        public var device: Device
+
+        public init(budget: MemoryBudget = .platformDefault, probe: GPUMemoryProbe = .system, device: Device = .current) {
+            self.budget = budget
+            self.probe = probe
+            self.device = device
+        }
+    }
+
+    /// One model the host holds or is loading.
+    public struct ResidentModel: Sendable, Hashable {
+        public var ref: ModelRef
+        public var state: ModelLifecycleState
+        /// The bytes measured for it, or nil before its first requests have ended.
+        public var measuredBytes: Int64?
+        /// What it counts against the budget: ``measuredBytes``, or its files' size until it has been measured.
+        public var chargedBytes: Int64
+        public var lastUsed: ContinuousClock.Instant
+        /// Whether a request holds it (or waits on its load), so it can't be evicted.
+        public var isPinned: Bool
+    }
+
     /// The policy for models whose request names none.
     public let policy: ModelLifecyclePolicy
+    /// The budget eviction keeps to and the probe that measures each model.
+    public let residencySettings: Residency
     private let monitor: MemoryPressureMonitor
     private let clock: HostClock
-    private var residents: [ModelRef: Resident] = [:]
+    private var models: [ModelRef: Resident] = [:]
     private var observer: Task<Void, Never>?
     /// The last reading the observer applied.
     private var pressure = MemoryPressureMonitor.Reading(level: .normal, notice: 0)
@@ -53,6 +97,13 @@ public actor ModelHost {
         var timerGeneration = 0
         var unloadRequested = false
         var subscribers: [UUID: AsyncStream<ModelLifecycleState>.Continuation] = [:]
+        /// The largest bytes measured for the model.
+        var measuredBytes: Int64?
+        /// The probe's reading before the load in flight or just finished; set until its first requests end.
+        var measureFrom: Int64?
+
+        /// Whether the model holds memory (loaded, or loading).
+        var holdsMemory: Bool { model != nil || loading != nil }
     }
 
     /// A load in flight and the callers waiting for it.
@@ -64,14 +115,21 @@ public actor ModelHost {
 
     public init(policy: ModelLifecyclePolicy = .platformDefault, monitor: MemoryPressureMonitor = .system,
                 clock: HostClock = .system) {
+        self.init(policy: policy, monitor: monitor, clock: clock, residency: Residency())
+    }
+
+    /// A host whose models together keep to `residency`'s budget.
+    public init(policy: ModelLifecyclePolicy = .platformDefault, monitor: MemoryPressureMonitor = .system,
+                clock: HostClock = .system, residency: Residency) {
         self.policy = policy
         self.monitor = monitor
         self.clock = clock
+        self.residencySettings = residency
     }
 
     deinit {
         observer?.cancel()
-        for resident in residents.values {
+        for resident in models.values {
             resident.timer?.cancel()
             for continuation in resident.subscribers.values { continuation.finish() }
         }
@@ -102,17 +160,17 @@ public actor ModelHost {
 
     /// Unloads `ref` with reason `.requested`: now if it's idle, or when its last running request ends.
     public func unload(_ ref: ModelRef) {
-        guard var resident = residents[ref] else { return }
+        guard var resident = models[ref] else { return }
         if resident.pins == 0 {
             release(ref, reason: .requested)
         } else {
             resident.unloadRequested = true
-            residents[ref] = resident
+            models[ref] = resident
         }
     }
 
     public func lifecycleState(of ref: ModelRef) -> ModelLifecycleState {
-        residents[ref]?.state ?? .unloaded(nil)
+        models[ref]?.state ?? .unloaded(nil)
     }
 
     /// The current state of `ref`, then each change. Newest-value buffer.
@@ -120,38 +178,102 @@ public actor ModelHost {
         await ensureResident(ref, policy: nil)
         let (stream, continuation) = AsyncStream<ModelLifecycleState>.makeStream(bufferingPolicy: .bufferingNewest(1))
         let id = UUID()
-        residents[ref]?.subscribers[id] = continuation
-        continuation.yield(residents[ref]?.state ?? .unloaded(nil))
+        models[ref]?.subscribers[id] = continuation
+        continuation.yield(models[ref]?.state ?? .unloaded(nil))
         continuation.onTermination = { [weak self] _ in Task { await self?.unsubscribe(id, from: ref) } }
         return stream
     }
 
-    // MARK: - Residency seam (M6)
+    // MARK: - Residency
 
-    /// When each resident model was last used, and whether a request holds it. M6's LRU eviction reads this.
+    /// The models the host holds or is loading, least recently used first.
+    public func residents() -> [ResidentModel] {
+        models.compactMap { ref, resident -> ResidentModel? in
+            guard resident.holdsMemory else { return nil }
+            return ResidentModel(ref: ref, state: resident.state, measuredBytes: resident.measuredBytes,
+                                 chargedBytes: Self.charge(ref, resident), lastUsed: resident.lastUsed,
+                                 isPinned: resident.pins > 0)
+        }
+        .sorted { $0.lastUsed < $1.lastUsed }
+    }
+
+    /// What the host's models hold together, as charged against the budget.
+    public var residentBytes: Int64 {
+        models.reduce(0) { total, entry in entry.value.holdsMemory ? total + Self.charge(entry.key, entry.value) : total }
+    }
+
+    /// When each resident model was last used, and whether a request holds it (tests).
     func residency() -> [(ref: ModelRef, lastUsed: ContinuousClock.Instant, pinned: Bool)] {
-        residents.compactMap { ref, resident in
+        models.compactMap { ref, resident in
             resident.model == nil ? nil : (ref, resident.lastUsed, resident.pins > 0)
         }
     }
 
     /// Unloads `ref` if it's resident and idle. Returns false if it's pinned, loading or not loaded. Every unload
-    /// (idle, pressure, requested, and M6's eviction) goes through here.
+    /// (idle, pressure, requested and eviction) goes through here.
     @discardableResult
     func release(_ ref: ModelRef, reason: ModelUnloadReason) -> Bool {
-        guard var resident = residents[ref], resident.pins == 0, resident.loading == nil, resident.model != nil else {
+        guard var resident = models[ref], resident.pins == 0, resident.loading == nil, let model = resident.model else {
             return false
         }
         resident.model = nil
+        resident.measureFrom = nil
         resident.unloadRequested = false
         resident.lastReason = reason
-        residents[ref] = resident
+        models[ref] = resident
         transition(ref, to: .unloaded(reason), idleTimer: false)
+        if let hosted = model as? any HostedModel {
+            Task { await hosted.unload() }
+        }
         return true
     }
 
+    private static func charge(_ ref: ModelRef, _ resident: Resident) -> Int64 {
+        resident.measuredBytes ?? ref.bytes
+    }
+
+    /// The bytes the resident models may hold together, given what they are charged now.
+    private func capacity(charged: Int64) -> Int64 {
+        let budget = residencySettings.budget
+        let bytes = budget.bytes(on: residencySettings.device)
+        #if os(iOS)
+        // What the process may still allocate already excludes what the host's models hold.
+        if budget.rule == .processAvailable { return bytes + charged }
+        #endif
+        return bytes
+    }
+
+    /// Evicts idle models, least recently used first, until what is resident plus `incoming` (a model about to load)
+    /// fits the budget. `keep` is never evicted.
+    private func makeRoom(incoming: Int64, keep: ModelRef) {
+        var charged = residentBytes
+        let limit = capacity(charged: charged)
+        guard charged + incoming > limit else { return }
+        let candidates = models
+            .filter { ref, resident in
+                ref != keep && resident.model != nil && resident.pins == 0 && resident.loading == nil
+                    && resident.policy.releaseUnderMemoryPressure
+            }
+            .sorted { $0.value.lastUsed < $1.value.lastUsed }
+        for (ref, resident) in candidates where charged + incoming > limit {
+            let bytes = Self.charge(ref, resident)
+            if release(ref, reason: .memoryPressure) { charged -= bytes }
+        }
+    }
+
+    /// Closes or extends `ref`'s measurement window: the bytes allocated since its load began, kept if larger.
+    private func measure(_ ref: ModelRef) {
+        guard var resident = models[ref], let from = resident.measureFrom, resident.model != nil else { return }
+        let bytes = max(0, residencySettings.probe.allocatedBytes() - from)
+        resident.measuredBytes = max(resident.measuredBytes ?? 0, bytes)
+        // The window closes when the first requests after the load have all ended.
+        if resident.pins == 0 { resident.measureFrom = nil }
+        models[ref] = resident
+        makeRoom(incoming: 0, keep: ref)
+    }
+
     /// Requests holding `ref` and callers waiting on its load (tests).
-    func pinCount(_ ref: ModelRef) -> Int { residents[ref]?.pins ?? 0 }
+    func pinCount(_ ref: ModelRef) -> Int { models[ref]?.pins ?? 0 }
 
     // MARK: - Internals
 
@@ -160,20 +282,20 @@ public actor ModelHost {
     ) async throws -> Model {
         await ensureResident(ref, policy: policy)
         while true {
-            guard var resident = residents[ref] else { preconditionFailure("residents are never removed") }
+            guard var resident = models[ref] else { preconditionFailure("models are never removed") }
             if let model = resident.model {
                 // Cast before pinning: a type mismatch must not leave the model pinned for good.
                 let typed: Model = try cast(model, ref)
                 resident.pins += 1
                 resident.lastUsed = clock.now()
-                residents[ref] = resident
+                models[ref] = resident
                 transition(ref, to: .running, idleTimer: false)
                 return typed
             }
             if let flight = resident.loading {
                 // Join the load in flight; ``finishLoad(_:flight:_:)`` installs the model and reports the state.
                 resident.pins += 1
-                residents[ref] = resident
+                models[ref] = resident
                 let joined = try await awaitLoad(ref, flight: flight.id)
                 do {
                     return try cast(joined, ref)
@@ -187,11 +309,12 @@ public actor ModelHost {
             // release, so its next load is kept.
             let reading = await monitor.reading
             apply(reading)
-            guard let again = residents[ref], again.model == nil, again.loading == nil else { continue }
+            guard let again = models[ref], again.model == nil, again.loading == nil else { continue }
             if reading.level == .critical {
                 transition(ref, to: .unloaded(again.lastReason), idleTimer: false)
                 throw AetherError.memoryPressure
             }
+            makeRoom(incoming: Self.charge(ref, again), keep: ref)
             var flight = Flight()
             let id = flight.id
             // Unstructured: the load outlives a caller that stops waiting, for the callers still waiting.
@@ -202,8 +325,9 @@ public actor ModelHost {
             }
             resident = again
             resident.loading = flight
+            resident.measureFrom = residencySettings.probe.allocatedBytes()
             resident.pins += 1
-            residents[ref] = resident
+            models[ref] = resident
             transition(ref, to: .loading, idleTimer: false)
             let model = try await awaitLoad(ref, flight: id)
             do {
@@ -223,14 +347,14 @@ public actor ModelHost {
         let waiter = UUID()
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<any Sendable, any Error>) in
-                guard residents[ref]?.loading?.id == flight else {
+                guard models[ref]?.loading?.id == flight else {
                     // The flight ended between the caller's pin and here. It can't (nothing suspends in between); if
                     // it did, give the pin back rather than leave it held.
                     relinquish(ref)
                     continuation.resume(throwing: CancellationError())
                     return
                 }
-                residents[ref]?.loading?.waiters[waiter] = continuation
+                models[ref]?.loading?.waiters[waiter] = continuation
                 if Task.isCancelled { abandon(ref, flight: flight, waiter: waiter) }
             }
         } onCancel: {
@@ -241,16 +365,17 @@ public actor ModelHost {
     /// A waiter was cancelled: it stops waiting and unpins. With no waiter left, the load is cancelled and detached;
     /// the model is left unloaded, and the next request starts a fresh load.
     private func abandon(_ ref: ModelRef, flight: UUID, waiter: UUID) {
-        guard var resident = residents[ref], var loading = resident.loading, loading.id == flight,
+        guard var resident = models[ref], var loading = resident.loading, loading.id == flight,
               let continuation = loading.waiters.removeValue(forKey: waiter) else { return }
         resident.pins = max(0, resident.pins - 1)
         if loading.waiters.isEmpty {
             loading.task?.cancel()
             resident.loading = nil
+            resident.measureFrom = nil
         } else {
             resident.loading = loading
         }
-        residents[ref] = resident
+        models[ref] = resident
         continuation.resume(throwing: CancellationError())
         settleFailedLoad(ref)
     }
@@ -258,18 +383,19 @@ public actor ModelHost {
     /// Load `flight` ended. If callers still wait, a model is installed (pinned once per waiter) or the failure is
     /// theirs; a detached load's result is dropped.
     private func finishLoad(_ ref: ModelRef, flight: UUID, _ result: Result<any Sendable, any Error>) {
-        guard var resident = residents[ref], let loading = resident.loading, loading.id == flight else { return }
+        guard var resident = models[ref], let loading = resident.loading, loading.id == flight else { return }
         resident.loading = nil
         switch result {
         case .success(let model):
             resident.model = model
             resident.lastUsed = clock.now()
-            residents[ref] = resident
+            models[ref] = resident
             transition(ref, to: .running, idleTimer: false)
             for continuation in loading.waiters.values { continuation.resume(returning: model) }
         case .failure(let error):
             resident.pins = max(0, resident.pins - loading.waiters.count)
-            residents[ref] = resident
+            resident.measureFrom = nil
+            models[ref] = resident
             settleFailedLoad(ref)
             for continuation in loading.waiters.values { continuation.resume(throwing: error) }
         }
@@ -277,7 +403,7 @@ public actor ModelHost {
 
     /// A failed load leaves the model unloaded, keeping why it last unloaded, once no caller waits on it.
     private func settleFailedLoad(_ ref: ModelRef) {
-        guard let resident = residents[ref], resident.pins == 0, resident.model == nil, resident.loading == nil else { return }
+        guard let resident = models[ref], resident.pins == 0, resident.model == nil, resident.loading == nil else { return }
         transition(ref, to: .unloaded(resident.lastReason), idleTimer: false)
     }
 
@@ -296,12 +422,13 @@ public actor ModelHost {
     /// A request ended. The last one leaves the model idle: the idle timer starts, and a requested unload or a
     /// pressure notice that arrived while it ran releases it now.
     private func relinquish(_ ref: ModelRef) {
-        guard var resident = residents[ref] else { return }
+        guard var resident = models[ref] else { return }
         resident.pins = max(0, resident.pins - 1)
         resident.lastUsed = clock.now()
-        residents[ref] = resident
-        guard resident.pins == 0, resident.model != nil else { return }
-        if resident.unloadRequested {
+        models[ref] = resident
+        if resident.measureFrom != nil { measure(ref) }
+        guard let idle = models[ref], idle.pins == 0, idle.model != nil else { return }
+        if idle.unloadRequested {
             release(ref, reason: .requested)
             return
         }
@@ -311,21 +438,21 @@ public actor ModelHost {
 
     private func ensureResident(_ ref: ModelRef, policy: ModelLifecyclePolicy?) async {
         await observePressure()
-        if residents[ref] == nil {
+        if models[ref] == nil {
             // Notices from before this model was first seen found nothing loaded to release. Ask the monitor, not
             // the observer, which may not have applied the latest notice yet.
             let notice = await monitor.reading.notice
-            if residents[ref] == nil {
-                residents[ref] = Resident(policy: policy ?? self.policy, handledNotice: max(notice, pressure.notice),
+            if models[ref] == nil {
+                models[ref] = Resident(policy: policy ?? self.policy, handledNotice: max(notice, pressure.notice),
                                           lastUsed: clock.now())
                 return
             }
         }
-        if let policy { residents[ref]?.policy = policy }
+        if let policy { models[ref]?.policy = policy }
     }
 
     private func transition(_ ref: ModelRef, to next: ModelLifecycleState, idleTimer: Bool) {
-        guard var resident = residents[ref] else { return }
+        guard var resident = models[ref] else { return }
         resident.timerGeneration += 1
         resident.timer?.cancel()
         resident.timer = nil
@@ -340,16 +467,16 @@ public actor ModelHost {
                 await self?.fireIdle(ref, generation: generation)
             }
         }
-        residents[ref] = resident
+        models[ref] = resident
     }
 
     private func fireIdle(_ ref: ModelRef, generation: Int) {
-        guard let resident = residents[ref], resident.timerGeneration == generation, resident.state == .loaded else { return }
+        guard let resident = models[ref], resident.timerGeneration == generation, resident.state == .loaded else { return }
         release(ref, reason: .idle)
     }
 
     private func unsubscribe(_ id: UUID, from ref: ModelRef) {
-        residents[ref]?.subscribers[id] = nil
+        models[ref]?.subscribers[id] = nil
     }
 
     // MARK: - Memory pressure
@@ -372,22 +499,22 @@ public actor ModelHost {
         let raised = reading.notice > pressure.notice
         pressure = reading
         guard raised, reading.level >= .warning else { return }
-        for ref in residents.keys { relieve(ref, notice: reading.notice) }
+        for ref in models.keys { relieve(ref, notice: reading.notice) }
     }
 
     /// A raised notice releases the model once, if it's idle and its policy allows. A busy model releases for it when
     /// its last request ends; an unloaded one has nothing to release, so the notice is spent and its next load kept.
     private func relieve(_ ref: ModelRef, notice: Int) {
-        guard var resident = residents[ref], resident.policy.releaseUnderMemoryPressure, resident.handledNotice < notice else {
+        guard var resident = models[ref], resident.policy.releaseUnderMemoryPressure, resident.handledNotice < notice else {
             return
         }
         switch resident.state {
         case .unloaded:
             resident.handledNotice = notice
-            residents[ref] = resident
+            models[ref] = resident
         case .loaded:
             resident.handledNotice = notice
-            residents[ref] = resident
+            models[ref] = resident
             release(ref, reason: .memoryPressure)
         case .loading, .running:
             break

@@ -1179,3 +1179,9 @@ extension MiniMaxH3Pipeline {
         return H3VisionRows(embeddings: try embeds.readBytes(), deepstack: try deep.readBytes())
     }
 }
+
+extension MiniMaxH3Driver: HostedDriver {
+    public static func makeHosted(_ loaded: MiniMaxH3Model) async throws -> MiniMaxH3Pipeline { try await loaded.pipeline() }
+}
+
+extension MiniMaxH3Pipeline: HostedModel {}

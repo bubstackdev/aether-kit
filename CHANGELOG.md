@@ -9,6 +9,15 @@
   `InstalledBundle.local(url:)` makes a bundle from a model on disk (an H3 or Forge export) from its manifest, without
   a hand-built `ModelRef`. The README loads every family through its `Registry`; the pipelines' initialisers remain as
   the low-level path. API-additive: no frozen declaration changes. (#224)
+- **`ModelHost` manages every family (M6, part 1).** `Registry.withModel(_:as:options:host:policy:_:)` loads a bundle
+  through the host and runs a closure with its pipeline, session, detector, embedder or engine, so image, speech,
+  video, vision, embedding and text models all get idle unload, memory-pressure release and LRU eviction. Krea 2
+  takes a `make:` closure that builds its pipeline with your `ContentFilter`. The host measures each model's memory
+  (the larger of Metal's allocated size and `phys_footprint`, from its load to the end of its first requests) and
+  evicts idle models, least recently used first, to keep under `ModelHost.Residency.budget`; a pinned model is never
+  evicted. New: `HostedDriver`, `HostedModel` (every pipeline conforms, so the host can free its graphs),
+  `ModelHost.init(policy:monitor:clock:residency:)`, `residents()` and `residentBytes`. An evicted model unloads with
+  reason `.memoryPressure`. API-additive. (#223)
 
 ## 0.3.0 — 2026-12-04
 
