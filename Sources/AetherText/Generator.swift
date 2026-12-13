@@ -20,13 +20,12 @@ public struct GenerationParameters: Sendable {
     /// Speculative decoding with a draft model (off by default). The reply's tokens are the same as without it; only
     /// how fast they come changes. Used by plain greedy decoding (no repetition penalty, no logits processor) on a
     /// text-only prompt on a target without recurrent state; other replies ignore it, and
-    /// ``GenerationSummary/speculation`` stays nil.
-    public var speculation: Speculation?
+    /// ``GenerationSummary/speculation`` stays nil. Set it on a value (the frozen initializer has no parameter for it).
+    public var speculation: Speculation? = nil
 
     public init(
         maxTokens: Int = 512, sampling: SamplingParameters = .greedy, stopSequences: [String] = [], thinking: Bool? = nil,
-        logitsProcessors: [any LogitsProcessor] = [], tools: [ToolDefinition] = [], job: GPUJob? = nil,
-        speculation: Speculation? = nil
+        logitsProcessors: [any LogitsProcessor] = [], tools: [ToolDefinition] = [], job: GPUJob? = nil
     ) {
         self.maxTokens = maxTokens
         self.sampling = sampling
@@ -35,7 +34,6 @@ public struct GenerationParameters: Sendable {
         self.logitsProcessors = logitsProcessors
         self.tools = tools
         self.job = job
-        self.speculation = speculation
     }
 }
 

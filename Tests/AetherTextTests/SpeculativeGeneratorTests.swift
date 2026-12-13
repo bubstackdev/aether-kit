@@ -19,6 +19,12 @@ struct SpeculativeGeneratorTests {
         return try DraftModel(engine: engine)
     }
 
+    static func parameters(_ maxTokens: Int, _ speculation: Speculation) -> GenerationParameters {
+        var p = GenerationParameters(maxTokens: maxTokens)
+        p.speculation = speculation
+        return p
+    }
+
     static let conversations: [[ChatMessage]] = [
         [.user("hello there")],
         [.system("be brief"), .user("what is the plan for today")],
@@ -33,7 +39,7 @@ struct SpeculativeGeneratorTests {
         for messages in Self.conversations {
             let expected = try await FakeChat.collect(plain.generate(messages, parameters: GenerationParameters(maxTokens: 32)))
             let got = try await FakeChat.collect(speculative.generate(
-                messages, parameters: GenerationParameters(maxTokens: 32, speculation: speculation)))
+                messages, parameters: Self.parameters(32, speculation)))
             let a = try #require(expected.summary), b = try #require(got.summary)
             #expect(got.text == expected.text)
             #expect(b.tokens == a.tokens)
@@ -56,7 +62,7 @@ struct SpeculativeGeneratorTests {
             let messages: [ChatMessage] = [.user("go")]
             let a = try #require(try await FakeChat.collect(plain.generate(messages, parameters: GenerationParameters(maxTokens: limit))).summary)
             let b = try #require(try await FakeChat.collect(speculative.generate(
-                messages, parameters: GenerationParameters(maxTokens: limit, speculation: speculation))).summary)
+                messages, parameters: Self.parameters(limit, speculation))).summary)
             #expect(b.tokens == a.tokens && b.tokens.count == limit)
             #expect(b.stopReason == .maxTokens)
         }
@@ -68,7 +74,7 @@ struct SpeculativeGeneratorTests {
         let plain = ChatSession(generator: try await FakeChat.generator(), configuration: .init(parameters: GenerationParameters(maxTokens: 32)))
         let speculation = Speculation(draft: try await Self.draft())
         let fast = ChatSession(generator: try await FakeChat.generator(),
-                               configuration: .init(parameters: GenerationParameters(maxTokens: 32, speculation: speculation)))
+                               configuration: .init(parameters: Self.parameters(32, speculation)))
         for turn in ["hello there", "and now", "one more"] {
             let a = try await FakeChat.collect(await plain.respond(to: turn))
             let b = try await FakeChat.collect(await fast.respond(to: turn))
@@ -80,7 +86,7 @@ struct SpeculativeGeneratorTests {
     /// Speculation is a greedy-path feature: sampling, a repetition penalty or a logits processor ignore it.
     @Test func sampledRepliesIgnoreIt() async throws {
         let g = try await FakeChat.generator()
-        var parameters = GenerationParameters(maxTokens: 16, speculation: Speculation(draft: try await Self.draft()))
+        var parameters = Self.parameters(16, Speculation(draft: try await Self.draft()))
         parameters.sampling = SamplingParameters(temperature: 0.7, seed: 3)
         let reply = try await FakeChat.collect(g.generate([.user("hello")], parameters: parameters))
         #expect(reply.summary?.speculation == nil)
@@ -92,7 +98,7 @@ struct SpeculativeGeneratorTests {
         let g = try await FakeChat.generator(recurrent: true)
         let speculation = Speculation(draft: try await Self.draft())
         let a = try await FakeChat.collect(plain.generate([.user("hello")], parameters: GenerationParameters(maxTokens: 16)))
-        let b = try await FakeChat.collect(g.generate([.user("hello")], parameters: GenerationParameters(maxTokens: 16, speculation: speculation)))
+        let b = try await FakeChat.collect(g.generate([.user("hello")], parameters: Self.parameters(16, speculation)))
         #expect(a.text == b.text)
         #expect(b.summary?.speculation == nil)
     }
