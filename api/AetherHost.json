@@ -8,6 +8,487 @@
        {
         "children": [
          {
+          "kind": "TypeNominal",
+          "name": "ModelCapability",
+          "printedName": "AetherHost.ModelCapability",
+          "usr": "s:10AetherHost15ModelCapabilityO"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "ModelCapability",
+            "printedName": "AetherHost.ModelCapability",
+            "usr": "s:10AetherHost15ModelCapabilityO"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Metatype",
+          "printedName": "AetherHost.ModelCapability.Type"
+         }
+        ],
+        "kind": "TypeFunc",
+        "name": "Function",
+        "printedName": "(AetherHost.ModelCapability.Type) -> AetherHost.ModelCapability"
+       }
+      ],
+      "declKind": "EnumElement",
+      "kind": "Var",
+      "mangledName": "$s10AetherHost15ModelCapabilityO5readyyA2CmF",
+      "moduleName": "AetherHost",
+      "name": "ready",
+      "printedName": "ready",
+      "usr": "s:10AetherHost15ModelCapabilityO5readyyA2CmF"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "ModelCapability",
+            "printedName": "AetherHost.ModelCapability",
+            "usr": "s:10AetherHost15ModelCapabilityO"
+           },
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Int64",
+              "printedName": "Swift.Int64",
+              "usr": "s:s5Int64V"
+             }
+            ],
+            "kind": "TypeNominal",
+            "name": "Tuple",
+            "printedName": "(bytes: Swift.Int64)"
+           }
+          ],
+          "kind": "TypeFunc",
+          "name": "Function",
+          "printedName": "(Swift.Int64) -> AetherHost.ModelCapability"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "ModelCapability",
+            "printedName": "AetherHost.ModelCapability",
+            "usr": "s:10AetherHost15ModelCapabilityO"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Metatype",
+          "printedName": "AetherHost.ModelCapability.Type"
+         }
+        ],
+        "kind": "TypeFunc",
+        "name": "Function",
+        "printedName": "(AetherHost.ModelCapability.Type) -> (Swift.Int64) -> AetherHost.ModelCapability"
+       }
+      ],
+      "declKind": "EnumElement",
+      "kind": "Var",
+      "mangledName": "$s10AetherHost15ModelCapabilityO13needsDownloadyACs5Int64V_tcACmF",
+      "moduleName": "AetherHost",
+      "name": "needsDownload",
+      "printedName": "needsDownload",
+      "usr": "s:10AetherHost15ModelCapabilityO13needsDownloadyACs5Int64V_tcACmF"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "ModelCapability",
+            "printedName": "AetherHost.ModelCapability",
+            "usr": "s:10AetherHost15ModelCapabilityO"
+           },
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Int64",
+              "printedName": "Swift.Int64",
+              "usr": "s:s5Int64V"
+             },
+             {
+              "kind": "TypeNominal",
+              "name": "Int64",
+              "printedName": "Swift.Int64",
+              "usr": "s:s5Int64V"
+             }
+            ],
+            "kind": "TypeNominal",
+            "name": "Tuple",
+            "printedName": "(needed: Swift.Int64, available: Swift.Int64)"
+           }
+          ],
+          "kind": "TypeFunc",
+          "name": "Function",
+          "printedName": "(Swift.Int64, Swift.Int64) -> AetherHost.ModelCapability"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "ModelCapability",
+            "printedName": "AetherHost.ModelCapability",
+            "usr": "s:10AetherHost15ModelCapabilityO"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Metatype",
+          "printedName": "AetherHost.ModelCapability.Type"
+         }
+        ],
+        "kind": "TypeFunc",
+        "name": "Function",
+        "printedName": "(AetherHost.ModelCapability.Type) -> (Swift.Int64, Swift.Int64) -> AetherHost.ModelCapability"
+       }
+      ],
+      "declKind": "EnumElement",
+      "kind": "Var",
+      "mangledName": "$s10AetherHost15ModelCapabilityO19insufficientStorageyACs5Int64V_AFtcACmF",
+      "moduleName": "AetherHost",
+      "name": "insufficientStorage",
+      "printedName": "insufficientStorage",
+      "usr": "s:10AetherHost15ModelCapabilityO19insufficientStorageyACs5Int64V_AFtcACmF"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "ModelCapability",
+          "printedName": "AetherHost.ModelCapability",
+          "usr": "s:10AetherHost15ModelCapabilityO"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "ModelCapability",
+            "printedName": "AetherHost.ModelCapability",
+            "usr": "s:10AetherHost15ModelCapabilityO"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Metatype",
+          "printedName": "AetherHost.ModelCapability.Type"
+         }
+        ],
+        "kind": "TypeFunc",
+        "name": "Function",
+        "printedName": "(AetherHost.ModelCapability.Type) -> AetherHost.ModelCapability"
+       }
+      ],
+      "declKind": "EnumElement",
+      "kind": "Var",
+      "mangledName": "$s10AetherHost15ModelCapabilityO17unsupportedDeviceyA2CmF",
+      "moduleName": "AetherHost",
+      "name": "unsupportedDevice",
+      "printedName": "unsupportedDevice",
+      "usr": "s:10AetherHost15ModelCapabilityO17unsupportedDeviceyA2CmF"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "ModelCapability",
+            "printedName": "AetherHost.ModelCapability",
+            "usr": "s:10AetherHost15ModelCapabilityO"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "DriverID",
+            "printedName": "AetherCore.DriverID",
+            "usr": "s:10AetherCore8DriverIDV"
+           }
+          ],
+          "kind": "TypeFunc",
+          "name": "Function",
+          "printedName": "(AetherCore.DriverID) -> AetherHost.ModelCapability"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "ModelCapability",
+            "printedName": "AetherHost.ModelCapability",
+            "usr": "s:10AetherHost15ModelCapabilityO"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Metatype",
+          "printedName": "AetherHost.ModelCapability.Type"
+         }
+        ],
+        "kind": "TypeFunc",
+        "name": "Function",
+        "printedName": "(AetherHost.ModelCapability.Type) -> (AetherCore.DriverID) -> AetherHost.ModelCapability"
+       }
+      ],
+      "declKind": "EnumElement",
+      "kind": "Var",
+      "mangledName": "$s10AetherHost15ModelCapabilityO17unsupportedDriveryAC0A4Core0F2IDVcACmF",
+      "moduleName": "AetherHost",
+      "name": "unsupportedDriver",
+      "printedName": "unsupportedDriver",
+      "usr": "s:10AetherHost15ModelCapabilityO17unsupportedDriveryAC0A4Core0F2IDVcACmF"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Bool",
+          "printedName": "Swift.Bool",
+          "usr": "s:Sb"
+         }
+        ],
+        "declKind": "Accessor",
+        "kind": "Accessor",
+        "mangledName": "$s10AetherHost15ModelCapabilityO11isAvailableSbvg",
+        "moduleName": "AetherHost",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:10AetherHost15ModelCapabilityO11isAvailableSbvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Bool",
+        "printedName": "Swift.Bool",
+        "usr": "s:Sb"
+       }
+      ],
+      "declKind": "Var",
+      "kind": "Var",
+      "mangledName": "$s10AetherHost15ModelCapabilityO11isAvailableSbvp",
+      "moduleName": "AetherHost",
+      "name": "isAvailable",
+      "printedName": "isAvailable",
+      "usr": "s:10AetherHost15ModelCapabilityO11isAvailableSbvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "String",
+          "printedName": "Swift.String",
+          "usr": "s:SS"
+         }
+        ],
+        "declKind": "Accessor",
+        "kind": "Accessor",
+        "mangledName": "$s10AetherHost15ModelCapabilityO11descriptionSSvg",
+        "moduleName": "AetherHost",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:10AetherHost15ModelCapabilityO11descriptionSSvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "String",
+        "printedName": "Swift.String",
+        "usr": "s:SS"
+       }
+      ],
+      "declKind": "Var",
+      "kind": "Var",
+      "mangledName": "$s10AetherHost15ModelCapabilityO11descriptionSSvp",
+      "moduleName": "AetherHost",
+      "name": "description",
+      "printedName": "description",
+      "usr": "s:10AetherHost15ModelCapabilityO11descriptionSSvp"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Bool",
+        "printedName": "Swift.Bool",
+        "usr": "s:Sb"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "ModelCapability",
+        "printedName": "AetherHost.ModelCapability",
+        "usr": "s:10AetherHost15ModelCapabilityO"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "ModelCapability",
+        "printedName": "AetherHost.ModelCapability",
+        "usr": "s:10AetherHost15ModelCapabilityO"
+       }
+      ],
+      "declAttributes": [
+       "Implements",
+       "Semantics"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "implicit": true,
+      "kind": "Function",
+      "mangledName": "$s10AetherHost15ModelCapabilityO21__derived_enum_equalsySbAC_ACtFZ",
+      "moduleName": "AetherHost",
+      "name": "__derived_enum_equals",
+      "printedName": "__derived_enum_equals(_:_:)",
+      "static": true,
+      "usr": "s:10AetherHost15ModelCapabilityO21__derived_enum_equalsySbAC_ACtFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Void",
+        "printedName": "()"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Hasher",
+        "paramValueOwnership": "InOut",
+        "printedName": "Swift.Hasher",
+        "usr": "s:s6HasherV"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "implicit": true,
+      "kind": "Function",
+      "mangledName": "$s10AetherHost15ModelCapabilityO4hash4intoys6HasherVz_tF",
+      "moduleName": "AetherHost",
+      "name": "hash",
+      "printedName": "hash(into:)",
+      "usr": "s:10AetherHost15ModelCapabilityO4hash4intoys6HasherVz_tF"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s10AetherHost15ModelCapabilityO9hashValueSivg",
+        "moduleName": "AetherHost",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:10AetherHost15ModelCapabilityO9hashValueSivg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declKind": "Var",
+      "implicit": true,
+      "kind": "Var",
+      "mangledName": "$s10AetherHost15ModelCapabilityO9hashValueSivp",
+      "moduleName": "AetherHost",
+      "name": "hashValue",
+      "printedName": "hashValue",
+      "usr": "s:10AetherHost15ModelCapabilityO9hashValueSivp"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss23CustomStringConvertibleP",
+      "name": "CustomStringConvertible",
+      "printedName": "CustomStringConvertible",
+      "usr": "s:s23CustomStringConvertibleP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sSQ",
+      "name": "Equatable",
+      "printedName": "Equatable",
+      "usr": "s:SQ"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sSH",
+      "name": "Hashable",
+      "printedName": "Hashable",
+      "usr": "s:SH"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Enum",
+    "isEnumExhaustive": true,
+    "kind": "TypeDecl",
+    "mangledName": "$s10AetherHost15ModelCapabilityO",
+    "moduleName": "AetherHost",
+    "name": "ModelCapability",
+    "printedName": "ModelCapability",
+    "usr": "s:10AetherHost15ModelCapabilityO"
+   },
+   {
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
           "children": [
            {
             "children": [
@@ -12125,6 +12606,192 @@
       "name": "unownedExecutor",
       "printedName": "unownedExecutor",
       "usr": "s:10AetherHost05ModelB0C15unownedExecutorScevp"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "ModelCapability",
+        "printedName": "AetherHost.ModelCapability",
+        "usr": "s:10AetherHost15ModelCapabilityO"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "String",
+        "printedName": "Swift.String",
+        "usr": "s:SS"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Catalog",
+        "printedName": "AetherCore.Catalog",
+        "usr": "s:10AetherCore7CatalogV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "ModelStore",
+        "printedName": "AetherCore.ModelStore",
+        "usr": "s:10AetherCore10ModelStoreC"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Registry",
+        "printedName": "AetherRuntime.Registry",
+        "usr": "s:13AetherRuntime8RegistryV"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Device",
+        "printedName": "AetherCore.Device",
+        "usr": "s:10AetherCore6DeviceV"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "isFromExtension": true,
+      "kind": "Function",
+      "mangledName": "$s10AetherHost05ModelB0C10capability3for2in5store8registry6deviceAA0C10CapabilityOSS_0A4Core7CatalogVAL0C5StoreC0A7Runtime8RegistryVAL6DeviceVtYaKF",
+      "moduleName": "AetherHost",
+      "name": "capability",
+      "printedName": "capability(for:in:store:registry:device:)",
+      "throwing": true,
+      "usr": "s:10AetherHost05ModelB0C10capability3for2in5store8registry6deviceAA0C10CapabilityOSS_0A4Core7CatalogVAL0C5StoreC0A7Runtime8RegistryVAL6DeviceVtYaKF"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "ModelCapability",
+        "printedName": "AetherHost.ModelCapability",
+        "usr": "s:10AetherHost15ModelCapabilityO"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "ModelRef",
+        "printedName": "AetherCore.ModelRef",
+        "usr": "s:10AetherCore8ModelRefV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "ModelStore",
+        "printedName": "AetherCore.ModelStore",
+        "usr": "s:10AetherCore10ModelStoreC"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Registry",
+        "printedName": "AetherRuntime.Registry",
+        "usr": "s:13AetherRuntime8RegistryV"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "isFromExtension": true,
+      "kind": "Function",
+      "mangledName": "$s10AetherHost05ModelB0C10capability3for5store8registryAA0C10CapabilityO0A4Core0C3RefV_AJ0C5StoreC0A7Runtime8RegistryVtYaKF",
+      "moduleName": "AetherHost",
+      "name": "capability",
+      "printedName": "capability(for:store:registry:)",
+      "throwing": true,
+      "usr": "s:10AetherHost05ModelB0C10capability3for5store8registryAA0C10CapabilityO0A4Core0C3RefV_AJ0C5StoreC0A7Runtime8RegistryVtYaKF"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "InstalledBundle",
+        "printedName": "AetherCore.InstalledBundle",
+        "usr": "s:10AetherCore15InstalledBundleV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "String",
+        "printedName": "Swift.String",
+        "usr": "s:SS"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Catalog",
+        "printedName": "AetherCore.Catalog",
+        "usr": "s:10AetherCore7CatalogV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "ModelStore",
+        "printedName": "AetherCore.ModelStore",
+        "usr": "s:10AetherCore10ModelStoreC"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Registry",
+        "printedName": "AetherRuntime.Registry",
+        "usr": "s:13AetherRuntime8RegistryV"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Device",
+        "printedName": "AetherCore.Device",
+        "usr": "s:10AetherCore6DeviceV"
+       },
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Void",
+              "printedName": "()"
+             }
+            ],
+            "kind": "TypeNameAlias",
+            "name": "Void",
+            "printedName": "Swift.Void"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "InstallProgress",
+            "printedName": "AetherCore.InstallProgress",
+            "usr": "s:10AetherCore15InstallProgressV"
+           }
+          ],
+          "kind": "TypeFunc",
+          "name": "Function",
+          "printedName": "(AetherCore.InstallProgress) -> Swift.Void"
+         }
+        ],
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "((AetherCore.InstallProgress) -> Swift.Void)?",
+        "usr": "s:Sq"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated",
+       "DiscardableResult"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "isFromExtension": true,
+      "kind": "Function",
+      "mangledName": "$s10AetherHost05ModelB0C7prepare_2in5store8registry6device8progress0A4Core15InstalledBundleVSS_AJ7CatalogVAJ0C5StoreC0A7Runtime8RegistryVAJ6DeviceVyAJ15InstallProgressVYbcSgtYaKF",
+      "moduleName": "AetherHost",
+      "name": "prepare",
+      "printedName": "prepare(_:in:store:registry:device:progress:)",
+      "throwing": true,
+      "usr": "s:10AetherHost05ModelB0C7prepare_2in5store8registry6device8progress0A4Core15InstalledBundleVSS_AJ7CatalogVAJ0C5StoreC0A7Runtime8RegistryVAJ6DeviceVyAJ15InstallProgressVYbcSgtYaKF"
      }
     ],
     "conformances": [
