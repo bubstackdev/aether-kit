@@ -31,24 +31,15 @@ struct LatentDiffusionGateTests {
         var tokenizerCases: [TokenizerCase]
     }
 
-    /// A Forge export is laid out as an installed revision root; it isn't catalogued yet, so its ref is local.
-    static func localBundle(_ url: URL) throws -> InstalledBundle {
-        let manifest = try Manifest.load(fromBundle: url)
-        let ref = ModelRef(
-            catalogID: manifest.id, repo: "local/\(manifest.id)", revision: "local", variant: manifest.variant.platform.rawValue,
-            driver: manifest.driver, assets: [.init(name: "main", repo: "local/\(manifest.id)", revision: "local", subtree: "", files: [])])
-        return InstalledBundle(ref: ref, url: url, isStale: false)
-    }
-
     @Test func latentDiffusionMatchesDiffusers() async throws {
         let reference = try JSONDecoder().decode(Reference.self, from: Data(contentsOf: Self.referenceURL.appending(path: "reference.json")))
-        let bundle = try Self.localBundle(Self.bundleURL)
+        let bundle = try InstalledBundle.local(url: Self.bundleURL)
         let tokenizer = try CLIPTokenizer(directory: Self.bundleURL.appending(path: "tokenizer"))
         for c in reference.tokenizerCases {
             #expect(try tokenizer.encode(c.prompt) == c.ids, "tokenizer: \(c.prompt.debugDescription)")
         }
         let pipeline = try await Registry.image.load(
-            bundle, as: LatentDiffusionDriver.self, options: LoadOptions(device: Self.mac, cachePolicy: .default, cache: .default)).pipeline()
+            bundle, as: LatentDiffusionDriver.self, options: LoadOptions(device: Self.mac)).pipeline()
         for c in reference.cases {
             #expect(try tokenizer.encode(c.prompt) == c.ids)
             let started = ContinuousClock.now

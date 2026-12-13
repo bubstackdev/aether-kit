@@ -67,7 +67,7 @@ struct DescriberRetentionGateTests {
         let (cases, reference) = try DescriberGateTests.load()
         let pictures = DescriberGateTests.url("AETHER_VLM_PICTURES")
         let bundleURL = DescriberGateTests.url("AETHER_VLM_BUNDLE")
-        let bundle = try DescriberGateTests.localBundle(bundleURL)
+        let bundle = try InstalledBundle.local(url: bundleURL)
         let manifest = try Manifest.load(fromBundle: bundleURL)
         let metal = MTLCreateSystemDefaultDevice()
         var report = Report()

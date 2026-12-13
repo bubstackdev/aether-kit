@@ -29,7 +29,7 @@ struct TextEmbedderIOSVariantTests {
         try data.write(to: url.appending(path: ".aether/aether.json"))
         let model = try await TextEmbedderDriver.load(
             InstalledBundle(ref: ref, url: url, isStale: false),
-            options: LoadOptions(device: phone, cachePolicy: .default, cache: .default))
+            options: LoadOptions(device: phone))
         #expect(model.manifest.variant.platform == .iOS && model.device == phone)
         _ = try StatelessPipeline(
             manifest: model.manifest, device: phone, contract: .textEmbedder, options: PipelineOptions(),

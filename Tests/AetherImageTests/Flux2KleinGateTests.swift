@@ -44,10 +44,10 @@ struct Flux2KleinGateTests {
     @Test func flux2KleinMatchesDiffusers() async throws {
         let reference = try JSONDecoder().decode(Reference.self, from: Data(contentsOf: Self.referenceURL.appending(path: "reference.json")))
         let tokens = try JSONDecoder().decode(Tokens.self, from: Data(contentsOf: Self.referenceURL.appending(path: "tokens.json")))
-        let bundle = try LatentDiffusionGateTests.localBundle(Self.bundleURL)
+        let bundle = try InstalledBundle.local(url: Self.bundleURL)
         let pipeline = try await Registry.image.load(
             bundle, as: Flux2KleinDriver.self,
-            options: LoadOptions(device: LatentDiffusionGateTests.mac, cachePolicy: .default, cache: .default)).pipeline()
+            options: LoadOptions(device: LatentDiffusionGateTests.mac)).pipeline()
         let expectedImage = try LatentDiffusionGateTests.readNPY(Self.referenceURL.appending(path: "image.npy"))
         let referenceRows = try LatentDiffusionGateTests.readNPY(Self.referenceURL.appending(path: "text_embeds.npy"))
         let width = pipeline.flux2.conditioning.width

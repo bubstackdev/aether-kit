@@ -74,8 +74,8 @@ struct ImageTextEncoderGateTests {
     @Test func clipViTB32MatchesTransformers() async throws {
         let index = try JSONDecoder().decode(Index.self, from: Data(contentsOf: Self.referenceURL.appending(path: "references.json")))
         let model = try await Registry.vision.load(
-            try DepthEstimatorGateTests.localBundle(Self.bundleURL), as: ImageTextEncoderDriver.self,
-            options: LoadOptions(device: Self.mac, cachePolicy: .default, cache: .default))
+            try InstalledBundle.local(url: Self.bundleURL), as: ImageTextEncoderDriver.self,
+            options: LoadOptions(device: Self.mac))
         let encoder = try model.encoder()
         #expect(encoder.postprocess.dimension == 512 && abs(Double(encoder.logitScale) - index.zeroShot.logitScale) < 1e-4)
         let dimension = 512, length = try #require(index.shapes["tokens"])[1]

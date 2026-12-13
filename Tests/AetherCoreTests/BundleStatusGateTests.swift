@@ -36,10 +36,7 @@ struct BundleStatusGateTests {
         #expect(status == .ready)
         #expect(seconds < 1)
 
-        let ref = ModelRef(
-            catalogID: manifest.id, repo: "local/\(manifest.id)", revision: "local", variant: manifest.variant.platform.rawValue,
-            driver: manifest.driver, assets: [.init(name: "main", repo: "local/\(manifest.id)", revision: "local", subtree: "", files: [])])
-        #expect(try InstalledBundle(ref: ref, url: Self.bundle, isStale: false).status() == .ready)
+        #expect(try InstalledBundle.local(url: Self.bundle).status() == .ready)
     }
 
     @Test(.enabled(if: ProcessInfo.processInfo.environment["AETHER_GATES_FULL_VERIFY"] == "1"))
