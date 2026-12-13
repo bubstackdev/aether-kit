@@ -54,7 +54,7 @@ struct MediaRoutesTests {
         #expect(data.count == 2)
         #expect(data[1]["index"] == .int(1) && data[1]["object"] == .string("embedding"))
         // Truncated to two dimensions and renormalized: (0.6, 0.8) is already unit length.
-        let vector = try #require(data[0]["embedding"]?.array?.compactMap(\.number))
+        let vector = try #require(data[0]["embedding"]?.array?.compactMap { $0.number })
         #expect(vector.count == 2 && abs(vector[0] - 0.6) < 1e-6 && abs(vector[1] - 0.8) < 1e-6)
         #expect(body["usage"]?["prompt_tokens"] == .int(7))
         let call = try #require(media.embedded.withLock { $0.last })
