@@ -84,7 +84,8 @@ struct ModelHostResidencyTests {
         try await use(host, a)  // a is now more recent than b
         let third = try await use(host, c, allocating: 400)
         #expect(await host.lifecycleState(of: b) == .unloaded(.memoryPressure))
-        #expect(await host.lifecycleState(of: a) == .loaded && await host.lifecycleState(of: c) == .loaded)
+        #expect(await host.lifecycleState(of: a) == .loaded)
+        #expect(await host.lifecycleState(of: c) == .loaded)
         #expect(await host.residentBytes == 800)
         // The evicted pipeline was told to free its graphs; the others weren't.
         try await waitUntil { second.unloadCount == 1 }
@@ -114,7 +115,8 @@ struct ModelHostResidencyTests {
         try await use(host, big, allocating: 900)
         // Only the idle model could go; the running one stays even though the two left exceed the budget.
         #expect(await host.lifecycleState(of: idle) == .unloaded(.memoryPressure))
-        #expect(await host.lifecycleState(of: busy) == .running && await host.lifecycleState(of: big) == .loaded)
+        #expect(await host.lifecycleState(of: busy) == .running)
+        #expect(await host.lifecycleState(of: big) == .loaded)
         await gate.open()
         _ = try await request.value
     }
@@ -124,7 +126,8 @@ struct ModelHostResidencyTests {
         let kept = sizedRef("kept", bytes: 0), other = sizedRef("other", bytes: 0)
         try await use(host, kept, allocating: 600, policy: .manual)
         try await use(host, other, allocating: 600)
-        #expect(await host.lifecycleState(of: kept) == .loaded && await host.lifecycleState(of: other) == .loaded)
+        #expect(await host.lifecycleState(of: kept) == .loaded)
+        #expect(await host.lifecycleState(of: other) == .loaded)
     }
 
     @Test func aReloadedModelKeepsItsLargestMeasurement() async throws {
