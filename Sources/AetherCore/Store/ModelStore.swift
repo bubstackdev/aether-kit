@@ -90,6 +90,29 @@ public actor ModelStore {
         return InstalledBundle(ref: receipt.ref, url: url, isStale: false, storeRoot: root)
     }
 
+    /// What installing `ref` still needs: the bytes left to download (what a partial download already staged is
+    /// kept), and the free space on the volume they would go to (nil if it can't be read). Zero bytes once `ref` is
+    /// installed. Reads no model bytes.
+    public func pendingInstall(_ ref: ModelRef) throws(AetherError) -> PendingInstall {
+        try ref.validateForStore()
+        if installed(ref) != nil { return PendingInstall(missingBytes: 0, availableBytes: nil) }
+        let installer: Installer
+        do {
+            installer = try Installer(transport: transport, endpoint: endpoint, ref: ref, layout: layout, headers: headers,
+                                      diskSpace: diskSpace)
+        } catch let error as AetherError {
+            throw error
+        } catch {
+            throw .runtime(underlying: error)
+        }
+        // The staging folder may not exist yet: read the volume at its nearest existing ancestor.
+        var probe = installer.staging
+        while !FileManager.default.fileExists(atPath: probe.path), probe.pathComponents.count > 1 {
+            probe = probe.deletingLastPathComponent()
+        }
+        return PendingInstall(missingBytes: installer.missingBytes(), availableBytes: try? diskSpace(probe))
+    }
+
     /// The newest complete install of the same model and variant at any other revision.
     public func staleSibling(of ref: ModelRef) -> InstalledBundle? {
         guard (try? ref.validateForStore()) != nil else { return nil }

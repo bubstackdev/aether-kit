@@ -782,7 +782,9 @@ runtime pieces:
 - **Capability and prefetch:**
   - `capability(for:)` returns `.ready`, `.needsDownload(bytes)`, `.insufficientStorage`, `.unsupportedDevice` or
     `.unsupportedDriver`.
-  - `prepare(_:)` prefetches.
+  - `prepare(_:)` prefetches: it refuses a driver the registry lacks before anything downloads, then installs (loading
+    stays lazy). Both take the store and registry to check against; `ModelStore.pendingInstall(_:)` gives the bytes left
+    and the free space.
   - An `aether-doctor` CLI totals an app's downloads. These carry over from coreai-kit, the ideas worth keeping.
 
 ## 11. Concurrency and errors
