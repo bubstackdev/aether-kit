@@ -104,9 +104,80 @@
       "name": "Loaded",
       "printedName": "Loaded",
       "usr": "s:16AetherEmbeddings18TextEmbedderDriverO6Loadeda"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "TextEmbedder",
+        "printedName": "AetherEmbeddings.TextEmbedder",
+        "usr": "s:16AetherEmbeddings12TextEmbedderC"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "TextEmbedderModel",
+        "printedName": "AetherEmbeddings.TextEmbedderModel",
+        "usr": "s:16AetherEmbeddings17TextEmbedderModelV"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "isFromExtension": true,
+      "kind": "Function",
+      "mangledName": "$s16AetherEmbeddings18TextEmbedderDriverO10makeHostedyAA0cD0CAA0cD5ModelVYaKFZ",
+      "moduleName": "AetherEmbeddings",
+      "name": "makeHosted",
+      "printedName": "makeHosted(_:)",
+      "static": true,
+      "throwing": true,
+      "usr": "s:16AetherEmbeddings18TextEmbedderDriverO10makeHostedyAA0cD0CAA0cD5ModelVYaKFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "TextEmbedder",
+        "printedName": "AetherEmbeddings.TextEmbedder",
+        "usr": "s:16AetherEmbeddings12TextEmbedderC"
+       }
+      ],
+      "declKind": "TypeAlias",
+      "implicit": true,
+      "isFromExtension": true,
+      "kind": "TypeAlias",
+      "mangledName": "$s16AetherEmbeddings18TextEmbedderDriverO6Hosteda",
+      "moduleName": "AetherEmbeddings",
+      "name": "Hosted",
+      "printedName": "Hosted",
+      "usr": "s:16AetherEmbeddings18TextEmbedderDriverO6Hosteda"
      }
     ],
     "conformances": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "TextEmbedder",
+          "printedName": "AetherEmbeddings.TextEmbedder",
+          "usr": "s:16AetherEmbeddings12TextEmbedderC"
+         }
+        ],
+        "kind": "TypeWitness",
+        "name": "Hosted",
+        "printedName": "Hosted"
+       }
+      ],
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost12HostedDriverP",
+      "name": "HostedDriver",
+      "printedName": "HostedDriver",
+      "usr": "s:10AetherHost12HostedDriverP"
+     },
      {
       "children": [
        {
@@ -1965,6 +2036,13 @@
      }
     ],
     "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost11HostedModelP",
+      "name": "HostedModel",
+      "printedName": "HostedModel",
+      "usr": "s:10AetherHost11HostedModelP"
+     },
      {
       "kind": "Conformance",
       "mangledName": "$ss8CopyableP",

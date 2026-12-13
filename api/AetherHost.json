@@ -4675,6 +4675,160 @@
      {
       "children": [
        {
+        "kind": "TypeNominal",
+        "name": "Void",
+        "printedName": "()"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "genericSig": "<Self where Self : AetherHost.HostedModel>",
+      "kind": "Function",
+      "mangledName": "$s10AetherHost11HostedModelP6unloadyyYaF",
+      "moduleName": "AetherHost",
+      "name": "unload",
+      "printedName": "unload()",
+      "protocolReq": true,
+      "reqNewWitnessTableEntry": true,
+      "usr": "s:10AetherHost11HostedModelP6unloadyyYaF"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Protocol",
+    "genericSig": "<Self : Swift.Sendable>",
+    "kind": "TypeDecl",
+    "mangledName": "$s10AetherHost11HostedModelP",
+    "moduleName": "AetherHost",
+    "name": "HostedModel",
+    "printedName": "HostedModel",
+    "usr": "s:10AetherHost11HostedModelP"
+   },
+   {
+    "children": [
+     {
+      "declKind": "AssociatedType",
+      "kind": "AssociatedType",
+      "mangledName": "$s10AetherHost12HostedDriverP0C0Qa",
+      "moduleName": "AetherHost",
+      "name": "Hosted",
+      "printedName": "Hosted",
+      "protocolReq": true,
+      "usr": "s:10AetherHost12HostedDriverP0C0Qa"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "DependentMember",
+        "printedName": "Self.Hosted"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "DependentMember",
+        "printedName": "Self.Loaded"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "genericSig": "<Self where Self : AetherHost.HostedDriver>",
+      "kind": "Function",
+      "mangledName": "$s10AetherHost12HostedDriverP04makeC0y0C0Qz6LoadedQzYaKFZ",
+      "moduleName": "AetherHost",
+      "name": "makeHosted",
+      "printedName": "makeHosted(_:)",
+      "protocolReq": true,
+      "reqNewWitnessTableEntry": true,
+      "static": true,
+      "throwing": true,
+      "usr": "s:10AetherHost12HostedDriverP04makeC0y0C0Qz6LoadedQzYaKFZ"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$s13AetherRuntime11ModelDriverP",
+      "name": "ModelDriver",
+      "printedName": "ModelDriver",
+      "usr": "s:13AetherRuntime11ModelDriverP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Protocol",
+    "genericSig": "<Self : AetherRuntime.ModelDriver, Self.Hosted : Swift.Sendable>",
+    "kind": "TypeDecl",
+    "mangledName": "$s10AetherHost12HostedDriverP",
+    "moduleName": "AetherHost",
+    "name": "HostedDriver",
+    "printedName": "HostedDriver",
+    "usr": "s:10AetherHost12HostedDriverP"
+   },
+   {
+    "children": [
+     {
+      "children": [
+       {
         "children": [
          {
           "kind": "TypeNominal",
@@ -10617,6 +10771,913 @@
       "usr": "s:10AetherHost05ModelB0C6sharedACvpZ"
      },
      {
+      "children": [
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "MemoryBudget",
+            "printedName": "AetherRuntime.MemoryBudget",
+            "usr": "s:13AetherRuntime12MemoryBudgetV"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s10AetherHost05ModelB0C9ResidencyV6budget0A7Runtime12MemoryBudgetVvg",
+          "moduleName": "AetherHost",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:10AetherHost05ModelB0C9ResidencyV6budget0A7Runtime12MemoryBudgetVvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "MemoryBudget",
+            "printedName": "AetherRuntime.MemoryBudget",
+            "usr": "s:13AetherRuntime12MemoryBudgetV"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s10AetherHost05ModelB0C9ResidencyV6budget0A7Runtime12MemoryBudgetVvs",
+          "moduleName": "AetherHost",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:10AetherHost05ModelB0C9ResidencyV6budget0A7Runtime12MemoryBudgetVvs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "MemoryBudget",
+          "printedName": "AetherRuntime.MemoryBudget",
+          "usr": "s:13AetherRuntime12MemoryBudgetV"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s10AetherHost05ModelB0C9ResidencyV6budget0A7Runtime12MemoryBudgetVvp",
+        "moduleName": "AetherHost",
+        "name": "budget",
+        "printedName": "budget",
+        "usr": "s:10AetherHost05ModelB0C9ResidencyV6budget0A7Runtime12MemoryBudgetVvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "GPUMemoryProbe",
+            "printedName": "AetherRuntime.GPUMemoryProbe",
+            "usr": "s:13AetherRuntime14GPUMemoryProbeV"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s10AetherHost05ModelB0C9ResidencyV5probe0A7Runtime14GPUMemoryProbeVvg",
+          "moduleName": "AetherHost",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:10AetherHost05ModelB0C9ResidencyV5probe0A7Runtime14GPUMemoryProbeVvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "GPUMemoryProbe",
+            "printedName": "AetherRuntime.GPUMemoryProbe",
+            "usr": "s:13AetherRuntime14GPUMemoryProbeV"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s10AetherHost05ModelB0C9ResidencyV5probe0A7Runtime14GPUMemoryProbeVvs",
+          "moduleName": "AetherHost",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:10AetherHost05ModelB0C9ResidencyV5probe0A7Runtime14GPUMemoryProbeVvs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "GPUMemoryProbe",
+          "printedName": "AetherRuntime.GPUMemoryProbe",
+          "usr": "s:13AetherRuntime14GPUMemoryProbeV"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s10AetherHost05ModelB0C9ResidencyV5probe0A7Runtime14GPUMemoryProbeVvp",
+        "moduleName": "AetherHost",
+        "name": "probe",
+        "printedName": "probe",
+        "usr": "s:10AetherHost05ModelB0C9ResidencyV5probe0A7Runtime14GPUMemoryProbeVvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Device",
+            "printedName": "AetherCore.Device",
+            "usr": "s:10AetherCore6DeviceV"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s10AetherHost05ModelB0C9ResidencyV6device0A4Core6DeviceVvg",
+          "moduleName": "AetherHost",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:10AetherHost05ModelB0C9ResidencyV6device0A4Core6DeviceVvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "Device",
+            "printedName": "AetherCore.Device",
+            "usr": "s:10AetherCore6DeviceV"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s10AetherHost05ModelB0C9ResidencyV6device0A4Core6DeviceVvs",
+          "moduleName": "AetherHost",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:10AetherHost05ModelB0C9ResidencyV6device0A4Core6DeviceVvs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Device",
+          "printedName": "AetherCore.Device",
+          "usr": "s:10AetherCore6DeviceV"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s10AetherHost05ModelB0C9ResidencyV6device0A4Core6DeviceVvp",
+        "moduleName": "AetherHost",
+        "name": "device",
+        "printedName": "device",
+        "usr": "s:10AetherHost05ModelB0C9ResidencyV6device0A4Core6DeviceVvp"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Residency",
+          "printedName": "AetherHost.ModelHost.Residency",
+          "usr": "s:10AetherHost05ModelB0C9ResidencyV"
+         },
+         {
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "MemoryBudget",
+          "printedName": "AetherRuntime.MemoryBudget",
+          "usr": "s:13AetherRuntime12MemoryBudgetV"
+         },
+         {
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "GPUMemoryProbe",
+          "printedName": "AetherRuntime.GPUMemoryProbe",
+          "usr": "s:13AetherRuntime14GPUMemoryProbeV"
+         },
+         {
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "Device",
+          "printedName": "AetherCore.Device",
+          "usr": "s:10AetherCore6DeviceV"
+         }
+        ],
+        "declKind": "Constructor",
+        "init_kind": "Designated",
+        "kind": "Constructor",
+        "mangledName": "$s10AetherHost05ModelB0C9ResidencyV6budget5probe6deviceAE0A7Runtime12MemoryBudgetV_AI14GPUMemoryProbeV0A4Core6DeviceVtcfc",
+        "moduleName": "AetherHost",
+        "name": "init",
+        "printedName": "init(budget:probe:device:)",
+        "usr": "s:10AetherHost05ModelB0C9ResidencyV6budget5probe6deviceAE0A7Runtime12MemoryBudgetV_AI14GPUMemoryProbeV0A4Core6DeviceVtcfc"
+       }
+      ],
+      "conformances": [
+       {
+        "kind": "Conformance",
+        "mangledName": "$ss8CopyableP",
+        "name": "Copyable",
+        "printedName": "Copyable",
+        "usr": "s:s8CopyableP"
+       },
+       {
+        "kind": "Conformance",
+        "mangledName": "$ss9EscapableP",
+        "name": "Escapable",
+        "printedName": "Escapable",
+        "usr": "s:s9EscapableP"
+       },
+       {
+        "kind": "Conformance",
+        "mangledName": "$ss8SendableP",
+        "name": "Sendable",
+        "printedName": "Sendable",
+        "usr": "s:s8SendableP"
+       },
+       {
+        "kind": "Conformance",
+        "mangledName": "$ss16SendableMetatypeP",
+        "name": "SendableMetatype",
+        "printedName": "SendableMetatype",
+        "usr": "s:s16SendableMetatypeP"
+       }
+      ],
+      "declKind": "Struct",
+      "kind": "TypeDecl",
+      "mangledName": "$s10AetherHost05ModelB0C9ResidencyV",
+      "moduleName": "AetherHost",
+      "name": "Residency",
+      "printedName": "Residency",
+      "usr": "s:10AetherHost05ModelB0C9ResidencyV"
+     },
+     {
+      "children": [
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "ModelRef",
+            "printedName": "AetherCore.ModelRef",
+            "usr": "s:10AetherCore8ModelRefV"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V3ref0A4Core0C3RefVvg",
+          "moduleName": "AetherHost",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:10AetherHost05ModelB0C08ResidentC0V3ref0A4Core0C3RefVvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "ModelRef",
+            "printedName": "AetherCore.ModelRef",
+            "usr": "s:10AetherCore8ModelRefV"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V3ref0A4Core0C3RefVvs",
+          "moduleName": "AetherHost",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:10AetherHost05ModelB0C08ResidentC0V3ref0A4Core0C3RefVvs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "ModelRef",
+          "printedName": "AetherCore.ModelRef",
+          "usr": "s:10AetherCore8ModelRefV"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V3ref0A4Core0C3RefVvp",
+        "moduleName": "AetherHost",
+        "name": "ref",
+        "printedName": "ref",
+        "usr": "s:10AetherHost05ModelB0C08ResidentC0V3ref0A4Core0C3RefVvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "ModelLifecycleState",
+            "printedName": "AetherHost.ModelLifecycleState",
+            "usr": "s:10AetherHost19ModelLifecycleStateO"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V5stateAA0C14LifecycleStateOvg",
+          "moduleName": "AetherHost",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:10AetherHost05ModelB0C08ResidentC0V5stateAA0C14LifecycleStateOvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "ModelLifecycleState",
+            "printedName": "AetherHost.ModelLifecycleState",
+            "usr": "s:10AetherHost19ModelLifecycleStateO"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V5stateAA0C14LifecycleStateOvs",
+          "moduleName": "AetherHost",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:10AetherHost05ModelB0C08ResidentC0V5stateAA0C14LifecycleStateOvs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "ModelLifecycleState",
+          "printedName": "AetherHost.ModelLifecycleState",
+          "usr": "s:10AetherHost19ModelLifecycleStateO"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V5stateAA0C14LifecycleStateOvp",
+        "moduleName": "AetherHost",
+        "name": "state",
+        "printedName": "state",
+        "usr": "s:10AetherHost05ModelB0C08ResidentC0V5stateAA0C14LifecycleStateOvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Int64",
+              "printedName": "Swift.Int64",
+              "usr": "s:s5Int64V"
+             }
+            ],
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.Int64?",
+            "usr": "s:Sq"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V13measuredBytess5Int64VSgvg",
+          "moduleName": "AetherHost",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:10AetherHost05ModelB0C08ResidentC0V13measuredBytess5Int64VSgvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Int64",
+              "printedName": "Swift.Int64",
+              "usr": "s:s5Int64V"
+             }
+            ],
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.Int64?",
+            "usr": "s:Sq"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V13measuredBytess5Int64VSgvs",
+          "moduleName": "AetherHost",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:10AetherHost05ModelB0C08ResidentC0V13measuredBytess5Int64VSgvs"
+         }
+        ],
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Int64",
+            "printedName": "Swift.Int64",
+            "usr": "s:s5Int64V"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Optional",
+          "printedName": "Swift.Int64?",
+          "usr": "s:Sq"
+         }
+        ],
+        "declAttributes": [
+         "HasInitialValue",
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V13measuredBytess5Int64VSgvp",
+        "moduleName": "AetherHost",
+        "name": "measuredBytes",
+        "printedName": "measuredBytes",
+        "usr": "s:10AetherHost05ModelB0C08ResidentC0V13measuredBytess5Int64VSgvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Int64",
+            "printedName": "Swift.Int64",
+            "usr": "s:s5Int64V"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V12chargedBytess5Int64Vvg",
+          "moduleName": "AetherHost",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:10AetherHost05ModelB0C08ResidentC0V12chargedBytess5Int64Vvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "Int64",
+            "printedName": "Swift.Int64",
+            "usr": "s:s5Int64V"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V12chargedBytess5Int64Vvs",
+          "moduleName": "AetherHost",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:10AetherHost05ModelB0C08ResidentC0V12chargedBytess5Int64Vvs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int64",
+          "printedName": "Swift.Int64",
+          "usr": "s:s5Int64V"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V12chargedBytess5Int64Vvp",
+        "moduleName": "AetherHost",
+        "name": "chargedBytes",
+        "printedName": "chargedBytes",
+        "usr": "s:10AetherHost05ModelB0C08ResidentC0V12chargedBytess5Int64Vvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Instant",
+            "printedName": "_Concurrency.ContinuousClock.Instant",
+            "usr": "s:12_Concurrency15ContinuousClockV7InstantV"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V8lastUseds15ContinuousClockV7InstantVvg",
+          "moduleName": "AetherHost",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:10AetherHost05ModelB0C08ResidentC0V8lastUsed12_Concurrency15ContinuousClockV7InstantVvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "Instant",
+            "printedName": "_Concurrency.ContinuousClock.Instant",
+            "usr": "s:12_Concurrency15ContinuousClockV7InstantV"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V8lastUseds15ContinuousClockV7InstantVvs",
+          "moduleName": "AetherHost",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:10AetherHost05ModelB0C08ResidentC0V8lastUsed12_Concurrency15ContinuousClockV7InstantVvs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Instant",
+          "printedName": "_Concurrency.ContinuousClock.Instant",
+          "usr": "s:12_Concurrency15ContinuousClockV7InstantV"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V8lastUseds15ContinuousClockV7InstantVvp",
+        "moduleName": "AetherHost",
+        "name": "lastUsed",
+        "printedName": "lastUsed",
+        "usr": "s:10AetherHost05ModelB0C08ResidentC0V8lastUsed12_Concurrency15ContinuousClockV7InstantVvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Bool",
+            "printedName": "Swift.Bool",
+            "usr": "s:Sb"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V8isPinnedSbvg",
+          "moduleName": "AetherHost",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:10AetherHost05ModelB0C08ResidentC0V8isPinnedSbvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "Bool",
+            "printedName": "Swift.Bool",
+            "usr": "s:Sb"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V8isPinnedSbvs",
+          "moduleName": "AetherHost",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:10AetherHost05ModelB0C08ResidentC0V8isPinnedSbvs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Bool",
+          "printedName": "Swift.Bool",
+          "usr": "s:Sb"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V8isPinnedSbvp",
+        "moduleName": "AetherHost",
+        "name": "isPinned",
+        "printedName": "isPinned",
+        "usr": "s:10AetherHost05ModelB0C08ResidentC0V8isPinnedSbvp"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Bool",
+          "printedName": "Swift.Bool",
+          "usr": "s:Sb"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "ResidentModel",
+          "printedName": "AetherHost.ModelHost.ResidentModel",
+          "usr": "s:10AetherHost05ModelB0C08ResidentC0V"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "ResidentModel",
+          "printedName": "AetherHost.ModelHost.ResidentModel",
+          "usr": "s:10AetherHost05ModelB0C08ResidentC0V"
+         }
+        ],
+        "declAttributes": [
+         "Implements"
+        ],
+        "declKind": "Func",
+        "funcSelfKind": "NonMutating",
+        "implicit": true,
+        "kind": "Function",
+        "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V23__derived_struct_equalsySbAE_AEtFZ",
+        "moduleName": "AetherHost",
+        "name": "__derived_struct_equals",
+        "printedName": "__derived_struct_equals(_:_:)",
+        "static": true,
+        "usr": "s:10AetherHost05ModelB0C08ResidentC0V23__derived_struct_equalsySbAE_AEtFZ"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Void",
+          "printedName": "()"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "Hasher",
+          "paramValueOwnership": "InOut",
+          "printedName": "Swift.Hasher",
+          "usr": "s:s6HasherV"
+         }
+        ],
+        "declKind": "Func",
+        "funcSelfKind": "NonMutating",
+        "implicit": true,
+        "kind": "Function",
+        "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V4hash4intoys6HasherVz_tF",
+        "moduleName": "AetherHost",
+        "name": "hash",
+        "printedName": "hash(into:)",
+        "usr": "s:10AetherHost05ModelB0C08ResidentC0V4hash4intoys6HasherVz_tF"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+           }
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V9hashValueSivg",
+          "moduleName": "AetherHost",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:10AetherHost05ModelB0C08ResidentC0V9hashValueSivg"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declKind": "Var",
+        "implicit": true,
+        "kind": "Var",
+        "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V9hashValueSivp",
+        "moduleName": "AetherHost",
+        "name": "hashValue",
+        "printedName": "hashValue",
+        "usr": "s:10AetherHost05ModelB0C08ResidentC0V9hashValueSivp"
+       }
+      ],
+      "conformances": [
+       {
+        "kind": "Conformance",
+        "mangledName": "$ss8CopyableP",
+        "name": "Copyable",
+        "printedName": "Copyable",
+        "usr": "s:s8CopyableP"
+       },
+       {
+        "kind": "Conformance",
+        "mangledName": "$sSQ",
+        "name": "Equatable",
+        "printedName": "Equatable",
+        "usr": "s:SQ"
+       },
+       {
+        "kind": "Conformance",
+        "mangledName": "$ss9EscapableP",
+        "name": "Escapable",
+        "printedName": "Escapable",
+        "usr": "s:s9EscapableP"
+       },
+       {
+        "kind": "Conformance",
+        "mangledName": "$sSH",
+        "name": "Hashable",
+        "printedName": "Hashable",
+        "usr": "s:SH"
+       },
+       {
+        "kind": "Conformance",
+        "mangledName": "$ss8SendableP",
+        "name": "Sendable",
+        "printedName": "Sendable",
+        "usr": "s:s8SendableP"
+       },
+       {
+        "kind": "Conformance",
+        "mangledName": "$ss16SendableMetatypeP",
+        "name": "SendableMetatype",
+        "printedName": "SendableMetatype",
+        "usr": "s:s16SendableMetatypeP"
+       }
+      ],
+      "declKind": "Struct",
+      "kind": "TypeDecl",
+      "mangledName": "$s10AetherHost05ModelB0C08ResidentC0V",
+      "moduleName": "AetherHost",
+      "name": "ResidentModel",
+      "printedName": "ResidentModel",
+      "usr": "s:10AetherHost05ModelB0C08ResidentC0V"
+     },
+     {
       "accessors": [
        {
         "accessorKind": "get",
@@ -10665,6 +11726,54 @@
       "usr": "s:10AetherHost05ModelB0C6policyAA0C15LifecyclePolicyVvp"
      },
      {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Residency",
+          "printedName": "AetherHost.ModelHost.Residency",
+          "usr": "s:10AetherHost05ModelB0C9ResidencyV"
+         }
+        ],
+        "declAttributes": [
+         "Final",
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s10AetherHost05ModelB0C17residencySettingsAC9ResidencyVvg",
+        "moduleName": "AetherHost",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:10AetherHost05ModelB0C17residencySettingsAC9ResidencyVvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Residency",
+        "printedName": "AetherHost.ModelHost.Residency",
+        "usr": "s:10AetherHost05ModelB0C9ResidencyV"
+       }
+      ],
+      "declAttributes": [
+       "Final",
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s10AetherHost05ModelB0C17residencySettingsAC9ResidencyVvp",
+      "moduleName": "AetherHost",
+      "name": "residencySettings",
+      "printedName": "residencySettings",
+      "usr": "s:10AetherHost05ModelB0C17residencySettingsAC9ResidencyVvp"
+     },
+     {
       "children": [
        {
         "kind": "TypeNominal",
@@ -10695,13 +11804,58 @@
        }
       ],
       "declKind": "Constructor",
-      "init_kind": "Designated",
+      "init_kind": "Convenience",
       "kind": "Constructor",
       "mangledName": "$s10AetherHost05ModelB0C6policy7monitor5clockAcA0C15LifecyclePolicyV_AA21MemoryPressureMonitorCAA0B5ClockVtcfc",
       "moduleName": "AetherHost",
       "name": "init",
       "printedName": "init(policy:monitor:clock:)",
       "usr": "s:10AetherHost05ModelB0C6policy7monitor5clockAcA0C15LifecyclePolicyV_AA21MemoryPressureMonitorCAA0B5ClockVtcfc"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "ModelHost",
+        "printedName": "AetherHost.ModelHost",
+        "usr": "s:10AetherHost05ModelB0C"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "ModelLifecyclePolicy",
+        "printedName": "AetherHost.ModelLifecyclePolicy",
+        "usr": "s:10AetherHost20ModelLifecyclePolicyV"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "MemoryPressureMonitor",
+        "printedName": "AetherHost.MemoryPressureMonitor",
+        "usr": "s:10AetherHost21MemoryPressureMonitorC"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "HostClock",
+        "printedName": "AetherHost.HostClock",
+        "usr": "s:10AetherHost0B5ClockV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Residency",
+        "printedName": "AetherHost.ModelHost.Residency",
+        "usr": "s:10AetherHost05ModelB0C9ResidencyV"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Designated",
+      "kind": "Constructor",
+      "mangledName": "$s10AetherHost05ModelB0C6policy7monitor5clock9residencyAcA0C15LifecyclePolicyV_AA21MemoryPressureMonitorCAA0B5ClockVAC9ResidencyVtcfc",
+      "moduleName": "AetherHost",
+      "name": "init",
+      "printedName": "init(policy:monitor:clock:residency:)",
+      "usr": "s:10AetherHost05ModelB0C6policy7monitor5clock9residencyAcA0C15LifecyclePolicyV_AA21MemoryPressureMonitorCAA0B5ClockVAC9ResidencyVtcfc"
      },
      {
       "children": [
@@ -10861,6 +12015,69 @@
       "name": "lifecycleStates",
       "printedName": "lifecycleStates(of:)",
       "usr": "s:10AetherHost05ModelB0C15lifecycleStates2ofScSyAA0C14LifecycleStateOG0A4Core0C3RefV_tYaF"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "ResidentModel",
+          "printedName": "AetherHost.ModelHost.ResidentModel",
+          "usr": "s:10AetherHost05ModelB0C08ResidentC0V"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[AetherHost.ModelHost.ResidentModel]",
+        "usr": "s:Sa"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s10AetherHost05ModelB0C9residentsSayAC08ResidentC0VGyF",
+      "moduleName": "AetherHost",
+      "name": "residents",
+      "printedName": "residents()",
+      "usr": "s:10AetherHost05ModelB0C9residentsSayAC08ResidentC0VGyF"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int64",
+          "printedName": "Swift.Int64",
+          "usr": "s:s5Int64V"
+         }
+        ],
+        "declKind": "Accessor",
+        "kind": "Accessor",
+        "mangledName": "$s10AetherHost05ModelB0C13residentBytess5Int64Vvg",
+        "moduleName": "AetherHost",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:10AetherHost05ModelB0C13residentBytess5Int64Vvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int64",
+        "printedName": "Swift.Int64",
+        "usr": "s:s5Int64V"
+       }
+      ],
+      "declKind": "Var",
+      "kind": "Var",
+      "mangledName": "$s10AetherHost05ModelB0C13residentBytess5Int64Vvp",
+      "moduleName": "AetherHost",
+      "name": "residentBytes",
+      "printedName": "residentBytes",
+      "usr": "s:10AetherHost05ModelB0C13residentBytess5Int64Vvp"
      },
      {
       "accessors": [
@@ -11391,6 +12608,509 @@
     "name": "StatelessPipeline",
     "printedName": "StatelessPipeline",
     "usr": "s:10AetherHost17StatelessPipelineC"
+   },
+   {
+    "children": [
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "GenericTypeParam",
+        "printedName": "Result"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "InstalledBundle",
+        "printedName": "AetherCore.InstalledBundle",
+        "usr": "s:10AetherCore15InstalledBundleV"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "GenericTypeParam",
+          "printedName": "D"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Metatype",
+        "printedName": "D.Type"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "LoadOptions",
+        "printedName": "AetherRuntime.LoadOptions",
+        "usr": "s:13AetherRuntime11LoadOptionsV"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "ModelHost",
+        "printedName": "AetherHost.ModelHost",
+        "usr": "s:10AetherHost05ModelB0C"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "ModelLifecyclePolicy",
+          "printedName": "AetherHost.ModelLifecyclePolicy",
+          "usr": "s:10AetherHost20ModelLifecyclePolicyV"
+         }
+        ],
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "AetherHost.ModelLifecyclePolicy?",
+        "usr": "s:Sq"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "GenericTypeParam",
+          "printedName": "Model"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "DependentMember",
+          "printedName": "D.Loaded"
+         }
+        ],
+        "kind": "TypeFunc",
+        "name": "Function",
+        "printedName": "(D.Loaded) async throws -> Model"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "GenericTypeParam",
+          "printedName": "Result"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "GenericTypeParam",
+          "printedName": "Model"
+         }
+        ],
+        "kind": "TypeFunc",
+        "name": "Function",
+        "printedName": "(Model) async throws -> Result",
+        "typeAttributes": [
+         "noescape"
+        ]
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "genericSig": "<D, Model, Result where D : AetherRuntime.ModelDriver, Model : Swift.Sendable>",
+      "isFromExtension": true,
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime8RegistryV0A4HostE9withModel_2as7options4host6policy4make_q0_0A4Core15InstalledBundleV_xmAA11LoadOptionsVAD0fD0CAD0F15LifecyclePolicyVSgq_6LoadedQzYaYbKYCcq0_q_YaKYCXEtYaKAA0F6DriverRzs8SendableR_r1_lF",
+      "moduleName": "AetherHost",
+      "name": "withModel",
+      "printedName": "withModel(_:as:options:host:policy:make:_:)",
+      "throwing": true,
+      "usr": "s:13AetherRuntime8RegistryV0A4HostE9withModel_2as7options4host6policy4make_q0_0A4Core15InstalledBundleV_xmAA11LoadOptionsVAD0fD0CAD0F15LifecyclePolicyVSgq_6LoadedQzYaYbKYCcq0_q_YaKYCXEtYaKAA0F6DriverRzs8SendableR_r1_lF"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "GenericTypeParam",
+        "printedName": "Result"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "InstalledBundle",
+        "printedName": "AetherCore.InstalledBundle",
+        "usr": "s:10AetherCore15InstalledBundleV"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "GenericTypeParam",
+          "printedName": "D"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Metatype",
+        "printedName": "D.Type"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "LoadOptions",
+        "printedName": "AetherRuntime.LoadOptions",
+        "usr": "s:13AetherRuntime11LoadOptionsV"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "ModelHost",
+        "printedName": "AetherHost.ModelHost",
+        "usr": "s:10AetherHost05ModelB0C"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "ModelLifecyclePolicy",
+          "printedName": "AetherHost.ModelLifecyclePolicy",
+          "usr": "s:10AetherHost20ModelLifecyclePolicyV"
+         }
+        ],
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "AetherHost.ModelLifecyclePolicy?",
+        "usr": "s:Sq"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "GenericTypeParam",
+          "printedName": "Result"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "DependentMember",
+          "printedName": "D.Hosted"
+         }
+        ],
+        "kind": "TypeFunc",
+        "name": "Function",
+        "printedName": "(D.Hosted) async throws -> Result",
+        "typeAttributes": [
+         "noescape"
+        ]
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "genericSig": "<D, Result where D : AetherHost.HostedDriver>",
+      "isFromExtension": true,
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime8RegistryV0A4HostE9withModel_2as7options4host6policy_q_0A4Core15InstalledBundleV_xmAA11LoadOptionsVAD0fD0CAD0F15LifecyclePolicyVSgq_6HostedQzYaKYCXEtYaKAD0R6DriverRzr0_lF",
+      "moduleName": "AetherHost",
+      "name": "withModel",
+      "printedName": "withModel(_:as:options:host:policy:_:)",
+      "throwing": true,
+      "usr": "s:13AetherRuntime8RegistryV0A4HostE9withModel_2as7options4host6policy_q_0A4Core15InstalledBundleV_xmAA11LoadOptionsVAD0fD0CAD0F15LifecyclePolicyVSgq_6HostedQzYaKYCXEtYaKAD0R6DriverRzr0_lF"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Struct",
+    "isExternal": true,
+    "kind": "TypeDecl",
+    "mangledName": "$s13AetherRuntime8RegistryV",
+    "moduleName": "AetherRuntime",
+    "name": "Registry",
+    "printedName": "Registry",
+    "usr": "s:13AetherRuntime8RegistryV"
+   },
+   {
+    "children": [
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "DecoderEngine",
+        "printedName": "AetherRuntime.DecoderEngine",
+        "usr": "s:13AetherRuntime13DecoderEngineC"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "DecoderEngine",
+        "printedName": "AetherRuntime.DecoderEngine",
+        "usr": "s:13AetherRuntime13DecoderEngineC"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "isFromExtension": true,
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime15DecoderLMDriverO0A4HostE10makeHostedyAA0C6EngineCAGFZ",
+      "moduleName": "AetherHost",
+      "name": "makeHosted",
+      "printedName": "makeHosted(_:)",
+      "static": true,
+      "usr": "s:13AetherRuntime15DecoderLMDriverO0A4HostE10makeHostedyAA0C6EngineCAGFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "DecoderEngine",
+        "printedName": "AetherRuntime.DecoderEngine",
+        "usr": "s:13AetherRuntime13DecoderEngineC"
+       }
+      ],
+      "declKind": "TypeAlias",
+      "implicit": true,
+      "isFromExtension": true,
+      "kind": "TypeAlias",
+      "mangledName": "$s13AetherRuntime15DecoderLMDriverO0A4HostE6Hosteda",
+      "moduleName": "AetherHost",
+      "name": "Hosted",
+      "printedName": "Hosted",
+      "usr": "s:13AetherRuntime15DecoderLMDriverO0A4HostE6Hosteda"
+     }
+    ],
+    "conformances": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "DecoderEngine",
+          "printedName": "AetherRuntime.DecoderEngine",
+          "usr": "s:13AetherRuntime13DecoderEngineC"
+         }
+        ],
+        "kind": "TypeWitness",
+        "name": "Hosted",
+        "printedName": "Hosted"
+       }
+      ],
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost12HostedDriverP",
+      "name": "HostedDriver",
+      "printedName": "HostedDriver",
+      "usr": "s:10AetherHost12HostedDriverP"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "DecoderEngine",
+          "printedName": "AetherRuntime.DecoderEngine",
+          "usr": "s:13AetherRuntime13DecoderEngineC"
+         }
+        ],
+        "kind": "TypeWitness",
+        "name": "Loaded",
+        "printedName": "Loaded"
+       }
+      ],
+      "kind": "Conformance",
+      "mangledName": "$s13AetherRuntime11ModelDriverP",
+      "name": "ModelDriver",
+      "printedName": "ModelDriver",
+      "usr": "s:13AetherRuntime11ModelDriverP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Enum",
+    "isEnumExhaustive": true,
+    "isExternal": true,
+    "kind": "TypeDecl",
+    "mangledName": "$s13AetherRuntime15DecoderLMDriverO",
+    "moduleName": "AetherRuntime",
+    "name": "DecoderLMDriver",
+    "printedName": "DecoderLMDriver",
+    "usr": "s:13AetherRuntime15DecoderLMDriverO"
+   },
+   {
+    "children": [
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "DecoderEngine",
+        "printedName": "AetherRuntime.DecoderEngine",
+        "usr": "s:13AetherRuntime13DecoderEngineC"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "DecoderEngine",
+        "printedName": "AetherRuntime.DecoderEngine",
+        "usr": "s:13AetherRuntime13DecoderEngineC"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "isFromExtension": true,
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime21VLMStaticInjectDriverO0A4HostE10makeHostedyAA13DecoderEngineCAGFZ",
+      "moduleName": "AetherHost",
+      "name": "makeHosted",
+      "printedName": "makeHosted(_:)",
+      "static": true,
+      "usr": "s:13AetherRuntime21VLMStaticInjectDriverO0A4HostE10makeHostedyAA13DecoderEngineCAGFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "DecoderEngine",
+        "printedName": "AetherRuntime.DecoderEngine",
+        "usr": "s:13AetherRuntime13DecoderEngineC"
+       }
+      ],
+      "declKind": "TypeAlias",
+      "implicit": true,
+      "isFromExtension": true,
+      "kind": "TypeAlias",
+      "mangledName": "$s13AetherRuntime21VLMStaticInjectDriverO0A4HostE6Hosteda",
+      "moduleName": "AetherHost",
+      "name": "Hosted",
+      "printedName": "Hosted",
+      "usr": "s:13AetherRuntime21VLMStaticInjectDriverO0A4HostE6Hosteda"
+     }
+    ],
+    "conformances": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "DecoderEngine",
+          "printedName": "AetherRuntime.DecoderEngine",
+          "usr": "s:13AetherRuntime13DecoderEngineC"
+         }
+        ],
+        "kind": "TypeWitness",
+        "name": "Hosted",
+        "printedName": "Hosted"
+       }
+      ],
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost12HostedDriverP",
+      "name": "HostedDriver",
+      "printedName": "HostedDriver",
+      "usr": "s:10AetherHost12HostedDriverP"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "DecoderEngine",
+          "printedName": "AetherRuntime.DecoderEngine",
+          "usr": "s:13AetherRuntime13DecoderEngineC"
+         }
+        ],
+        "kind": "TypeWitness",
+        "name": "Loaded",
+        "printedName": "Loaded"
+       }
+      ],
+      "kind": "Conformance",
+      "mangledName": "$s13AetherRuntime11ModelDriverP",
+      "name": "ModelDriver",
+      "printedName": "ModelDriver",
+      "usr": "s:13AetherRuntime11ModelDriverP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Enum",
+    "isEnumExhaustive": true,
+    "isExternal": true,
+    "kind": "TypeDecl",
+    "mangledName": "$s13AetherRuntime21VLMStaticInjectDriverO",
+    "moduleName": "AetherRuntime",
+    "name": "VLMStaticInjectDriver",
+    "printedName": "VLMStaticInjectDriver",
+    "usr": "s:13AetherRuntime21VLMStaticInjectDriverO"
    },
    {
     "children": [

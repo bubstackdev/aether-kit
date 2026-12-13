@@ -1459,9 +1459,80 @@
       "name": "Loaded",
       "printedName": "Loaded",
       "usr": "s:11AetherVideo15MiniMaxH3DriverO6Loadeda"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "MiniMaxH3Pipeline",
+        "printedName": "AetherVideo.MiniMaxH3Pipeline",
+        "usr": "s:11AetherVideo17MiniMaxH3PipelineC"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "MiniMaxH3Model",
+        "printedName": "AetherVideo.MiniMaxH3Model",
+        "usr": "s:11AetherVideo14MiniMaxH3ModelV"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "isFromExtension": true,
+      "kind": "Function",
+      "mangledName": "$s11AetherVideo15MiniMaxH3DriverO10makeHostedyAA0cdE8PipelineCAA0cdE5ModelVYaKFZ",
+      "moduleName": "AetherVideo",
+      "name": "makeHosted",
+      "printedName": "makeHosted(_:)",
+      "static": true,
+      "throwing": true,
+      "usr": "s:11AetherVideo15MiniMaxH3DriverO10makeHostedyAA0cdE8PipelineCAA0cdE5ModelVYaKFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "MiniMaxH3Pipeline",
+        "printedName": "AetherVideo.MiniMaxH3Pipeline",
+        "usr": "s:11AetherVideo17MiniMaxH3PipelineC"
+       }
+      ],
+      "declKind": "TypeAlias",
+      "implicit": true,
+      "isFromExtension": true,
+      "kind": "TypeAlias",
+      "mangledName": "$s11AetherVideo15MiniMaxH3DriverO6Hosteda",
+      "moduleName": "AetherVideo",
+      "name": "Hosted",
+      "printedName": "Hosted",
+      "usr": "s:11AetherVideo15MiniMaxH3DriverO6Hosteda"
      }
     ],
     "conformances": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "MiniMaxH3Pipeline",
+          "printedName": "AetherVideo.MiniMaxH3Pipeline",
+          "usr": "s:11AetherVideo17MiniMaxH3PipelineC"
+         }
+        ],
+        "kind": "TypeWitness",
+        "name": "Hosted",
+        "printedName": "Hosted"
+       }
+      ],
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost12HostedDriverP",
+      "name": "HostedDriver",
+      "printedName": "HostedDriver",
+      "usr": "s:10AetherHost12HostedDriverP"
+     },
      {
       "children": [
        {
@@ -6396,6 +6467,13 @@
      }
     ],
     "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost11HostedModelP",
+      "name": "HostedModel",
+      "printedName": "HostedModel",
+      "usr": "s:10AetherHost11HostedModelP"
+     },
      {
       "kind": "Conformance",
       "mangledName": "$ss8CopyableP",

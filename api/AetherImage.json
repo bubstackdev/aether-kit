@@ -464,9 +464,80 @@
       "name": "Loaded",
       "printedName": "Loaded",
       "usr": "s:11AetherImage16Flux2KleinDriverO6Loadeda"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Flux2KleinPipeline",
+        "printedName": "AetherImage.Flux2KleinPipeline",
+        "usr": "s:11AetherImage18Flux2KleinPipelineC"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Flux2KleinModel",
+        "printedName": "AetherImage.Flux2KleinModel",
+        "usr": "s:11AetherImage15Flux2KleinModelV"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "isFromExtension": true,
+      "kind": "Function",
+      "mangledName": "$s11AetherImage16Flux2KleinDriverO10makeHostedyAA0cD8PipelineCAA0cD5ModelVYaKFZ",
+      "moduleName": "AetherImage",
+      "name": "makeHosted",
+      "printedName": "makeHosted(_:)",
+      "static": true,
+      "throwing": true,
+      "usr": "s:11AetherImage16Flux2KleinDriverO10makeHostedyAA0cD8PipelineCAA0cD5ModelVYaKFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Flux2KleinPipeline",
+        "printedName": "AetherImage.Flux2KleinPipeline",
+        "usr": "s:11AetherImage18Flux2KleinPipelineC"
+       }
+      ],
+      "declKind": "TypeAlias",
+      "implicit": true,
+      "isFromExtension": true,
+      "kind": "TypeAlias",
+      "mangledName": "$s11AetherImage16Flux2KleinDriverO6Hosteda",
+      "moduleName": "AetherImage",
+      "name": "Hosted",
+      "printedName": "Hosted",
+      "usr": "s:11AetherImage16Flux2KleinDriverO6Hosteda"
      }
     ],
     "conformances": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Flux2KleinPipeline",
+          "printedName": "AetherImage.Flux2KleinPipeline",
+          "usr": "s:11AetherImage18Flux2KleinPipelineC"
+         }
+        ],
+        "kind": "TypeWitness",
+        "name": "Hosted",
+        "printedName": "Hosted"
+       }
+      ],
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost12HostedDriverP",
+      "name": "HostedDriver",
+      "printedName": "HostedDriver",
+      "usr": "s:10AetherHost12HostedDriverP"
+     },
      {
       "children": [
        {
@@ -1346,6 +1417,13 @@
      }
     ],
     "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost11HostedModelP",
+      "name": "HostedModel",
+      "printedName": "HostedModel",
+      "usr": "s:10AetherHost11HostedModelP"
+     },
      {
       "kind": "Conformance",
       "mangledName": "$ss8CopyableP",
@@ -6630,6 +6708,13 @@
     "conformances": [
      {
       "kind": "Conformance",
+      "mangledName": "$s10AetherHost11HostedModelP",
+      "name": "HostedModel",
+      "printedName": "HostedModel",
+      "usr": "s:10AetherHost11HostedModelP"
+     },
+     {
+      "kind": "Conformance",
       "mangledName": "$ss8CopyableP",
       "name": "Copyable",
       "printedName": "Copyable",
@@ -8762,9 +8847,80 @@
       "name": "Loaded",
       "printedName": "Loaded",
       "usr": "s:11AetherImage21LatentDiffusionDriverO6Loadeda"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "LatentDiffusionPipeline",
+        "printedName": "AetherImage.LatentDiffusionPipeline",
+        "usr": "s:11AetherImage23LatentDiffusionPipelineC"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "LatentDiffusionModel",
+        "printedName": "AetherImage.LatentDiffusionModel",
+        "usr": "s:11AetherImage20LatentDiffusionModelV"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "isFromExtension": true,
+      "kind": "Function",
+      "mangledName": "$s11AetherImage21LatentDiffusionDriverO10makeHostedyAA0cD8PipelineCAA0cD5ModelVYaKFZ",
+      "moduleName": "AetherImage",
+      "name": "makeHosted",
+      "printedName": "makeHosted(_:)",
+      "static": true,
+      "throwing": true,
+      "usr": "s:11AetherImage21LatentDiffusionDriverO10makeHostedyAA0cD8PipelineCAA0cD5ModelVYaKFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "LatentDiffusionPipeline",
+        "printedName": "AetherImage.LatentDiffusionPipeline",
+        "usr": "s:11AetherImage23LatentDiffusionPipelineC"
+       }
+      ],
+      "declKind": "TypeAlias",
+      "implicit": true,
+      "isFromExtension": true,
+      "kind": "TypeAlias",
+      "mangledName": "$s11AetherImage21LatentDiffusionDriverO6Hosteda",
+      "moduleName": "AetherImage",
+      "name": "Hosted",
+      "printedName": "Hosted",
+      "usr": "s:11AetherImage21LatentDiffusionDriverO6Hosteda"
      }
     ],
     "conformances": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "LatentDiffusionPipeline",
+          "printedName": "AetherImage.LatentDiffusionPipeline",
+          "usr": "s:11AetherImage23LatentDiffusionPipelineC"
+         }
+        ],
+        "kind": "TypeWitness",
+        "name": "Hosted",
+        "printedName": "Hosted"
+       }
+      ],
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost12HostedDriverP",
+      "name": "HostedDriver",
+      "printedName": "HostedDriver",
+      "usr": "s:10AetherHost12HostedDriverP"
+     },
      {
       "children": [
        {
@@ -9592,6 +9748,13 @@
      }
     ],
     "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost11HostedModelP",
+      "name": "HostedModel",
+      "printedName": "HostedModel",
+      "usr": "s:10AetherHost11HostedModelP"
+     },
      {
       "kind": "Conformance",
       "mangledName": "$ss8CopyableP",
