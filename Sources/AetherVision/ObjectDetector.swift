@@ -312,3 +312,13 @@ struct DenseNMS: Sendable {
         return union > 0 ? inter / union : 0
     }
 }
+
+extension DenseDetectorDriver: HostedDriver {
+    public static func makeHosted(_ loaded: ObjectDetectorModel) async throws -> ObjectDetector { try loaded.detector() }
+}
+
+extension ObjectDetector: HostedModel {}
+
+extension DetrDetectorDriver: HostedDriver {
+    public static func makeHosted(_ loaded: ObjectDetectorModel) async throws -> ObjectDetector { try loaded.detector() }
+}

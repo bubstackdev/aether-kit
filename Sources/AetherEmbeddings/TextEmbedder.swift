@@ -317,3 +317,9 @@ extension Embedding {
         return Embedding(TextEmbedder.normalized(Array(vector.prefix(dimension))))
     }
 }
+
+extension TextEmbedderDriver: HostedDriver {
+    public static func makeHosted(_ loaded: TextEmbedderModel) async throws -> TextEmbedder { try await loaded.embedder() }
+}
+
+extension TextEmbedder: HostedModel {}

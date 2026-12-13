@@ -384,3 +384,9 @@ public actor ImageTextEncoder {
         }
     }
 }
+
+extension ImageTextEncoderDriver: HostedDriver {
+    public static func makeHosted(_ loaded: ImageTextEncoderModel) async throws -> ImageTextEncoder { try loaded.encoder() }
+}
+
+extension ImageTextEncoder: HostedModel {}

@@ -420,3 +420,9 @@ public actor KokoroSpeechSession {
         GraphResidency.validating(loader, manifest: manifest, contract: .kokoro)
     }
 }
+
+extension KokoroDriver: HostedDriver {
+    public static func makeHosted(_ loaded: KokoroModel) async throws -> KokoroSpeechSession { try loaded.session() }
+}
+
+extension KokoroSpeechSession: HostedModel {}

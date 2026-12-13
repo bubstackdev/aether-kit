@@ -291,3 +291,9 @@ struct DepthResampler: Sendable {
         return out
     }
 }
+
+extension DepthEstimatorDriver: HostedDriver {
+    public static func makeHosted(_ loaded: DepthEstimatorModel) async throws -> DepthEstimator { try loaded.estimator() }
+}
+
+extension DepthEstimator: HostedModel {}
