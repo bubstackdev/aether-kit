@@ -83,11 +83,31 @@ struct SpeculativeGeneratorTests {
         }
     }
 
-    /// Speculation is a greedy-path feature: sampling, a repetition penalty or a logits processor ignore it.
-    @Test func sampledRepliesIgnoreIt() async throws {
+    /// Sampled replies speculate too. The fake's rows are sharply peaked, so at a moderate temperature the target's
+    /// distribution is nearly all on the scripted token: the reply is the script whatever the draft proposes, and a
+    /// seed replays it.
+    @Test func sampledRepliesSpeculate() async throws {
+        let plain = try await FakeChat.generator()
+        let g = try await FakeChat.generator()
+        let messages: [ChatMessage] = [.user("hello there")]
+        let expected = try await FakeChat.collect(plain.generate(messages, parameters: GenerationParameters(maxTokens: 32)))
+        var parameters = Self.parameters(32, Speculation(draft: try await Self.draft()))
+        parameters.sampling = SamplingParameters(temperature: 0.7, seed: 3)
+        let a = try await FakeChat.collect(g.generate(messages, parameters: parameters))
+        let b = try await FakeChat.collect(g.generate(messages, parameters: parameters))
+        #expect(a.text == expected.text)
+        #expect(a.summary?.tokens == b.summary?.tokens)
+        let s = try #require(a.summary?.speculation)
+        #expect(s.rounds > 0 && s.accepted > 0)
+        #expect(s.fallback == nil)
+        #expect(a.summary?.decodeMode.hasPrefix("speculative sampling") == true)
+    }
+
+    /// A repetition penalty or a logits processor makes each token depend on more than the target's row: ignored.
+    @Test func aPenaltyIgnoresIt() async throws {
         let g = try await FakeChat.generator()
         var parameters = Self.parameters(16, Speculation(draft: try await Self.draft()))
-        parameters.sampling = SamplingParameters(temperature: 0.7, seed: 3)
+        parameters.sampling = SamplingParameters(temperature: 0.7, repetitionPenalty: 1.1, seed: 3)
         let reply = try await FakeChat.collect(g.generate([.user("hello")], parameters: parameters))
         #expect(reply.summary?.speculation == nil)
         #expect(reply.summary?.decodeMode.hasPrefix("speculative") == false)

@@ -17,10 +17,11 @@ public struct GenerationParameters: Sendable {
     public var tools: [ToolDefinition]
     /// The reply's GPU priority (absent: `.medium`). Keep the job to change it while the reply waits for the GPU.
     public var job: GPUJob?
-    /// Speculative decoding with a draft model (off by default). The reply's tokens are the same as without it; only
-    /// how fast they come changes. Used by plain greedy decoding (no repetition penalty, no logits processor) on a
-    /// text-only prompt on a target without recurrent state; other replies ignore it, and
-    /// ``GenerationSummary/speculation`` stays nil. Set it on a value (the frozen initializer has no parameter for it).
+    /// Speculative decoding with a draft model (off by default). Used without a repetition penalty or a logits
+    /// processor, on a text-only prompt, on a target without recurrent state; other replies ignore it, and
+    /// ``GenerationSummary/speculation`` stays nil. Greedy replies are the same tokens as without it
+    /// (``SpeculativeGreedyDecoder``). Sampled replies come from the same distribution (``SpeculativeSampler``), but a
+    /// seed gives other draws than without it. Set it on a value (the frozen initializer has no parameter for it).
     public var speculation: Speculation? = nil
 
     public init(
@@ -560,7 +561,10 @@ public actor Generator {
         var constraint = base
         // A draft model takes the prompt beside the target's prefill (a failure there only costs speculation's first
         // round a prefill: the draft resyncs then).
-        let speculation = pipelined && imaging == nil && !engine.hasRecurrentState ? parameters.speculation : nil
+        // Speculation takes plain greedy and plain sampling (no penalty, no processor) of a text prompt.
+        let speculable = processors.isEmpty && parameters.sampling.repetitionPenalty == 1 && imaging == nil
+            && !engine.hasRecurrentState
+        let speculation = speculable ? parameters.speculation : nil
         do {
             async let first = Self.begin(processors, history, base: base)
             async let drafted: Void = Self.prefillDraft(speculation, prompt)
@@ -626,6 +630,22 @@ public actor Generator {
                     }
                     try await engine.endGreedy()
                 }
+            } else if !stop, let speculation {
+                var decoder = try SpeculativeSampler(
+                    target: engine, draft: speculation.draft, draftTokens: speculation.draftTokens,
+                    parameters: parameters.sampling, constraint: base, context: prompt, first: token,
+                    limit: state.maxTokens - 1)
+                do {
+                    while !stop, !Task.isCancelled, let next = try await decoder.next() { stop = state.accept(next) }
+                } catch {
+                    _ = try? await decoder.end()
+                    throw error
+                }
+                try await decoder.end()
+                speculated = decoder.summary
+                mode = speculated?.fallback == nil
+                    ? "speculative sampling (draft \(speculation.draftTokens) tokens/round, host verify)"
+                    : "speculative sampling fell back to host logits + CPU sampler (depth 1)"
             } else {
                 mode = processors.isEmpty ? "host logits + CPU sampler (depth 1)" : "host logits + CPU sampler + constraint (depth 1)"
                 let capacity = engine.maxCapacity

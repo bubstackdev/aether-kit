@@ -65,6 +65,12 @@
   Forge Qwen3 4B with every row: replies equal plain greedy up to near ties, and decoding went from 51.8 to about 65 tok/s
   overall (k = 2–4, release build), up to 2× on copy edits. The draft now takes the prompt beside the target's prefill
   (`DraftModel.prefill(_:)`), and `Speculation`'s default is 3 draft tokens a round. (#225)
+- **Speculative sampling (part 3).** `GenerationParameters.speculation` now also speeds up sampled replies
+  (temperature > 0, with top-k, top-p and the padded head's tokenizer rows, but no repetition penalty or logits
+  processor) by standard rejection sampling: the draft draws a few tokens, the target keeps each with probability
+  min(1, p/q), and a rejected one is replaced from the residual, so tokens follow the target's own distribution. A
+  seed gives other draws than plain sampling does (reproducible for a seed, draft and `draftTokens`). New:
+  `SpeculativeSampler`, `TokenDistribution`, `DraftModel.sample(after:count:parameters:constraint:width:rng:)`. (#225)
 
 ## 0.3.0 — 2026-12-04
 
