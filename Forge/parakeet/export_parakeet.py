@@ -12,14 +12,14 @@ directory is laid out as an installed revision root:
 
     OUTPUT/
       .aether/aether.json                 the manifest (driver `tdt-transcriber@1`)
-      parakeet_tdt_encoder.aimodel        features [1, F, 128], length int32 [1] -> encoded [1, F/8, 640] float32
+      parakeet_tdt_encoder.aimodel        features [1, 4096, 128], length int32 [1] -> encoded [1, 512, 640] float32
       tables/*.f32                        the transducer (embedding, 2 LSTM layers, projector, joint), float32
       vocabulary.json                     8193 token pieces, the special ids, the word-boundary mark
       LICENSE, NOTICE, README.md          CC-BY-4.0 attribution and the modification notice
       SHA256SUMS, export-report.json, forge-log.jsonl
 
-The encoder graph has one dynamic axis (mel frames, a multiple of 8 up to 4096); the host pads features with zeros to
-a bucket (`tdt.melBuckets`) and passes the valid count. Its attention is upstream's arithmetic with the mask applied
+The encoder graph is one static function per mel bucket (by default one, 4096 frames: a 40.96 s window); the host pads
+features with zeros to it and passes the valid count. Its attention is upstream's arithmetic with the mask applied
 after both score terms and the softmax in float32 (parakeet_graphs.attention_forward), so padding never produces NaN
 in float16. The transducer stays on the host (see parakeet_graphs.py). Parity: reference_parakeet.py records the
 unmodified upstream model on the CPU in float32; check_parakeet.py gates the exported bundle against it.
@@ -248,8 +248,9 @@ def main() -> None:
     parser.add_argument("--output", type=Path, help="new bundle directory")
     parser.add_argument("--platform", choices=["macos", "ios"], default="macos", help="the manifest's variant")
     parser.add_argument("--dtype", choices=sorted(pg.DTYPES), default="float16", help="the encoder's precision")
-    parser.add_argument("--static-buckets", action="store_true",
-                        help="one static function per mel bucket instead of one dynamic function")
+    parser.add_argument("--dynamic", action="store_true",
+                        help="one function with a dynamic mel axis instead of one static function per bucket "
+                             "(compiles, but fails on the Neural Engine under Python's Core AI runtime)")
     parser.add_argument("--sample-manifest", action="store_true", help="print the manifest for placeholder files")
     parser.add_argument("--snapshot", type=Path, default=pg.DEFAULT_SNAPSHOT)
     args = parser.parse_args()
@@ -277,7 +278,7 @@ def main() -> None:
         "scriptSHA256": {p.name: pg.sha256_file(p) for p in sorted(HERE.glob("*.py"))},
         "source": {"repository": pg.REPO, "revision": pg.REVISION, "snapshot": str(args.snapshot.resolve())},
         "precision": f"encoder {args.dtype}, attention softmax float32; transducer tables float32",
-        "compute": COMPUTE, "melBuckets": pg.MEL_BUCKETS, "staticBuckets": args.static_buckets, "conversion": {},
+        "compute": COMPUTE, "melBuckets": pg.MEL_BUCKETS, "staticBuckets": not args.dynamic, "conversion": {},
         "stages": {},
     }
     report_path = args.output / "export-report.json"
@@ -312,7 +313,7 @@ def main() -> None:
     t0 = time.monotonic()
     config = model.config.to_dict()
     graph = pg.EncoderGraph(model, pg.DTYPES[args.dtype]).eval()
-    report["conversion"]["encoder"] = convert(graph, args.output / ASSET, args.dtype, args.static_buckets)
+    report["conversion"]["encoder"] = convert(graph, args.output / ASSET, args.dtype, not args.dynamic)
     del graph, model
     report["stages"]["export"] = round(time.monotonic() - t0, 1)
     log("export", "done", log_path, **report["conversion"]["encoder"])
@@ -327,7 +328,7 @@ def main() -> None:
     (args.output / ".aether").mkdir()
     manifest_path = args.output / ".aether/aether.json"
     manifest_path.write_text(json.dumps(manifest(files, shapes, config, report, args.platform, args.dtype,
-                                                      args.static_buckets), indent=2)
+                                                      not args.dynamic), indent=2)
                              + "\n")
     report["aetherJSONSHA256"] = pg.sha256_file(manifest_path)
     save()

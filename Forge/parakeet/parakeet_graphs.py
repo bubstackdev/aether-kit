@@ -8,8 +8,8 @@ token-and-duration transducer: a 2-layer LSTM prediction network over the emitte
 
 Split for Aether-Kit (`tdt-transcriber@1`):
 - **graph `encoder`** (Core AI, GPU): log-mel features `[1, F, 128]` (F a multiple of 8, zero past the valid frames)
-  and the valid mel-frame count → `encoded [1, F / 8, 640]`, the projected encoder output. One dynamic axis; the host
-  pads to a bucket (`MEL_BUCKETS`).
+  and the valid mel-frame count → `encoded [1, F / 8, 640]`, the projected encoder output. One static function per
+  bucket (`MEL_BUCKETS`); the host pads to it.
 - **the transducer on the host** (Accelerate in Swift, numpy here): the embedding, both LSTM layers, the decoder
   projector and the joint head as float32 tables. Each step is a few matrix-vector products; a graph call per step
   would cost more than the arithmetic.
@@ -39,8 +39,12 @@ DEFAULT_CLIPS = Path.home() / ".cache/aether-kit/parakeet/clips"
 SAMPLE_RATE = 16_000
 HOP = 160
 SUBSAMPLING = 8
-# Mel-frame buckets (10 ms each): 2.56 s to 40.96 s. Longer audio is chunked by the driver.
-MEL_BUCKETS = [256, 512, 1024, 2048, 4096]
+# Mel-frame buckets (10 ms each). One static window of 40.96 s: Core AI keeps a copy of the weights (1.2 GB in float16)
+# for every function that runs, and a padded window costs ~15 ms once specialized, so more buckets would buy little and
+# cost a weight copy each. Longer audio is chunked by the driver. (The dynamic-axis graph compiles, but MPSGraph puts a
+# region of it on the Neural Engine, which fails, and Python's Core AI binding can't forbid that or set the reshape
+# hint; see export_parakeet.py --dynamic.)
+MEL_BUCKETS = [4096]
 MAX_MEL_FRAMES = MEL_BUCKETS[-1]
 DTYPES = {"float32": torch.float32, "float16": torch.float16}
 
