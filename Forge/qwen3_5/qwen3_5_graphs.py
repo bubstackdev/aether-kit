@@ -625,9 +625,12 @@ class Decoder(nn.Module):
         """The MTP head's guess for the token after each row's next one, int32 [1, S]. A row's next token is the fed
         token after it, and the last row's is its own argmax (a greedy decode's next token)."""
         s, total, m = hidden.shape[1], positions.shape[0], self.mtp
-        ids = logits[0, -1:].argmax(-1).to(torch.int32)
-        if s > 1:
-            ids = torch.cat([self.fed_ids[1:], ids])
+        # A gather, not a slice of S - 1 rows: torch.export specializes sizes 0 and 1, so a derived S - 1 axis would
+        # force S >= 3 on the dynamic token axis.
+        rows = torch.arange(s, device=hidden.device)
+        shifted = self.fed_ids[(rows + 1) % s]  # the last row wraps to row 0, replaced below
+        last = logits[0, -1].argmax(-1).to(torch.int32)
+        ids = torch.where(rows == s - 1, last, shifted)
         e = self.embed_text(ids)[None]
         x = m.fc(torch.cat([rms_norm_plus_one(e, m.norm_embedding, self.eps),
                             rms_norm_plus_one(hidden, m.norm_hidden, self.eps)], dim=-1))
