@@ -63,6 +63,9 @@ def tiny_model():
     model.generation_config.decoder_start_token_id = BLANK
     model.generation_config.eos_token_id = None
     model.generation_config.pad_token_id = 2
+    # As the checkpoint's generation_config: `generate` picks the token from every head output, so the duration logits
+    # are suppressed there (the TDT update reads durations from the raw logits).
+    model.generation_config.suppress_tokens = list(range(VOCAB, VOCAB + 5))
     return model
 
 
