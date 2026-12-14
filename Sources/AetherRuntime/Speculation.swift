@@ -45,7 +45,7 @@ public actor DraftModel {
     }
 
     /// Takes a hybrid draft's checkpoint at its position.
-    private func mark() async throws(AetherError) {
+    func mark() async throws(AetherError) {
         guard engine.hasRecurrentState, let engine = engine as? any RecurrentCheckpointing else { return }
         do throws(AetherError) {
             checkpoint = (try await engine.checkpoint(), mirror.count)

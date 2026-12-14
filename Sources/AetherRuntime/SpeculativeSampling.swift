@@ -85,6 +85,8 @@ extension DraftModel {
         let count = min(count, engine.maxCapacity - fed - 1)
         guard count > 0 else { return ([], [], rng) }
         try await sync(to: context, fed: fed)
+        // A hybrid draft checkpoints here, so the next round rolls back to it rather than prefilling from scratch.
+        try await mark()
         var tokens: [Int32] = [], distributions: [TokenDistribution] = []
         var last = first
         do throws(AetherError) {

@@ -154,13 +154,17 @@ struct SpeculativeSamplingTests {
         var d = FakeLM.Config(vocab: Self.vocab, recurrent: true)
         d.rowOverride = Self.softRow(salt: 5)
         let hybridTarget = try await T.engine(t).0
-        let hybridDraft = try DraftModel(engine: try await T.engine(d).0)
+        let (draftEngine, draftLog, _) = try await T.engine(d)
+        let hybridDraft = try DraftModel(engine: draftEngine)
         for seed in [1, 2, 3] as [UInt64] {
             let a = try await Self.run(target, draft, prompt: [3, 1, 4, 1, 5], seed: seed, limit: 14)
             let b = try await Self.run(hybridTarget, hybridDraft, prompt: [3, 1, 4, 1, 5], seed: seed, limit: 14)
             #expect(a.tokens == b.tokens)
             #expect(a.summary == b.summary)
         }
+        // The hybrid draft rolls back to its checkpoint each round: only each reply's prompt is fed in one go (5
+        // tokens); a round feeds at most the accepted tokens and the replacement (k + 1 = 4), never the whole context.
+        #expect(draftLog.calls.filter { $0 > 4 }.count <= 3, "\(draftLog.calls)")
     }
 
     @Test func greedyOrAPenaltyIsRefused() async throws {
