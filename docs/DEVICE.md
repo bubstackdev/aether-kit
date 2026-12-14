@@ -35,7 +35,9 @@ with `variant.platform: ios`. 6.0 GiB available to the app at launch. Raw result
   time.
 - **Memory:** the ledger plans 1,255 MB per step (1,250 MB held); the process's peak footprint is 395 MB.
 
-The catalog's `ios` variant serves these files, pinned at the repo's `ios` commit (docs/M4.md, "iOS variants").
+The catalog's `ios` variant serves these files, pinned at the repo's `ios` commit `924923f0` (only
+`.aether/aether.json` differs from `cadbd77e`; iOS manifest SHA-256 `7c474137c296`, byte for byte the one the gate
+staged), as docs/M4.md, "iOS variants", describes.
 
 ## 2026-11-11: 0.2.0 release check, the same iPhone Duo (`iPhone19,4`), Core AI `h19p`, iOS 27.2 (24B91020)
 
