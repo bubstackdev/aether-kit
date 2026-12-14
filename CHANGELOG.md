@@ -93,6 +93,14 @@
   16.0 to 22.4 tok/s, against about 22 and 18 with Qwen3.5 0.8B as a draft model; on the 0.8B itself, 80.8 to 108.1
   tok/s. API-additive. (#225)
 
+### Fixed
+
+- **Hybrid decoders reload to release Core AI's retained memory.** The reload budget (docs/VLM.md, V6) skipped decoders
+  with recurrent state, so Core AI's reshape retention grew without bound on Qwen3.5/3.6: about 550 MB per 128-token
+  reply on the 0.8B, plain or speculative, until an iPhone ran out of memory on the tenth reply. A hybrid now reloads
+  like any other reshaping decoder; its recurrent states live in the engine's arena and survive the reload, and the
+  warming step after it rolls them back to a checkpoint. `DecoderEngine.reloadBudgetBytes` is no longer nil for them. (#225)
+
 ## 0.3.0 — 2026-12-04
 
 ### Added

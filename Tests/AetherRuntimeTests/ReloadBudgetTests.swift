@@ -76,19 +76,40 @@ struct ReloadBudgetTests {
         #expect(await engine.reloads.count == 1 && probe.loads.withLock { $0 } == 2)
     }
 
-    /// Who reloads: only an engine that can (a bundle load, or here a reloader), only without recurrent state, and only
-    /// a Core AI graph by default; 0 opts out, a negative budget is refused.
+    /// Who reloads: only an engine that can (a bundle load, or here a reloader), and only a Core AI graph by default;
+    /// 0 opts out, a negative budget is refused. A hybrid takes a budget like any other decoder.
     @Test func theBudgetResolves() async throws {
         let probe = Probe()
         #expect(try await DecoderEngineTests.engine().0.reloadBudgetBytes == nil)
         #expect(try await Self.engine(budget: nil, probe: probe).reloadBudgetBytes == nil)  // a fake is not Core AI
         #expect(try await Self.engine(budget: 0, probe: probe).reloadBudgetBytes == nil)
         #expect(try await Self.engine(budget: 5, probe: probe, config: FakeLM.Config(staticStep: true, recurrent: true))
-            .reloadBudgetBytes == nil)
+            .reloadBudgetBytes == 5)
         await #expect(throws: AetherError.self) { _ = try await Self.engine(budget: -1, probe: probe) }
         let off = try await Self.engine(budget: 0, probe: probe)
         probe.raise(by: 1 << 40)
         #expect(try await off.reloadIfRetainedPastBudget() == false)
         #expect(DecoderEngine.defaultReloadBudgetBytes == 2 << 30)
+    }
+
+    /// A hybrid reloads and keeps its recurrent state: the warming step after the reload advances it, and the engine
+    /// puts it back, so decoding continues exactly as on an engine that never reloaded (the fake's logits move when
+    /// the recurrent state disagrees with the tokens fed). Before, hybrids never reloaded, and Core AI's retention
+    /// grew without bound over a session (about 550 MB a 128-token reply on Qwen3.5 0.8B, out of memory on an iPhone
+    /// by the tenth reply).
+    @Test func aHybridReloadsAndKeepsItsRecurrentState() async throws {
+        for config in [FakeLM.Config(recurrent: true), FakeLM.Config(staticStep: true, recurrent: true)] {
+            let probe = Probe()
+            let engine = try await Self.engine(budget: 10, probe: probe, config: config)
+            let prompt = DecoderEngineTests.prompt(40)
+            _ = try await engine.prefill(Array(prompt.prefix(30)))
+            #expect(try await engine.reloadIfRetainedPastBudget() == false)
+            probe.raise(by: 11)
+            #expect(try await engine.reloadIfRetainedPastBudget() == true)
+            #expect(await engine.reloads.count == 1 && probe.loads.withLock { $0 } == 1)
+            #expect(await engine.position == 30)
+            let continued = try await LanguageEngineInvariants.continueGreedy(engine, after: Array(prompt.dropFirst(30)), count: 10)
+            #expect(continued.tokens == DecoderEngineTests.expectedGreedy(prompt, count: 10))
+        }
     }
 }

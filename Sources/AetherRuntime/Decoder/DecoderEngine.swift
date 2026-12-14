@@ -79,7 +79,7 @@ public actor DecoderEngine: LanguageEngine, RecurrentCheckpointing {
         /// How much Metal the model may retain past its level after the first request before the engine reloads its
         /// decoder (``reloadIfRetainedPastBudget()``; docs/VLM.md, V6). Nil (the default):
         /// ``DecoderEngine/defaultReloadBudgetBytes`` for a bundle-loaded Core AI decoder specialized with
-        /// `expectFrequentReshapes` and without recurrent state, no reloads otherwise. 0 never reloads.
+        /// `expectFrequentReshapes`, no reloads otherwise. 0 never reloads.
         public var reloadBudgetBytes: Int64? = nil
 
         /// What load charges for the model's own memory against the memory budget (``ModelCharge``). Loading
@@ -505,8 +505,7 @@ public actor DecoderEngine: LanguageEngine, RecurrentCheckpointing {
             staleHandoff: options.staleTokenHandoff, tables: tables)
         self.core = core
         reloadBudgetBytes = try Self.reloadBudget(
-            requested: options.reloadBudgetBytes, canReload: backends.reloader != nil, step: step,
-            hasRecurrentState: core.hasRecurrentState)
+            requested: options.reloadBudgetBytes, canReload: backends.reloader != nil, step: step)
         reloader = backends.reloader
         self.levelProbe = levelProbe
         declaredModelBytes = declared
@@ -730,14 +729,15 @@ public actor DecoderEngine: LanguageEngine, RecurrentCheckpointing {
     }
 
     /// The budget an engine uses: `requested` (0: none), else the default for a reloadable Core AI decoder specialized
-    /// with `expectFrequentReshapes` and without recurrent state; none when the engine cannot reload.
+    /// with `expectFrequentReshapes`; none when the engine cannot reload. A hybrid reloads too: its recurrent states
+    /// live in the engine's arena, as its KV does, and the warming step puts them back (``DecoderCore/warmAfterReload()``).
     static func reloadBudget(
-        requested: Int64?, canReload: Bool, step: any GraphBackend, hasRecurrentState: Bool
+        requested: Int64?, canReload: Bool, step: any GraphBackend
     ) throws(AetherError) -> Int64? {
         if let requested, requested < 0 {
             throw .generation(.invalidParameters("reloadBudgetBytes \(requested); at least 0"))
         }
-        guard canReload, !hasRecurrentState else { return nil }
+        guard canReload else { return nil }
         if let requested { return requested == 0 ? nil : requested }
         guard let graph = step as? Graph, graph.options.expectFrequentReshapes else { return nil }
         return defaultReloadBudgetBytes

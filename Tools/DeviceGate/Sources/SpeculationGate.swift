@@ -94,6 +94,9 @@ extension Gate {
         await log(String(format: "spec: greedy %.1f → %.1f tok/s, sampled %.1f → %.1f tok/s",
                          Double(plain.tokens) / plain.seconds, Double(fast.tokens) / fast.seconds,
                          Double(sp.tokens) / sp.seconds, Double(sf.tokens) / sf.seconds))
+        // Core AI retains Metal on every reshaping call; the engine's reload budget (the Generator checks it after each
+        // reply) keeps a long session inside the phone's memory.
+        measure("spec.reloads", Double(await engine.reloads.count))
         await generator.unload()
     }
 }
