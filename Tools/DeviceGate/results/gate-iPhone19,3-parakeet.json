@@ -1,0 +1,478 @@
+{
+  "architecture" : "h19p",
+  "availableAtLaunchMB" : 6135,
+  "bundles" : {
+    "parakeet-tdt-0.6b-v3" : "8803654f1d774c41e7f3e1de1fff6bf11111249863e49c06cff852695ad27794"
+  },
+  "checks" : [
+    {
+      "detail" : "variant.platform ios, encoder gpu",
+      "name" : "parakeet.manifest",
+      "passed" : true
+    },
+    {
+      "detail" : "32 tokens (upstream 32)",
+      "name" : "parakeet.1272-128104-0000.tokens",
+      "passed" : true
+    },
+    {
+      "detail" : "max frame shift 0",
+      "name" : "parakeet.1272-128104-0000.frames",
+      "passed" : true
+    },
+    {
+      "detail" : "mister Quilter is the apostle of the middle classes, and we are glad to welcome his gospel.",
+      "name" : "parakeet.1272-128104-0000.text",
+      "passed" : true
+    },
+    {
+      "detail" : "a repeat run is identical",
+      "name" : "parakeet.1272-128104-0000.repeat",
+      "passed" : true
+    },
+    {
+      "detail" : "mister Quilter is the apostle of the middle classes, and we are glad to welcome his gospel.",
+      "name" : "parakeet.1272-128104-0000.audioText",
+      "passed" : true
+    },
+    {
+      "detail" : "21 tokens (upstream 21)",
+      "name" : "parakeet.1272-128104-0001.tokens",
+      "passed" : true
+    },
+    {
+      "detail" : "max frame shift 0",
+      "name" : "parakeet.1272-128104-0001.frames",
+      "passed" : true
+    },
+    {
+      "detail" : "Nor is mister Quilter's manner less interesting than his matter.",
+      "name" : "parakeet.1272-128104-0001.text",
+      "passed" : true
+    },
+    {
+      "detail" : "a repeat run is identical",
+      "name" : "parakeet.1272-128104-0001.repeat",
+      "passed" : true
+    },
+    {
+      "detail" : "Nor is mister Quilter's manner less interesting than his matter.",
+      "name" : "parakeet.1272-128104-0001.audioText",
+      "passed" : true
+    },
+    {
+      "detail" : "61 tokens (upstream 61)",
+      "name" : "parakeet.1272-128104-0002.tokens",
+      "passed" : true
+    },
+    {
+      "detail" : "max frame shift 0",
+      "name" : "parakeet.1272-128104-0002.frames",
+      "passed" : true
+    },
+    {
+      "detail" : "He tells us that at this festive season of the year, with Christmas and roast beef looming before us, similes drawn from eating and its results occur most readily to the mind.",
+      "name" : "parakeet.1272-128104-0002.text",
+      "passed" : true
+    },
+    {
+      "detail" : "a repeat run is identical",
+      "name" : "parakeet.1272-128104-0002.repeat",
+      "passed" : true
+    },
+    {
+      "detail" : "He tells us that at this festive season of the year, with Christmas and roast beef looming before us, similes drawn from eating and its results occur most readily to the mind.",
+      "name" : "parakeet.1272-128104-0002.audioText",
+      "passed" : true
+    },
+    {
+      "detail" : "45 tokens (upstream 45)",
+      "name" : "parakeet.1272-128104-0003.tokens",
+      "passed" : true
+    },
+    {
+      "detail" : "max frame shift 0",
+      "name" : "parakeet.1272-128104-0003.frames",
+      "passed" : true
+    },
+    {
+      "detail" : "He has grave doubts whether Sir Frederick Leighton's work is really Greek after all, and can discover in it but little of Rocky Ithaca.",
+      "name" : "parakeet.1272-128104-0003.text",
+      "passed" : true
+    },
+    {
+      "detail" : "a repeat run is identical",
+      "name" : "parakeet.1272-128104-0003.repeat",
+      "passed" : true
+    },
+    {
+      "detail" : "He has grave doubts whether Sir Frederick Leighton's work is really Greek after all, and can discover in it but little of Rocky Ithaca.",
+      "name" : "parakeet.1272-128104-0003.audioText",
+      "passed" : true
+    },
+    {
+      "detail" : "138 tokens (upstream 138)",
+      "name" : "parakeet.1272-128104-0004.tokens",
+      "passed" : true
+    },
+    {
+      "detail" : "max frame shift 0",
+      "name" : "parakeet.1272-128104-0004.frames",
+      "passed" : true
+    },
+    {
+      "detail" : "Linnell's pictures are a sort of up guards an atom paintings, and Mason's exquisite idols are as national as a jingo poem. mister Burkett Foster's landscapes smile at one much in the same way that mister Carker used to flash his teeth. And mister John Collier gives his sitter a cheerful slap on the back, before he says, like a shampooer in a Turkish bath Next man",
+      "name" : "parakeet.1272-128104-0004.text",
+      "passed" : true
+    },
+    {
+      "detail" : "a repeat run is identical",
+      "name" : "parakeet.1272-128104-0004.repeat",
+      "passed" : true
+    },
+    {
+      "detail" : "Linnell's pictures are a sort of up guards an atom paintings, and Mason's exquisite idols are as national as a jingo poem. mister Burkett Foster's landscapes smile at one much in the same way that mister Carker used to flash his teeth. And mister John Collier gives his sitter a cheerful slap on the back, before he says, like a shampooer in a Turkish bath Next man",
+      "name" : "parakeet.1272-128104-0004.audioText",
+      "passed" : true
+    },
+    {
+      "detail" : "38 tokens (upstream 38)",
+      "name" : "parakeet.1272-128104-0005.tokens",
+      "passed" : true
+    },
+    {
+      "detail" : "max frame shift 0",
+      "name" : "parakeet.1272-128104-0005.frames",
+      "passed" : true
+    },
+    {
+      "detail" : "It is obviously unnecessary for us to point out how luminous these criticisms are, how delicate in expression.",
+      "name" : "parakeet.1272-128104-0005.text",
+      "passed" : true
+    },
+    {
+      "detail" : "a repeat run is identical",
+      "name" : "parakeet.1272-128104-0005.repeat",
+      "passed" : true
+    },
+    {
+      "detail" : "It is obviously unnecessary for us to point out how luminous these criticisms are, how delicate in expression.",
+      "name" : "parakeet.1272-128104-0005.audioText",
+      "passed" : true
+    },
+    {
+      "detail" : "27 tokens (upstream 27)",
+      "name" : "parakeet.1272-128104-0006.tokens",
+      "passed" : true
+    },
+    {
+      "detail" : "max frame shift 0",
+      "name" : "parakeet.1272-128104-0006.frames",
+      "passed" : true
+    },
+    {
+      "detail" : "On the general principles of art, mister Quilter writes with equal lucidity.",
+      "name" : "parakeet.1272-128104-0006.text",
+      "passed" : true
+    },
+    {
+      "detail" : "a repeat run is identical",
+      "name" : "parakeet.1272-128104-0006.repeat",
+      "passed" : true
+    },
+    {
+      "detail" : "On the general principles of art, mister Quilter writes with equal lucidity.",
+      "name" : "parakeet.1272-128104-0006.audioText",
+      "passed" : true
+    },
+    {
+      "detail" : "37 tokens (upstream 37)",
+      "name" : "parakeet.1272-128104-0007.tokens",
+      "passed" : true
+    },
+    {
+      "detail" : "max frame shift 0",
+      "name" : "parakeet.1272-128104-0007.frames",
+      "passed" : true
+    },
+    {
+      "detail" : "Painting, he tells us, is of a different quality to mathematics, and finish in art is adding more fact.",
+      "name" : "parakeet.1272-128104-0007.text",
+      "passed" : true
+    },
+    {
+      "detail" : "a repeat run is identical",
+      "name" : "parakeet.1272-128104-0007.repeat",
+      "passed" : true
+    },
+    {
+      "detail" : "Painting, he tells us, is of a different quality to mathematics, and finish in art is adding more fact.",
+      "name" : "parakeet.1272-128104-0007.audioText",
+      "passed" : true
+    },
+    {
+      "detail" : "20 tokens (upstream 20)",
+      "name" : "parakeet.1272-128104-0008.tokens",
+      "passed" : true
+    },
+    {
+      "detail" : "max frame shift 0",
+      "name" : "parakeet.1272-128104-0008.frames",
+      "passed" : true
+    },
+    {
+      "detail" : "As for etchings, they are of two kinds, British and foreign.",
+      "name" : "parakeet.1272-128104-0008.text",
+      "passed" : true
+    },
+    {
+      "detail" : "a repeat run is identical",
+      "name" : "parakeet.1272-128104-0008.repeat",
+      "passed" : true
+    },
+    {
+      "detail" : "As for etchings, they are of two kinds, British and foreign.",
+      "name" : "parakeet.1272-128104-0008.audioText",
+      "passed" : true
+    },
+    {
+      "detail" : "82 tokens (upstream 82)",
+      "name" : "parakeet.1272-128104-0009.tokens",
+      "passed" : true
+    },
+    {
+      "detail" : "max frame shift 0",
+      "name" : "parakeet.1272-128104-0009.frames",
+      "passed" : true
+    },
+    {
+      "detail" : "He laments most bitterly the divorce that has been made between decorative art and what we usually call pictures, makes a customary appeal to the last judgment and reminds us that in the great days of art Michelangelo was the furnishing upholsterer.",
+      "name" : "parakeet.1272-128104-0009.text",
+      "passed" : true
+    },
+    {
+      "detail" : "a repeat run is identical",
+      "name" : "parakeet.1272-128104-0009.repeat",
+      "passed" : true
+    },
+    {
+      "detail" : "He laments most bitterly the divorce that has been made between decorative art and what we usually call pictures, makes a customary appeal to the last judgment and reminds us that in the great days of art Michelangelo was the furnishing upholsterer.",
+      "name" : "parakeet.1272-128104-0009.audioText",
+      "passed" : true
+    },
+    {
+      "detail" : "30 tokens (upstream 30)",
+      "name" : "parakeet.1272-128104-0010.tokens",
+      "passed" : true
+    },
+    {
+      "detail" : "max frame shift 0",
+      "name" : "parakeet.1272-128104-0010.frames",
+      "passed" : true
+    },
+    {
+      "detail" : "near the fire, and the ornaments Fred brought home from India on the mantle board.",
+      "name" : "parakeet.1272-128104-0010.text",
+      "passed" : true
+    },
+    {
+      "detail" : "a repeat run is identical",
+      "name" : "parakeet.1272-128104-0010.repeat",
+      "passed" : true
+    },
+    {
+      "detail" : "near the fire, and the ornaments Fred brought home from India on the mantle board.",
+      "name" : "parakeet.1272-128104-0010.audioText",
+      "passed" : true
+    },
+    {
+      "detail" : "68 tokens (upstream 68)",
+      "name" : "parakeet.1272-128104-0011.tokens",
+      "passed" : true
+    },
+    {
+      "detail" : "max frame shift 0",
+      "name" : "parakeet.1272-128104-0011.frames",
+      "passed" : true
+    },
+    {
+      "detail" : "In fact, he is quite severe on mister Ruskin for not recognizing that a picture should denote the frailty of man, and remarks with pleasing courtesy and felicitous grace that many phases of feeling",
+      "name" : "parakeet.1272-128104-0011.text",
+      "passed" : true
+    },
+    {
+      "detail" : "a repeat run is identical",
+      "name" : "parakeet.1272-128104-0011.repeat",
+      "passed" : true
+    },
+    {
+      "detail" : "In fact, he is quite severe on mister Ruskin for not recognizing that a picture should denote the frailty of man, and remarks with pleasing courtesy and felicitous grace that many phases of feeling",
+      "name" : "parakeet.1272-128104-0011.audioText",
+      "passed" : true
+    },
+    {
+      "detail" : "20 tokens (upstream 20)",
+      "name" : "parakeet.1272-128104-0012.tokens",
+      "passed" : true
+    },
+    {
+      "detail" : "max frame shift 0",
+      "name" : "parakeet.1272-128104-0012.frames",
+      "passed" : true
+    },
+    {
+      "detail" : "Only, unfortunately, his own work never does get good.",
+      "name" : "parakeet.1272-128104-0012.text",
+      "passed" : true
+    },
+    {
+      "detail" : "a repeat run is identical",
+      "name" : "parakeet.1272-128104-0012.repeat",
+      "passed" : true
+    },
+    {
+      "detail" : "Only, unfortunately, his own work never does get good.",
+      "name" : "parakeet.1272-128104-0012.audioText",
+      "passed" : true
+    },
+    {
+      "detail" : "32 tokens (upstream 32)",
+      "name" : "parakeet.1272-128104-0013.tokens",
+      "passed" : true
+    },
+    {
+      "detail" : "max frame shift 0",
+      "name" : "parakeet.1272-128104-0013.frames",
+      "passed" : true
+    },
+    {
+      "detail" : "mister Quilter has missed his chance, for he has failed even to make himself the tupper of painting.",
+      "name" : "parakeet.1272-128104-0013.text",
+      "passed" : true
+    },
+    {
+      "detail" : "a repeat run is identical",
+      "name" : "parakeet.1272-128104-0013.repeat",
+      "passed" : true
+    },
+    {
+      "detail" : "mister Quilter has missed his chance, for he has failed even to make himself the tupper of painting.",
+      "name" : "parakeet.1272-128104-0013.audioText",
+      "passed" : true
+    },
+    {
+      "detail" : "9 tokens (upstream 9)",
+      "name" : "parakeet.1272-128104-0014.tokens",
+      "passed" : true
+    },
+    {
+      "detail" : "max frame shift 0",
+      "name" : "parakeet.1272-128104-0014.frames",
+      "passed" : true
+    },
+    {
+      "detail" : "by Harry Quilter, M A",
+      "name" : "parakeet.1272-128104-0014.text",
+      "passed" : true
+    },
+    {
+      "detail" : "a repeat run is identical",
+      "name" : "parakeet.1272-128104-0014.repeat",
+      "passed" : true
+    },
+    {
+      "detail" : "by Harry Quilter, M A",
+      "name" : "parakeet.1272-128104-0014.audioText",
+      "passed" : true
+    },
+    {
+      "detail" : "55 tokens (upstream 55)",
+      "name" : "parakeet.1272-135031-0000.tokens",
+      "passed" : true
+    },
+    {
+      "detail" : "max frame shift 0",
+      "name" : "parakeet.1272-135031-0000.frames",
+      "passed" : true
+    },
+    {
+      "detail" : "Because you are sleeping instead of conquering, the lovely rose princess has become a fiddle without a bow, while poor Shaggy sits there a cooing dove.",
+      "name" : "parakeet.1272-135031-0000.text",
+      "passed" : true
+    },
+    {
+      "detail" : "a repeat run is identical",
+      "name" : "parakeet.1272-135031-0000.repeat",
+      "passed" : true
+    },
+    {
+      "detail" : "Because you are sleeping instead of conquering, the lovely rose princess has become a fiddle without a bow, while poor Shaggy sits there a cooing dove.",
+      "name" : "parakeet.1272-135031-0000.audioText",
+      "passed" : true
+    },
+    {
+      "detail" : "0.030470914127423823 (upstream 0.0305)",
+      "name" : "parakeet.werFromFeatures",
+      "passed" : true
+    },
+    {
+      "detail" : "0.030470914127423823 (upstream 0.0305)",
+      "name" : "parakeet.werFromAudio",
+      "passed" : true
+    },
+    {
+      "detail" : "156.1 s in 5 windows: WER 0.030470914127423823 (upstream per clip 0.030470914127423823)",
+      "name" : "parakeet.longForm.wer",
+      "passed" : true
+    }
+  ],
+  "device" : "iPhone19,3",
+  "finished" : true,
+  "gates" : [
+    "parakeet"
+  ],
+  "measurements" : {
+    "parakeet.1272-128104-0000.audioSeconds" : 0.115679334,
+    "parakeet.1272-128104-0001.audioSeconds" : 0.111433583,
+    "parakeet.1272-128104-0001.windowSeconds" : 0.108315417,
+    "parakeet.1272-128104-0002.audioSeconds" : 0.129495625,
+    "parakeet.1272-128104-0002.windowSeconds" : 0.128204084,
+    "parakeet.1272-128104-0003.audioSeconds" : 0.1220675,
+    "parakeet.1272-128104-0003.windowSeconds" : 0.120528167,
+    "parakeet.1272-128104-0004.audioSeconds" : 0.177675208,
+    "parakeet.1272-128104-0004.windowSeconds" : 0.166621417,
+    "parakeet.1272-128104-0005.audioSeconds" : 0.118457167,
+    "parakeet.1272-128104-0005.windowSeconds" : 0.116887917,
+    "parakeet.1272-128104-0006.audioSeconds" : 0.112859917,
+    "parakeet.1272-128104-0006.windowSeconds" : 0.11236625,
+    "parakeet.1272-128104-0007.audioSeconds" : 0.118317583,
+    "parakeet.1272-128104-0007.windowSeconds" : 0.117163666,
+    "parakeet.1272-128104-0008.audioSeconds" : 0.112128292,
+    "parakeet.1272-128104-0008.windowSeconds" : 0.1086715,
+    "parakeet.1272-128104-0009.audioSeconds" : 0.150883333,
+    "parakeet.1272-128104-0009.windowSeconds" : 0.139209459,
+    "parakeet.1272-128104-0010.audioSeconds" : 0.113695625,
+    "parakeet.1272-128104-0010.windowSeconds" : 0.115364792,
+    "parakeet.1272-128104-0011.audioSeconds" : 0.13395225,
+    "parakeet.1272-128104-0011.windowSeconds" : 0.134389416,
+    "parakeet.1272-128104-0012.audioSeconds" : 0.108960792,
+    "parakeet.1272-128104-0012.windowSeconds" : 0.10844,
+    "parakeet.1272-128104-0013.audioSeconds" : 0.115148708,
+    "parakeet.1272-128104-0013.windowSeconds" : 0.114471166,
+    "parakeet.1272-128104-0014.audioSeconds" : 0.104883333,
+    "parakeet.1272-128104-0014.windowSeconds" : 0.104097875,
+    "parakeet.1272-135031-0000.audioSeconds" : 0.127440209,
+    "parakeet.1272-135031-0000.windowSeconds" : 0.132761541,
+    "parakeet.firstWindowSeconds" : 12.528237042,
+    "parakeet.initSeconds" : 0.041797208,
+    "parakeet.longForm.audioSeconds" : 156.08,
+    "parakeet.longForm.seconds" : 0.970314417,
+    "parakeet.parakeet-tdt-0.6b-v3@541d1f99c6b0c3cd0b11a95167540bb8edefd82b#b03ae7a01db5132b\/ios-h19p[mel<=4096].perStep.heldMB" : 1250,
+    "parakeet.parakeet-tdt-0.6b-v3@541d1f99c6b0c3cd0b11a95167540bb8edefd82b#b03ae7a01db5132b\/ios-h19p[mel<=4096].perStep.peakMB" : 1255,
+    "parakeet.physFootprintPeakMB" : 395
+  },
+  "placement" : [
+
+  ],
+  "runID" : "run-20261214-161233-80186"
+}

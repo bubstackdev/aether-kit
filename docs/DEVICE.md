@@ -5,7 +5,7 @@ What 0.1.0 qualifies on a physical iPhone, against the same CPU references and b
 
 ```bash
 ASC_KEY_ID=… ASC_ISSUER_ID=… DEVELOPMENT_TEAM=… Tools/DeviceGate/run-on-device.sh <udid>   # build Release, sign, install, copy bundles + references, run, pull results
-GATES=m4 ASC_KEY_ID=… … Tools/DeviceGate/run-on-device.sh <udid> [result-name]           # one family only (sd-turbo, kokoro, m4)
+GATES=m4 ASC_KEY_ID=… … Tools/DeviceGate/run-on-device.sh <udid> [result-name]           # one family only (sd-turbo, kokoro, m4; opt-in spec, parakeet)
 ```
 
 The device must be unlocked and reachable (cable, or the same network with Developer Mode on): `devicectl` refuses to
@@ -17,7 +17,27 @@ with a run ID, and pulls `Documents/gate.json` plus each output as raw float32. 
 with `AETHER_GATE_DUMP=<dir>`, for the device-versus-Mac comparison.
 
 The six M4 models qualified on this iPhone ship catalog `ios` variants: the same exports, with an iOS manifest. See
-docs/M4.md, "iOS variants".
+docs/M4.md, "iOS variants". So does Parakeet TDT 0.6B v3 (below).
+
+## 2026-12-14: Parakeet TDT 0.6B v3 (#229), iPhone 18 Pro Max (`iPhone19,3`), Core AI `h19p`
+
+`GATES=parakeet run-on-device.sh`, Release build at `c80cbe5`; the published macOS export (catalog pin `cadbd77e`)
+with `variant.platform: ios`. 6.0 GiB available to the app at launch. Raw result:
+`Tools/DeviceGate/results/gate-iPhone19,3-parakeet.json`. **All 84 checks pass.**
+
+- **Exact against the CPU reference:** each of the 16 LibriSpeech clips decodes the reference's tokens with no frame
+  shift, a repeat run is identical, and the text from the audio file (decode, resample, log-mel on the phone) equals
+  the text from the reference features.
+- **WER 3.05%** from features, from audio, and long-form (the 16 clips joined, 156.1 s in 5 windows): upstream's
+  per-clip WER under the same normalizer, and the Mac's.
+- **Time:** the first request takes 12.5 s (it compiles the encoder on the phone; the Mac's takes 5.9 s), then
+  0.10–0.17 s per clip window, 0.11–0.18 s from an audio file. Long-form: 156 s of audio in 0.97 s, about 160× real
+  time.
+- **Memory:** the ledger plans 1,255 MB per step (1,250 MB held); the process's peak footprint is 395 MB.
+
+The catalog's `ios` variant serves these files, pinned at the repo's `ios` commit `924923f0` (only
+`.aether/aether.json` differs from `cadbd77e`; iOS manifest SHA-256 `7c474137c296`, byte for byte the one the gate
+staged), as docs/M4.md, "iOS variants", describes.
 
 ## 2026-11-11: 0.2.0 release check, the same iPhone Duo (`iPhone19,4`), Core AI `h19p`, iOS 27.2 (24B91020)
 

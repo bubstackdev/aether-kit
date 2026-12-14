@@ -28,6 +28,10 @@ SD_BUNDLE=${SD_BUNDLE:-$OUTPUTS/sd-turbo-fp16}
 GATES=${GATES:-sd-turbo,kokoro,m4}
 # spec (opt in: GATES=spec): Qwen3.5 0.8B exported with --text-only --logits-rows all --mtp, drafting for itself.
 SPEC_BUNDLE=${SPEC_BUNDLE:-$OUTPUTS/qwen3.5-0.8b-text-rows-all-mtp}
+# parakeet (opt in: GATES=parakeet): the float16 export the catalog pins, its upstream references and the LibriSpeech clips.
+PARAKEET_BUNDLE=${PARAKEET_BUNDLE:-$OUTPUTS/parakeet-tdt-0.6b-v3-fp16-d}
+PARAKEET_REFERENCE=${PARAKEET_REFERENCE:-$OUTPUTS/parakeet-reference}
+PARAKEET_CLIPS=${PARAKEET_CLIPS:-$(dirname "$OUTPUTS")/forge-inputs/parakeet-clips}
 M4_MODELS=(depth-anything-3-small embeddinggemma-300m clip-vit-b32 yolox-s rf-detr-nano rf-detr-seg-nano)
 has_gate() { [[ ",$GATES," == *",$1,"* ]]; }
 export PATH="$HOME/.local/bin:$PATH"
@@ -80,6 +84,20 @@ with open(sys.argv[2], "w") as f:
     f.write("\n")
 ' "$SPEC_BUNDLE/.aether/aether.json" .staging/manifests/qwen3.5-0.8b-mtp.json
 fi
+if has_gate parakeet; then
+  echo "==> stage the Parakeet iOS variant manifest"
+  mkdir -p .staging/manifests
+  python3 -I -c '
+import json, sys
+manifest = json.load(open(sys.argv[1]))
+assert manifest["variant"]["platform"] == "macos", manifest["variant"]
+manifest["variant"]["platform"] = "ios"
+with open(sys.argv[2], "w") as f:
+    json.dump(manifest, f, indent=2, sort_keys=True)
+    f.write("\n")
+' "$PARAKEET_BUNDLE/.aether/aether.json" .staging/manifests/parakeet-tdt-0.6b-v3.json
+  echo "   SHA256SUMS $(shasum -a 256 "$PARAKEET_BUNDLE/SHA256SUMS" | cut -c1-12)"
+fi
 if [[ -z "${SKIP_COPY:-}" ]]; then
   echo "==> copy bundles and references into the app container"
   if has_gate sd-turbo; then
@@ -97,8 +115,13 @@ if [[ -z "${SKIP_COPY:-}" ]]; then
     done
   fi
   if has_gate spec; then push "$SPEC_BUNDLE" Documents/models/qwen3.5-0.8b-mtp; fi
+  if has_gate parakeet; then
+    push "$PARAKEET_BUNDLE" Documents/models/parakeet-tdt-0.6b-v3
+    push "$PARAKEET_REFERENCE" Documents/references/parakeet
+    push "$PARAKEET_CLIPS" Documents/references/parakeet-clips
+  fi
 fi
-if has_gate m4 || has_gate spec; then push .staging/manifests Documents/manifests; fi
+if has_gate m4 || has_gate spec || has_gate parakeet; then push .staging/manifests Documents/manifests; fi
 
 echo "==> launch (gates $GATES)"
 RUN_ID="run-$(date +%Y%m%d-%H%M%S)-$$"

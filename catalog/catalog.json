@@ -2442,6 +2442,123 @@
       "revision": "cadbd77e9b1f250bbee6d38d6c07de3f6dd5788c",
       "task": "automatic-speech-recognition",
       "variants": {
+        "ios": {
+          "assets": {
+            "main": {
+              "files": [
+                {
+                  "path": ".aether/aether.json",
+                  "sha256": "7c474137c29622c4a68719e78ec7d86ed4e4f783c984ea33e927f6aa8aa2b849",
+                  "size": 7831
+                },
+                {
+                  "path": ".gitattributes",
+                  "sha256": "e25c0ede54660735d9260137f1fb4ea8b4a1f155932b5d1dfdcce77fab2b2a37",
+                  "size": 1899
+                },
+                {
+                  "path": "LICENSE",
+                  "sha256": "f5986424763d84d42d43005b0c2cfb87a365b50a2037c7dad36d78d26b6ca113",
+                  "size": 177
+                },
+                {
+                  "path": "NOTICE",
+                  "sha256": "9384e6fa28dd77fa1f6ad7194600965b0a278a102b91049251efd4a16392ed22",
+                  "size": 701
+                },
+                {
+                  "path": "README.md",
+                  "sha256": "0ade7a896e54412eff7c3e8207dd13920f1df6472d06859887bef4d41544db3a",
+                  "size": 907
+                },
+                {
+                  "path": "SHA256SUMS",
+                  "sha256": "8803654f1d774c41e7f3e1de1fff6bf11111249863e49c06cff852695ad27794",
+                  "size": 1609
+                },
+                {
+                  "path": "export-report.json",
+                  "sha256": "34a4cf115be132b20582a6f5e9421def337b6c393189639ff3c8534d34031748",
+                  "size": 3032
+                },
+                {
+                  "path": "forge-log.jsonl",
+                  "sha256": "b52f313e106c971e9a1e009ad50e8ad92223af623c49f228f38b2f6e75ff84b6",
+                  "size": 600
+                },
+                {
+                  "path": "parakeet_tdt_encoder.aimodel/main.hash",
+                  "sha256": "ad3522ac4231d08bda1ce21ec4fe20dcef0973b6b0005b335d3671facd669132",
+                  "size": 32
+                },
+                {
+                  "path": "parakeet_tdt_encoder.aimodel/main.mlirb",
+                  "sha256": "fdf99c5b525e35ae602f6b6c043d6ffe38dfff5479ab8581ae29733514f769f7",
+                  "size": 1219482273
+                },
+                {
+                  "path": "parakeet_tdt_encoder.aimodel/metadata.json",
+                  "sha256": "9b181738644c70a26089c09e7c1d3c107796613f4f7b3ee4f8f7810d5e4f191e",
+                  "size": 415
+                },
+                {
+                  "path": "tables/decoderProjectorBias.f32",
+                  "sha256": "78ffa845f1bcc99ff53b3cd2016af3385725720deb49e90c95cd7516b5387044",
+                  "size": 2560
+                },
+                {
+                  "path": "tables/decoderProjectorWeight.f32",
+                  "sha256": "7f5c9951feacdd82d3b1418324ca26ee93a4a4ae2166a57c13a038ff6c99c5f3",
+                  "size": 1638400
+                },
+                {
+                  "path": "tables/embedding.f32",
+                  "sha256": "569bbbad3b00263b7b86f870845e834e722a67a433fd49fbd820c0c09e5316bb",
+                  "size": 20974080
+                },
+                {
+                  "path": "tables/jointBias.f32",
+                  "sha256": "fb7d16d11d60dc9962c6c08c226946d5b7a927340740f5914fca43791ada41c9",
+                  "size": 32792
+                },
+                {
+                  "path": "tables/jointWeight.f32",
+                  "sha256": "19641423cab8e7ad2c1dbe0e8d1efb23a763d430cd39e5f3f969b9516b0ed0a9",
+                  "size": 20986880
+                },
+                {
+                  "path": "tables/lstm0Bias.f32",
+                  "sha256": "6a01f0610d0ceaac9301f34bae6d3f6ea032b06c72f5856fc5f12722f7895597",
+                  "size": 10240
+                },
+                {
+                  "path": "tables/lstm0Weight.f32",
+                  "sha256": "5ec8c018a9a0220565a1abdee5d70a0e69ab4b1f99b3ce10a6908c7ce99d8deb",
+                  "size": 13107200
+                },
+                {
+                  "path": "tables/lstm1Bias.f32",
+                  "sha256": "3abd8ea1c8e9e4655e20e316c8a013664948bc1e43c9c0ce3bc657ef9f86dc5c",
+                  "size": 10240
+                },
+                {
+                  "path": "tables/lstm1Weight.f32",
+                  "sha256": "98ccadc3e5cc0aaadf0a88be6b6d1685c5459af68c36c05dbd22df28b144dabf",
+                  "size": 13107200
+                },
+                {
+                  "path": "vocabulary.json",
+                  "sha256": "ecf5624297a4aae7469487a081dab65d26de096aa7ee02272d6bcaa1c6e2859a",
+                  "size": 78723
+                }
+              ],
+              "repo": "aether-models/aether-kit-parakeet-tdt-0.6b-v3",
+              "revision": "924923f0e07d6953a893288abba80c1f9a8dd291",
+              "subtree": ""
+            }
+          },
+          "driver": "tdt-transcriber@1"
+        },
         "macos": {
           "assets": {
             "main": {
