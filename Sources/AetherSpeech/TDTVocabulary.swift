@@ -1,5 +1,5 @@
 public import AetherCore
-import Foundation
+public import Foundation
 
 /// A `tdt-transcriber@1` bundle's vocabulary (MANIFEST.md §5.11): SentencePiece pieces by token id, the special ids,
 /// and the word-boundary mark. Turns tokens into text as the exporter's reference does

@@ -1,4 +1,4 @@
-public import AetherCore
+import AetherCore
 import Accelerate
 import Foundation
 
