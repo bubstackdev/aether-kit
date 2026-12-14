@@ -273,9 +273,13 @@ public actor Transcriber {
         let encoded: [Float] = try await pipeline.perform(job: request.job, profile: "mel<=\(bucket)") { residency in
             let graph = try await residency.graph(encoderKey(bucket))
             let arena = TensorArena()
-            let input = try graph.makeBuffer(for: c.features, role: .input, dimensions: [bucket], in: arena)
+            // A static bucket function has no dynamic axis; a dynamic graph takes the bucket on its frame axis.
+            let dynamic = graph.signature.input(c.features)?.isDynamic ?? false
+            let input = try graph.makeBuffer(for: c.features, role: .input, dimensions: dynamic ? [bucket] : [], in: arena)
             let length = try graph.makeBuffer(for: c.length, role: .input, dimensions: [], in: arena)
-            let output = try graph.makeBuffer(for: c.encoded, role: .output, dimensions: [bucket / tdt.subsampling], in: arena)
+            let outputDynamic = graph.signature.output(c.encoded)?.isDynamic ?? false
+            let output = try graph.makeBuffer(
+                for: c.encoded, role: .output, dimensions: outputDynamic ? [bucket / tdt.subsampling] : [], in: arena)
             guard input.shape == [1, bucket, mels], output.shape.count == 3, output.shape[2] == hidden,
                   output.shape[1] >= encoderFrames else {
                 throw AetherError.manifestMismatch(
