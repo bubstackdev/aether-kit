@@ -96,6 +96,25 @@ public struct Manifest: Sendable, Hashable, Codable {
         self.provenance = provenance
         self.license = license
     }
+
+    /// The 0.1.0 initializer, before `tdt` (kept so the frozen API's symbol stays; new code gets the one above).
+    @_disfavoredOverload
+    public init(
+        schema: Int = Manifest.currentSchema, id: String, task: String, driver: DriverID, variant: Variant,
+        assets: [String: Asset], graphs: [String: Graph], tables: [String: Table]? = nil,
+        tokenizer: Tokenizer? = nil, preprocess: Preprocess? = nil, image: ImageBlock? = nil,
+        decision: Decision? = nil, postprocess: Postprocess? = nil, labels: Labels? = nil,
+        generation: Generation? = nil, calibration: Calibration? = nil, precision: [String: JSONValue]? = nil,
+        provenance: Provenance? = nil, license: String? = nil, schedule: Schedule? = nil, latent: Latent? = nil,
+        flux2: Flux2? = nil, krea2: Krea2? = nil, kokoro: Kokoro? = nil, h3: H3? = nil
+    ) {
+        self.init(
+            schema: schema, id: id, task: task, driver: driver, variant: variant, assets: assets, graphs: graphs,
+            tables: tables, tokenizer: tokenizer, preprocess: preprocess, image: image, decision: decision,
+            postprocess: postprocess, labels: labels, generation: generation, calibration: calibration,
+            precision: precision, provenance: provenance, license: license, schedule: schedule, latent: latent,
+            flux2: flux2, krea2: krea2, kokoro: kokoro, h3: h3, tdt: nil)
+    }
 }
 
 // MARK: - Coding
