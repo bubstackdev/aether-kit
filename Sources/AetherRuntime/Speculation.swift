@@ -13,8 +13,14 @@
 public actor DraftModel {
     public nonisolated let engine: any LanguageEngine
     /// The tokens the draft engine holds (its position, when `valid`).
-    private var mirror: [Int32] = []
+    var mirror: [Int32] = []
     private var valid = true
+
+    /// Forgets the state after a failure: the next call starts the draft over.
+    func invalidate() {
+        valid = false
+        mirror = []
+    }
 
     public init(engine: any LanguageEngine) throws(AetherError) {
         guard !engine.hasRecurrentState else {
@@ -35,7 +41,7 @@ public actor DraftModel {
     }
 
     /// Rewinds to the common prefix of the mirror and `context.prefix(fed)`, then feeds the rest of that prefix.
-    private func sync(to context: [Int32], fed: Int) async throws(AetherError) {
+    func sync(to context: [Int32], fed: Int) async throws(AetherError) {
         do throws(AetherError) {
             let position = await engine.position
             var keep = valid && position == mirror.count ? Self.commonPrefix(mirror, context, limit: fed) : 0

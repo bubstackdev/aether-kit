@@ -32388,6 +32388,105 @@
       "name": "unownedExecutor",
       "printedName": "unownedExecutor",
       "usr": "s:13AetherRuntime10DraftModelC15unownedExecutorScevp"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Int32",
+            "printedName": "Swift.Int32",
+            "usr": "s:s5Int32V"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Array",
+          "printedName": "[Swift.Int32]",
+          "usr": "s:Sa"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "TokenDistribution",
+            "printedName": "AetherRuntime.TokenDistribution",
+            "usr": "s:13AetherRuntime17TokenDistributionV"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Array",
+          "printedName": "[AetherRuntime.TokenDistribution]",
+          "usr": "s:Sa"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "SeededRandom",
+          "printedName": "AetherRuntime.SeededRandom",
+          "usr": "s:13AetherRuntime12SeededRandomV"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Tuple",
+        "printedName": "(tokens: [Swift.Int32], distributions: [AetherRuntime.TokenDistribution], rng: AetherRuntime.SeededRandom)"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int32",
+          "printedName": "Swift.Int32",
+          "usr": "s:s5Int32V"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[Swift.Int32]",
+        "usr": "s:Sa"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "SamplingParameters",
+        "printedName": "AetherRuntime.SamplingParameters",
+        "usr": "s:13AetherRuntime18SamplingParametersV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "TokenConstraint",
+        "printedName": "AetherRuntime.TokenConstraint",
+        "usr": "s:13AetherRuntime15TokenConstraintO"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "SeededRandom",
+        "printedName": "AetherRuntime.SeededRandom",
+        "usr": "s:13AetherRuntime12SeededRandomV"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "isFromExtension": true,
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime10DraftModelC6sample5after5count10parameters10constraint5width3rngSays5Int32VG6tokens_SayAA17TokenDistributionVG13distributionsAA12SeededRandomVAJtAM_SiAA18SamplingParametersVAA0N10ConstraintOSiATtYa0A4Core0A5ErrorOYKF",
+      "moduleName": "AetherRuntime",
+      "name": "sample",
+      "printedName": "sample(after:count:parameters:constraint:width:rng:)",
+      "throwing": true,
+      "usr": "s:13AetherRuntime10DraftModelC6sample5after5count10parameters10constraint5width3rngSays5Int32VG6tokens_SayAA17TokenDistributionVG13distributionsAA12SeededRandomVAJtAM_SiAA18SamplingParametersVAA0N10ConstraintOSiATtYa0A4Core0A5ErrorOYKF"
      }
     ],
     "conformances": [
@@ -33357,6 +33456,877 @@
     "name": "SpeculativeGreedyDecoder",
     "printedName": "SpeculativeGreedyDecoder",
     "usr": "s:13AetherRuntime24SpeculativeGreedyDecoderV"
+   },
+   {
+    "children": [
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Double",
+            "printedName": "Swift.Double",
+            "usr": "s:Sd"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Array",
+          "printedName": "[Swift.Double]",
+          "usr": "s:Sa"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime17TokenDistributionV13probabilitiesSaySdGvg",
+        "moduleName": "AetherRuntime",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:13AetherRuntime17TokenDistributionV13probabilitiesSaySdGvg"
+       },
+       {
+        "accessorKind": "set",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Void",
+          "printedName": "()"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Double",
+            "printedName": "Swift.Double",
+            "usr": "s:Sd"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Array",
+          "printedName": "[Swift.Double]",
+          "usr": "s:Sa"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime17TokenDistributionV13probabilitiesSaySdGvs",
+        "moduleName": "AetherRuntime",
+        "name": "Set",
+        "printedName": "Set()",
+        "usr": "s:13AetherRuntime17TokenDistributionV13probabilitiesSaySdGvs"
+       }
+      ],
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Double",
+          "printedName": "Swift.Double",
+          "usr": "s:Sd"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[Swift.Double]",
+        "usr": "s:Sa"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "kind": "Var",
+      "mangledName": "$s13AetherRuntime17TokenDistributionV13probabilitiesSaySdGvp",
+      "moduleName": "AetherRuntime",
+      "name": "probabilities",
+      "printedName": "probabilities",
+      "usr": "s:13AetherRuntime17TokenDistributionV13probabilitiesSaySdGvp"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "TokenDistribution",
+        "printedName": "AetherRuntime.TokenDistribution",
+        "usr": "s:13AetherRuntime17TokenDistributionV"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Double",
+          "printedName": "Swift.Double",
+          "usr": "s:Sd"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[Swift.Double]",
+        "usr": "s:Sa"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Designated",
+      "kind": "Constructor",
+      "mangledName": "$s13AetherRuntime17TokenDistributionV13probabilitiesACSaySdG_tcfc",
+      "moduleName": "AetherRuntime",
+      "name": "init",
+      "printedName": "init(probabilities:)",
+      "usr": "s:13AetherRuntime17TokenDistributionV13probabilitiesACSaySdG_tcfc"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "TokenDistribution",
+        "printedName": "AetherRuntime.TokenDistribution",
+        "usr": "s:13AetherRuntime17TokenDistributionV"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Float",
+          "printedName": "Swift.Float",
+          "usr": "s:Sf"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "ArraySlice",
+        "printedName": "Swift.ArraySlice<Swift.Float>",
+        "usr": "s:s10ArraySliceV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "SamplingParameters",
+        "printedName": "AetherRuntime.SamplingParameters",
+        "usr": "s:13AetherRuntime18SamplingParametersV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "TokenConstraint",
+        "printedName": "AetherRuntime.TokenConstraint",
+        "usr": "s:13AetherRuntime15TokenConstraintO"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Designated",
+      "kind": "Constructor",
+      "mangledName": "$s13AetherRuntime17TokenDistributionV3row10parameters10constraint5widthACs10ArraySliceVySfG_AA18SamplingParametersVAA0C10ConstraintOSit0A4Core0A5ErrorOYKcfc",
+      "moduleName": "AetherRuntime",
+      "name": "init",
+      "printedName": "init(row:parameters:constraint:width:)",
+      "throwing": true,
+      "usr": "s:13AetherRuntime17TokenDistributionV3row10parameters10constraint5widthACs10ArraySliceVySfG_AA18SamplingParametersVAA0C10ConstraintOSit0A4Core0A5ErrorOYKcfc"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Double",
+        "printedName": "Swift.Double",
+        "usr": "s:Sd"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Int32",
+        "printedName": "Swift.Int32",
+        "usr": "s:s5Int32V"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime17TokenDistributionV11probabilityySds5Int32VF",
+      "moduleName": "AetherRuntime",
+      "name": "probability",
+      "printedName": "probability(_:)",
+      "usr": "s:13AetherRuntime17TokenDistributionV11probabilityySds5Int32VF"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int32",
+        "printedName": "Swift.Int32",
+        "usr": "s:s5Int32V"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Double",
+        "printedName": "Swift.Double",
+        "usr": "s:Sd"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime17TokenDistributionV4drawys5Int32VSdF",
+      "moduleName": "AetherRuntime",
+      "name": "draw",
+      "printedName": "draw(_:)",
+      "usr": "s:13AetherRuntime17TokenDistributionV4drawys5Int32VSdF"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Bool",
+          "printedName": "Swift.Bool",
+          "usr": "s:Sb"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "Int32",
+          "printedName": "Swift.Int32",
+          "usr": "s:s5Int32V"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Tuple",
+        "printedName": "(accepted: Swift.Bool, token: Swift.Int32)"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Int32",
+        "printedName": "Swift.Int32",
+        "usr": "s:s5Int32V"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "TokenDistribution",
+        "printedName": "AetherRuntime.TokenDistribution",
+        "usr": "s:13AetherRuntime17TokenDistributionV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "TokenDistribution",
+        "printedName": "AetherRuntime.TokenDistribution",
+        "usr": "s:13AetherRuntime17TokenDistributionV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "SeededRandom",
+        "paramValueOwnership": "InOut",
+        "printedName": "AetherRuntime.SeededRandom",
+        "usr": "s:13AetherRuntime12SeededRandomV"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime17TokenDistributionV6verify_6target5draft3rngSb8accepted_s5Int32V5tokentAJ_A2cA12SeededRandomVztFZ",
+      "moduleName": "AetherRuntime",
+      "name": "verify",
+      "printedName": "verify(_:target:draft:rng:)",
+      "static": true,
+      "usr": "s:13AetherRuntime17TokenDistributionV6verify_6target5draft3rngSb8accepted_s5Int32V5tokentAJ_A2cA12SeededRandomVztFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Bool",
+        "printedName": "Swift.Bool",
+        "usr": "s:Sb"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "TokenDistribution",
+        "printedName": "AetherRuntime.TokenDistribution",
+        "usr": "s:13AetherRuntime17TokenDistributionV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "TokenDistribution",
+        "printedName": "AetherRuntime.TokenDistribution",
+        "usr": "s:13AetherRuntime17TokenDistributionV"
+       }
+      ],
+      "declAttributes": [
+       "Implements"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "implicit": true,
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime17TokenDistributionV23__derived_struct_equalsySbAC_ACtFZ",
+      "moduleName": "AetherRuntime",
+      "name": "__derived_struct_equals",
+      "printedName": "__derived_struct_equals(_:_:)",
+      "static": true,
+      "usr": "s:13AetherRuntime17TokenDistributionV23__derived_struct_equalsySbAC_ACtFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Void",
+        "printedName": "()"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Hasher",
+        "paramValueOwnership": "InOut",
+        "printedName": "Swift.Hasher",
+        "usr": "s:s6HasherV"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "implicit": true,
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime17TokenDistributionV4hash4intoys6HasherVz_tF",
+      "moduleName": "AetherRuntime",
+      "name": "hash",
+      "printedName": "hash(into:)",
+      "usr": "s:13AetherRuntime17TokenDistributionV4hash4intoys6HasherVz_tF"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime17TokenDistributionV9hashValueSivg",
+        "moduleName": "AetherRuntime",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:13AetherRuntime17TokenDistributionV9hashValueSivg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declKind": "Var",
+      "implicit": true,
+      "kind": "Var",
+      "mangledName": "$s13AetherRuntime17TokenDistributionV9hashValueSivp",
+      "moduleName": "AetherRuntime",
+      "name": "hashValue",
+      "printedName": "hashValue",
+      "usr": "s:13AetherRuntime17TokenDistributionV9hashValueSivp"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sSQ",
+      "name": "Equatable",
+      "printedName": "Equatable",
+      "usr": "s:SQ"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sSH",
+      "name": "Hashable",
+      "printedName": "Hashable",
+      "usr": "s:SH"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Struct",
+    "kind": "TypeDecl",
+    "mangledName": "$s13AetherRuntime17TokenDistributionV",
+    "moduleName": "AetherRuntime",
+    "name": "TokenDistribution",
+    "printedName": "TokenDistribution",
+    "usr": "s:13AetherRuntime17TokenDistributionV"
+   },
+   {
+    "children": [
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "LanguageEngine",
+          "printedName": "any AetherRuntime.LanguageEngine",
+          "usr": "s:13AetherRuntime14LanguageEngineP"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime18SpeculativeSamplerV6targetAA14LanguageEngine_pvg",
+        "moduleName": "AetherRuntime",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:13AetherRuntime18SpeculativeSamplerV6targetAA14LanguageEngine_pvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "LanguageEngine",
+        "printedName": "any AetherRuntime.LanguageEngine",
+        "usr": "s:13AetherRuntime14LanguageEngineP"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s13AetherRuntime18SpeculativeSamplerV6targetAA14LanguageEngine_pvp",
+      "moduleName": "AetherRuntime",
+      "name": "target",
+      "printedName": "target",
+      "usr": "s:13AetherRuntime18SpeculativeSamplerV6targetAA14LanguageEngine_pvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "DraftModel",
+          "printedName": "AetherRuntime.DraftModel",
+          "usr": "s:13AetherRuntime10DraftModelC"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime18SpeculativeSamplerV5draftAA10DraftModelCvg",
+        "moduleName": "AetherRuntime",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:13AetherRuntime18SpeculativeSamplerV5draftAA10DraftModelCvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "DraftModel",
+        "printedName": "AetherRuntime.DraftModel",
+        "usr": "s:13AetherRuntime10DraftModelC"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s13AetherRuntime18SpeculativeSamplerV5draftAA10DraftModelCvp",
+      "moduleName": "AetherRuntime",
+      "name": "draft",
+      "printedName": "draft",
+      "usr": "s:13AetherRuntime18SpeculativeSamplerV5draftAA10DraftModelCvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime18SpeculativeSamplerV11draftTokensSivg",
+        "moduleName": "AetherRuntime",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:13AetherRuntime18SpeculativeSamplerV11draftTokensSivg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s13AetherRuntime18SpeculativeSamplerV11draftTokensSivp",
+      "moduleName": "AetherRuntime",
+      "name": "draftTokens",
+      "printedName": "draftTokens",
+      "usr": "s:13AetherRuntime18SpeculativeSamplerV11draftTokensSivp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "SamplingParameters",
+          "printedName": "AetherRuntime.SamplingParameters",
+          "usr": "s:13AetherRuntime18SamplingParametersV"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime18SpeculativeSamplerV10parametersAA18SamplingParametersVvg",
+        "moduleName": "AetherRuntime",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:13AetherRuntime18SpeculativeSamplerV10parametersAA18SamplingParametersVvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "SamplingParameters",
+        "printedName": "AetherRuntime.SamplingParameters",
+        "usr": "s:13AetherRuntime18SamplingParametersV"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s13AetherRuntime18SpeculativeSamplerV10parametersAA18SamplingParametersVvp",
+      "moduleName": "AetherRuntime",
+      "name": "parameters",
+      "printedName": "parameters",
+      "usr": "s:13AetherRuntime18SpeculativeSamplerV10parametersAA18SamplingParametersVvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "TokenConstraint",
+          "printedName": "AetherRuntime.TokenConstraint",
+          "usr": "s:13AetherRuntime15TokenConstraintO"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime18SpeculativeSamplerV10constraintAA15TokenConstraintOvg",
+        "moduleName": "AetherRuntime",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:13AetherRuntime18SpeculativeSamplerV10constraintAA15TokenConstraintOvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "TokenConstraint",
+        "printedName": "AetherRuntime.TokenConstraint",
+        "usr": "s:13AetherRuntime15TokenConstraintO"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s13AetherRuntime18SpeculativeSamplerV10constraintAA15TokenConstraintOvp",
+      "moduleName": "AetherRuntime",
+      "name": "constraint",
+      "printedName": "constraint",
+      "usr": "s:13AetherRuntime18SpeculativeSamplerV10constraintAA15TokenConstraintOvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "SpeculationSummary",
+          "printedName": "AetherRuntime.SpeculationSummary",
+          "usr": "s:13AetherRuntime18SpeculationSummaryV"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime18SpeculativeSamplerV7summaryAA18SpeculationSummaryVvg",
+        "moduleName": "AetherRuntime",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:13AetherRuntime18SpeculativeSamplerV7summaryAA18SpeculationSummaryVvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "SpeculationSummary",
+        "printedName": "AetherRuntime.SpeculationSummary",
+        "usr": "s:13AetherRuntime18SpeculationSummaryV"
+       }
+      ],
+      "declAttributes": [
+       "HasInitialValue",
+       "SetterAccess",
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "kind": "Var",
+      "mangledName": "$s13AetherRuntime18SpeculativeSamplerV7summaryAA18SpeculationSummaryVvp",
+      "moduleName": "AetherRuntime",
+      "name": "summary",
+      "printedName": "summary",
+      "usr": "s:13AetherRuntime18SpeculativeSamplerV7summaryAA18SpeculationSummaryVvp"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "SpeculativeSampler",
+        "printedName": "AetherRuntime.SpeculativeSampler",
+        "usr": "s:13AetherRuntime18SpeculativeSamplerV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "LanguageEngine",
+        "printedName": "any AetherRuntime.LanguageEngine",
+        "usr": "s:13AetherRuntime14LanguageEngineP"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "DraftModel",
+        "printedName": "AetherRuntime.DraftModel",
+        "usr": "s:13AetherRuntime10DraftModelC"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "SamplingParameters",
+        "printedName": "AetherRuntime.SamplingParameters",
+        "usr": "s:13AetherRuntime18SamplingParametersV"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "TokenConstraint",
+        "printedName": "AetherRuntime.TokenConstraint",
+        "usr": "s:13AetherRuntime15TokenConstraintO"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int32",
+          "printedName": "Swift.Int32",
+          "usr": "s:s5Int32V"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[Swift.Int32]",
+        "usr": "s:Sa"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Int32",
+        "printedName": "Swift.Int32",
+        "usr": "s:s5Int32V"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Designated",
+      "kind": "Constructor",
+      "mangledName": "$s13AetherRuntime18SpeculativeSamplerV6target5draft0F6Tokens10parameters10constraint7context5first5limitAcA14LanguageEngine_p_AA10DraftModelCSiAA18SamplingParametersVAA15TokenConstraintOSays5Int32VGATSit0A4Core0A5ErrorOYKcfc",
+      "moduleName": "AetherRuntime",
+      "name": "init",
+      "printedName": "init(target:draft:draftTokens:parameters:constraint:context:first:limit:)",
+      "throwing": true,
+      "usr": "s:13AetherRuntime18SpeculativeSamplerV6target5draft0F6Tokens10parameters10constraint7context5first5limitAcA14LanguageEngine_p_AA10DraftModelCSiAA18SamplingParametersVAA15TokenConstraintOSays5Int32VGATSit0A4Core0A5ErrorOYKcfc"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int32",
+          "printedName": "Swift.Int32",
+          "usr": "s:s5Int32V"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "Swift.Int32?",
+        "usr": "s:Sq"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "Mutating",
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime18SpeculativeSamplerV4nexts5Int32VSgyYa0A4Core0A5ErrorOYKF",
+      "moduleName": "AetherRuntime",
+      "name": "next",
+      "printedName": "next()",
+      "throwing": true,
+      "usr": "s:13AetherRuntime18SpeculativeSamplerV4nexts5Int32VSgyYa0A4Core0A5ErrorOYKF"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated",
+       "DiscardableResult"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "Mutating",
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime18SpeculativeSamplerV3endSiyYa0A4Core0A5ErrorOYKF",
+      "moduleName": "AetherRuntime",
+      "name": "end",
+      "printedName": "end()",
+      "throwing": true,
+      "usr": "s:13AetherRuntime18SpeculativeSamplerV3endSiyYa0A4Core0A5ErrorOYKF"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     }
+    ],
+    "declKind": "Struct",
+    "kind": "TypeDecl",
+    "mangledName": "$s13AetherRuntime18SpeculativeSamplerV",
+    "moduleName": "AetherRuntime",
+    "name": "SpeculativeSampler",
+    "printedName": "SpeculativeSampler",
+    "usr": "s:13AetherRuntime18SpeculativeSamplerV"
    },
    {
     "children": [
