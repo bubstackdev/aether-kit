@@ -5,7 +5,7 @@ What 0.1.0 qualifies on a physical iPhone, against the same CPU references and b
 
 ```bash
 ASC_KEY_ID=… ASC_ISSUER_ID=… DEVELOPMENT_TEAM=… Tools/DeviceGate/run-on-device.sh <udid>   # build Release, sign, install, copy bundles + references, run, pull results
-GATES=m4 ASC_KEY_ID=… … Tools/DeviceGate/run-on-device.sh <udid> [result-name]           # one family only (sd-turbo, kokoro, m4)
+GATES=m4 ASC_KEY_ID=… … Tools/DeviceGate/run-on-device.sh <udid> [result-name]           # one family only (sd-turbo, kokoro, m4; opt-in spec, parakeet)
 ```
 
 The device must be unlocked and reachable (cable, or the same network with Developer Mode on): `devicectl` refuses to
