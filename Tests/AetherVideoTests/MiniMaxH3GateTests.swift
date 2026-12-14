@@ -6,7 +6,8 @@ import Testing
 @_spi(Testing) @testable import AetherVideo
 
 /// The MiniMax H3 gates (DESIGN.md §12), on the real export (`aether/forge-outputs/minimax-h3`, or AETHER_H3_EXPORT;
-/// not publicly hosted: see docs/INTEGRATION.md for the license). Off by default; run with
+/// not publicly hosted: see docs/INTEGRATION.md for the license). The bundle is the export's `bundle/`, else the
+/// converted copy in the Hugging Face cache (``bundle``); the references and outputs stay beside the export. Off by default; run with
 /// `AETHER_GATES=1 swift test --no-parallel --filter MiniMaxH3GateTests`. What each gates:
 ///
 /// - **Host recipe against an independent one:** the driver's first steps against `Forge/h3/reference_steps_h3.py`,
@@ -36,6 +37,18 @@ struct MiniMaxH3GateTests {
         }
         return URL(filePath: "forge-outputs/minimax-h3")
     }()
+
+    /// The bundle: AETHER_H3_BUNDLE, else the export's own `bundle/` when it has one, else the converted copy in the
+    /// Hugging Face cache, `$HF_HOME/atelier-converted/minimax-h3` (HF_HOME defaulting to `~/.cache/huggingface`).
+    static var bundle: URL {
+        let environment = ProcessInfo.processInfo.environment
+        if let path = environment["AETHER_H3_BUNDLE"] { return URL(filePath: path) }
+        let local = export.appending(path: "bundle")
+        if FileManager.default.fileExists(atPath: local.path) { return local }
+        let cache = environment["HF_HOME"].map { URL(filePath: $0) }
+            ?? FileManager.default.homeDirectoryForCurrentUser.appending(path: ".cache/huggingface")
+        return cache.appending(path: "atelier-converted/minimax-h3")
+    }
     static let mac = Device(platform: .macOS, architecture: Device.current.architecture)
     static let limit = 0.02
     static let barBytes: Int64 = 18 << 30, marginBytes: Int64 = 256 << 20
@@ -50,7 +63,7 @@ struct MiniMaxH3GateTests {
     static func pipeline(
         ledger: FootprintLedger = FootprintLedger(), policy: VideoAdmissionPolicy = .measuredOnly
     ) async throws -> MiniMaxH3Pipeline {
-        let url = export.appending(path: "bundle")
+        let url = bundle
         let manifest = try Manifest.load(fromBundle: url)
         return try await MiniMaxH3Pipeline(bundle: try InstalledBundle.local(url: url), manifest: manifest,
                                            device: mac, options: .init(ledger: ledger), admissionPolicy: policy)
@@ -73,7 +86,7 @@ struct MiniMaxH3GateTests {
     /// The seeded footprints (``MiniMaxH3Pipeline/qualifiedFootprints``) are scoped to the export they were measured
     /// on; this is it. A new export fails here until it is measured and the digest updated.
     @Test func theQualifiedFootprintsNameThisExport() throws {
-        let manifest = try Manifest.load(fromBundle: Self.export.appending(path: "bundle"))
+        let manifest = try Manifest.load(fromBundle: Self.bundle)
         print("gate: h3 export digest \(manifest.contentDigest)")
         #expect(manifest.contentDigest == MiniMaxH3Pipeline.qualifiedExportDigest)
     }
