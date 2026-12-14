@@ -192,7 +192,7 @@ def sample_manifest(platform_name: str) -> dict:
     files.update({name: {"bytes": 1, "sha256": "0" * 64} for name in ("LICENSE", "NOTICE", "README.md",
                                                                        "vocabulary.json")})
     report = {"scriptSHA256": {"export_parakeet.py": "0" * 64}, "forgeLockSHA256": "0" * 64}
-    return manifest(files, SAMPLE_SHAPES, SAMPLE_CONFIG, report, platform_name, "float16")
+    return manifest(files, SAMPLE_SHAPES, SAMPLE_CONFIG, report, platform_name, "float16", static=True)
 
 
 def license_text() -> str:
