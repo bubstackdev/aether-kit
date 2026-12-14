@@ -552,6 +552,17 @@ phonemes into 24 kHz float32 PCM (`GeneratedAudio`):
 - **Measured (gate, M5 Max, 5 cases):** frames exact; rel. L2 0.0076–0.032 against upstream on the CPU; held
   3.0 GiB, peak 3.2 GiB with buckets up to 1024 specialized.
 
+**Speech recognition (#229, in progress; first model Parakeet TDT 0.6B v3).** The shared input half lives in
+AetherRuntime beside `ImageInput`, so any module that takes audio uses it:
+
+- `AudioInput`: samples, a `GeneratedAudio` or a file (`AVAudioFile`), checked against `maximumDuration` (an hour by
+  default) before decoding; `monoSamples(sampleRate:)` averages the channels and resamples.
+- `AudioResampler`: SciPy's `resample_poly` (Kaiser β 5 `firwin`, polyphase, in Double), the one filter the kit checks.
+- `LogMelSpectrogram`: the `preprocess.audio` recipe (MANIFEST.md §2.5), one pipeline that covers NeMo/Parakeet and
+  Whisper; the DFT is two `vDSP_mmul`s against a cached basis, so any `nFFT` works (Whisper's 400 is not a vDSP size).
+- Known answers from Transformers' `ParakeetFeatureExtractor` and `WhisperFeatureExtractor`, librosa and SciPy
+  (`Forge/audio/fixtures_preprocess.py`).
+
 ### 6.8 AetherVideo (G4)
 
 **`minimax-h3@1`** (MiniMax H3: FL2VA weights with the Turbo 8-step LoRA, MANIFEST.md §5.10). `MiniMaxH3Pipeline` (an

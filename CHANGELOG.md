@@ -4,6 +4,11 @@
 
 ### Added
 
+- **Audio input for speech recognition (#229, part 1).** `AudioInput` (samples, `GeneratedAudio` or an audio file,
+  mixed down to mono), `AudioResampler` (SciPy's `resample_poly` filter) and `LogMelSpectrogram`, which reads a
+  manifest's `preprocess.audio` block and reproduces Parakeet's (NeMo) and Whisper's feature extractors, checked
+  against Transformers, librosa and SciPy by `Forge/audio/fixtures_preprocess.py`. API-additive. The Parakeet TDT
+  driver follows.
 - **`aether mcp`: the models as MCP tools.** `list_models`, `chat`, `generate_image` (PNG), `speak` (WAV) and `embed`
   over stdio JSON-RPC, validated by the same code as the HTTP endpoints, with tool failures returned as `isError`
   results and `notifications/cancelled` support. See [docs/SERVER.md](docs/SERVER.md#mcp-server-aether-mcp). (#227)

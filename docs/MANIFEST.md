@@ -289,8 +289,20 @@ block-major C,T,py,px; lfm channel-last row-major); fp16 graph fed from fp32 hos
 rounding (yolox-s); `torchBilinear` (rf-detr-nano, rf-detr-seg-nano).
 Postprocess-side resampling such as resize-back goes in `postprocess`.
 
-`audio` (O): `{sampleRate: 16000, nFFT: 512, hop: 160, nMels: 128, melScale: slaney, filterbank: {table}, normalize:
-perRow, clipBuckets}` (d1-omni).
+`audio` (O): the log-mel recipe, read by `LogMelSpectrogram.Configuration` (AetherRuntime) for the speech-recognition
+drivers. Required: `nFFT`, `hop`, `nMels`. Optional, with defaults: `sampleRate` (16000; other input is resampled
+with SciPy's `resample_poly` filter), `windowLength` (`nFFT`), `periodic` (true: `torch.hann_window`'s default; false:
+symmetric), `center` (true), `padMode` (`reflect` | `constant`), `preemphasis` (none), `fMin` (0), `fMax`
+(`sampleRate / 2`), `melScale` (`slaney` | `htk`), `melNorm` (`slaney` | `none`), `power` (2; 1 for magnitude), `log`
+(`ln` | `log10`), `logGuard` (`add`: log(x + ε) | `clamp`: log(max(x, ε))), `logEpsilon` (2^-24), `dropLastFrame`
+(false), `dynamicRange` (none; Whisper's 8 clamps to `max − 8`), `offset` (0) and `scale` (1) as `(x + offset) ·
+scale`, `normalize` (`none` | `perFeature`: zero mean, unbiased unit deviation + `normalizeEpsilon` 1e-5, over the
+valid frames), `validFrames` (`all` | `samplesOverHop`, NeMo's length; later frames are zeroed). Unknown keys are
+ignored. Parakeet (NeMo): `{nFFT: 512, windowLength: 400, hop: 160, periodic: false, padMode: constant, preemphasis:
+0.97, nMels: 128, normalize: perFeature, validFrames: samplesOverHop}`. Whisper: `{nFFT: 400, hop: 160, nMels: 80,
+log: log10, logGuard: clamp, logEpsilon: 1e-10, dropLastFrame: true, dynamicRange: 8, offset: 4, scale: 0.25}`. Checked
+against Transformers' extractors by `Forge/audio/fixtures_preprocess.py`. d1-omni's draft block (`filterbank: {table},
+normalize: perRow, clipBuckets`) predates it; a bundle's filterbank table replaces the computed one.
 
 ### 2.6 `image` (VLM and vision-decision)
 
