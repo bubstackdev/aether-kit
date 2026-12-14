@@ -102,7 +102,7 @@ struct TranscriberGateTests {
 
     /// Long-form: every clip in order as one recording (about 2.6 minutes, five overlapping windows), with `gap` seconds
     /// of silence between clips, against the clips' reference transcripts joined in order. Bar: WER at most upstream's
-    /// per-clip WER + 0.01. Prints each difference from upstream's own per-clip text, with the window edges and clip
+    /// per-clip WER (same normalizer) + 0.01. Prints each difference from upstream's own per-clip text, with the window edges and clip
     /// joins, so a loss at a window edge or a join shows.
     @Test(arguments: [0.5, 0.0]) func longFormKeepsTheShortFormAccuracy(gap: Double) async throws {
         let index = try JSONDecoder().decode(Index.self, from: Data(contentsOf: Self.referenceURL.appending(path: "references.json")))
@@ -127,14 +127,18 @@ struct TranscriberGateTests {
         let (errors, words) = Self.wordErrors(reference.joined(separator: " "), transcript.text)
         let wer = Double(errors) / Double(max(words, 1))
         let (fromUpstream, _) = Self.wordErrors(upstream.joined(separator: " "), transcript.text)
+        // Upstream's per-clip WER under this normalizer (which reads "Mr." as "mister": with a whole recording as
+        // context the model writes the abbreviation where it spells the word out for a lone clip).
+        let (upstreamErrors, _) = Self.wordErrors(reference.joined(separator: " "), upstream.joined(separator: " "))
+        let upstreamWER = Double(upstreamErrors) / Double(max(words, 1))
         print("gate: parakeet long-form (gap \(gap) s) \(String(format: "%.1f", transcript.duration)) s in "
-              + "\(transcript.segments.count) windows: WER \(wer) (upstream per clip \(index.wer)), "
+              + "\(transcript.segments.count) windows: WER \(wer) (upstream per clip \(upstreamWER)), "
               + "\(fromUpstream) words differ from upstream's per-clip text, \(elapsed)")
         print("gate:   window edges \(transcript.segments.map { String(format: "%.2f", $0.end) }.dropLast()); "
               + "clip joins \(joins.map { String(format: "%.2f", $0) })")
         for line in Self.differences(upstream.joined(separator: " "), transcript) { print("gate:   \(line)") }
         #expect(transcript.segments.count >= 2)
-        #expect(wer <= index.wer + 0.01)
+        #expect(wer <= upstreamWER + 0.01)
         // Times are increasing and inside the audio.
         let starts = transcript.words.map(\.start)
         #expect(zip(starts, starts.dropFirst()).allSatisfy { $0 <= $1 } && (starts.last ?? 0) <= transcript.duration)
@@ -179,10 +183,12 @@ struct TranscriberGateTests {
         return out.reversed()
     }
 
-    /// For WER: lower case, letters, digits and apostrophes only (`parakeet_graphs.normalize_words`).
+    /// For WER: lower case, letters, digits and apostrophes only (`parakeet_graphs.normalize_words`), with the titles
+    /// LibriSpeech spells out read as words ("Mr." is "mister"; Whisper's English normalizer does the same).
     static func normalizedWords(_ text: String) -> [String] {
         let kept = String(text.lowercased().map { $0.isLetter || $0.isNumber || $0 == "'" ? $0 : " " })
-        return kept.split(separator: " ").map(String.init)
+        let titles = ["mr": "mister", "mrs": "missus", "dr": "doctor", "st": "saint"]
+        return kept.split(separator: " ").map { titles[String($0)] ?? String($0) }
     }
 
     /// (edit distance in words, reference words).
