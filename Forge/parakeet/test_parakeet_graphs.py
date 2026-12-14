@@ -57,9 +57,10 @@ def tiny_model():
             if isinstance(module, torch.nn.BatchNorm1d):
                 module.running_mean.normal_(0, 0.1)
                 module.running_var.uniform_(0.5, 1.5)
-        # Mostly duration 1, some blanks: a decode that walks the frames, as a trained model does.
+        # Mostly duration 1 and a token on most frames: a decode that walks the frames and emits, as a trained model
+        # does on speech (random weights alone leave blank winning everywhere).
         model.joint.head.bias[VOCAB:] = torch.tensor([-4.0, 3.0, 0.0, -1.0, -2.0])
-        model.joint.head.bias[BLANK] += 1.0
+        model.joint.head.bias[:BLANK] += 2.0
     model.generation_config.decoder_start_token_id = BLANK
     model.generation_config.eos_token_id = None
     model.generation_config.pad_token_id = 2
