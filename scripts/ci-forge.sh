@@ -8,6 +8,7 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 
 for test in \
   Forge/krea2/test_export_krea2.py \
+  Forge/parakeet/test_parakeet_graphs.py \
   Forge/qwen3_5/test_qwen3_5_graphs.py \
   Forge/qwen3vl/test_qwen3vl_graphs.py; do
   printf '\n==> %s\n' "$test"
