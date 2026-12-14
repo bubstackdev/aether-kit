@@ -105,7 +105,8 @@ public struct Transcript: Sendable, Hashable {
 /// token-and-duration decode on the CPU from the bundle's float32 tables → ``TranscriptSegment``s with word times.
 ///
 /// - **Length:** one encoder window holds `tdt.maxMelFrames` mel frames (Parakeet TDT 0.6B v3: 40.96 s). Longer audio
-///   is refused for now; split it.
+///   (up to the `AudioInput`'s `maximumDuration`) runs in overlapping windows, each keeping the words that start in its
+///   middle, with 4 s of context on either side; a segment per window.
 /// - **Memory and the GPU:** the encoder stays loaded until ``unload()``, the tables until the transcriber goes. Each
 ///   request is admitted against the measured footprint (``FootprintLedger``) or the file's size, with the shared
 ///   `ResourceCoordinator` when the options set one, and through the options' GPU admission (by default
@@ -242,6 +243,11 @@ public actor Transcriber {
 
     /// Decodes and checks `audio`, then transcribes its windows in order, delivering each segment as it is decoded;
     /// returns the segments and the audio's length in seconds.
+    ///
+    /// Audio that fits one encoder window runs as one. Longer audio runs in windows of `windowFrames` encoder frames
+    /// that overlap by twice `contextFrames`: window k starts at `k · stride` frames and keeps the words that start in
+    /// its middle `[context, context + stride)` (the first window from 0, the last to the end), so every word is decoded
+    /// with at least `contextFrames` of audio on each side and comes from exactly one window.
     private func run(
         _ audio: AudioInput, _ request: Request, _ deliver: @Sendable (TranscriptSegment) -> Void
     ) async throws -> (segments: [TranscriptSegment], duration: Double) {
@@ -249,20 +255,45 @@ public actor Transcriber {
         let rate = spectrogram.configuration.sampleRate
         let samples = try audio.monoSamples(sampleRate: rate)
         let duration = Double(samples.count) / Double(rate)
-        let features = try spectrogram.features(samples)
-        guard features.validFrameCount <= tdt.maxMelFrames else {
-            throw AetherError.generation(.invalidParameters(String(
-                format: "the audio is %.2f s, longer than this model's %.2f s window; split it", duration, windowSeconds)))
+        let perFrame = spectrogram.configuration.hop * tdt.subsampling   // samples per encoder frame
+        let windowFrames = tdt.maxMelFrames / tdt.subsampling
+        let context = contextFrames, stride = windowFrames - 2 * context
+        var segments: [TranscriptSegment] = []
+        var first = 0
+        while true {
+            try Task.checkCancellation()
+            let last = (first + windowFrames) * perFrame >= samples.count
+            let range = (first * perFrame)..<min(samples.count, (first + windowFrames) * perFrame)
+            let keep = (first == 0 ? 0 : context)..<(last ? Int.max : context + stride)
+            let offset = Double(first) * tdt.frameSeconds
+            let start = offset + Double(keep.lowerBound) * tdt.frameSeconds
+            let end = last ? duration : offset + Double(keep.upperBound) * tdt.frameSeconds
+            let features = try spectrogram.features(Array(samples[range]))
+            let segment = features.validFrameCount >= 1
+                ? try await window(features, offset: offset, keep: keep, start: start, end: end, request)
+                : TranscriptSegment(text: "", start: start, end: end, words: [], tokens: [])
+            deliver(segment)
+            segments.append(segment)
+            if last { break }
+            first += stride
         }
-        let segment = features.validFrameCount >= 1
-            ? try await window(features, start: 0, end: duration, request)
-            : TranscriptSegment(text: "", start: 0, end: duration, words: [], tokens: [])
-        deliver(segment)
-        return ([segment], duration)
+        return (segments, duration)
     }
 
-    /// One encoder window: the valid frames of `features`, zero-padded to the mel bucket.
-    func window(_ features: LogMelFeatures, start: Double, end: Double, _ request: Request) async throws -> TranscriptSegment {
+    /// Encoder frames of audio each long-form window keeps on either side of the part it transcribes: 4 s, at most a
+    /// quarter of the window.
+    nonisolated var contextFrames: Int {
+        let windowFrames = tdt.maxMelFrames / tdt.subsampling
+        return max(1, min(Int((4 / tdt.frameSeconds).rounded()), windowFrames / 4))
+    }
+
+    /// One encoder window: the valid frames of `features`, zero-padded to the mel bucket. The window begins `offset`
+    /// seconds into the audio; the segment keeps the words whose first token's frame is in `keep` and spans
+    /// `start..<end`.
+    func window(
+        _ features: LogMelFeatures, offset: Double = 0, keep: Range<Int> = 0..<Int.max, start: Double, end: Double,
+        _ request: Request
+    ) async throws -> TranscriptSegment {
         let valid = features.validFrameCount, mels = features.melCount
         guard let bucket = tdt.melBucket(for: valid) else {
             throw AetherError.generation(.invalidParameters("no encoder bucket holds \(valid) mel frames"))
@@ -302,35 +333,44 @@ public actor Transcriber {
             return try output.readFloats(0..<(encoderFrames * hidden))
         }
         let decoded = try transducer.greedy(encoded, frames: encoderFrames)
-        return segment(decoded, start: start, end: end)
+        return segment(decoded, offset: offset, keep: keep, start: start, end: end)
     }
 
-    /// Text, words and token times of one window's decode. A word starts at a token whose piece begins with the
-    /// boundary mark and ends where its last token's step ends.
-    func segment(_ decoded: TDTTransducer.Decoded, start: Double, end: Double) -> TranscriptSegment {
+    /// Text, words and token times of one window's decode, keeping the words whose first token's frame is in `keep`.
+    /// A word starts at a token whose piece begins with the boundary mark (or at the window's first token) and ends
+    /// where its last token's step ends, at most at `end`.
+    func segment(
+        _ decoded: TDTTransducer.Decoded, offset: Double = 0, keep: Range<Int> = 0..<Int.max, start: Double, end: Double
+    ) -> TranscriptSegment {
         let seconds = tdt.frameSeconds
-        var tokens: [TranscriptToken] = [], words: [TranscriptWord] = []
-        var word: [UInt8] = [], wordStart = 0.0, wordEnd = 0.0
-        func close() {
-            let text = TDTVocabulary.decode(word)
-            if !text.isEmpty { words.append(TranscriptWord(text: text, start: wordStart, end: max(wordEnd, wordStart))) }
-            word = []
+        // Token indices grouped into words.
+        var groups: [Range<Int>] = []
+        var open = 0
+        for index in decoded.tokens.indices where index > open && vocabulary.startsWord(decoded.tokens[index]) {
+            groups.append(open..<index)
+            open = index
         }
-        for (index, id) in decoded.tokens.enumerated() {
-            let tokenStart = start + Double(decoded.frames[index]) * seconds
-            let tokenDuration = Double(decoded.durations[index]) * seconds
-            tokens.append(TranscriptToken(id: id, start: tokenStart, duration: tokenDuration))
-            if vocabulary.isSilent(id) { continue }
-            if vocabulary.startsWord(id) || word.isEmpty {
-                close()
-                wordStart = tokenStart
+        if !decoded.tokens.isEmpty { groups.append(open..<decoded.tokens.count) }
+
+        var kept: [Int] = [], tokens: [TranscriptToken] = [], words: [TranscriptWord] = []
+        for group in groups where keep.contains(decoded.frames[group.lowerBound]) {
+            var bytes: [UInt8] = []
+            var wordEnd = 0.0
+            for index in group {
+                let id = decoded.tokens[index]
+                let tokenStart = offset + Double(decoded.frames[index]) * seconds
+                let tokenDuration = Double(decoded.durations[index]) * seconds
+                kept.append(id)
+                tokens.append(TranscriptToken(id: id, start: tokenStart, duration: tokenDuration))
+                if vocabulary.isSilent(id) { continue }
+                bytes += vocabulary.tokenBytes(id)
+                wordEnd = min(end, tokenStart + max(tokenDuration, seconds))
             }
-            word += vocabulary.tokenBytes(id)
-            wordEnd = min(end, tokenStart + max(tokenDuration, seconds))
+            let text = TDTVocabulary.decode(bytes)
+            let wordStart = offset + Double(decoded.frames[group.lowerBound]) * seconds
+            if !text.isEmpty { words.append(TranscriptWord(text: text, start: wordStart, end: max(wordEnd, wordStart))) }
         }
-        close()
-        return TranscriptSegment(
-            text: vocabulary.text(decoded.tokens), start: start, end: end, words: words, tokens: tokens)
+        return TranscriptSegment(text: vocabulary.text(kept), start: start, end: end, words: words, tokens: tokens)
     }
 
     /// The loader key of the encoder at `bucket`: the role itself when the bucket runs the graph's own function.

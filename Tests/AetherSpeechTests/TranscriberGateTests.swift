@@ -100,6 +100,36 @@ struct TranscriberGateTests {
         #expect(await transcriber.residentRoles.isEmpty)
     }
 
+    /// Long-form: every clip back to back as one recording (about 2.6 minutes, five overlapping windows), against the
+    /// clips' reference transcripts joined in order. Bar: WER at most upstream's per-clip WER + 0.01 (words at the
+    /// clip joins are decoded across them).
+    @Test func longFormKeepsTheShortFormAccuracy() async throws {
+        let index = try JSONDecoder().decode(Index.self, from: Data(contentsOf: Self.referenceURL.appending(path: "references.json")))
+        let transcriber = try await Registry.speech.load(
+            try InstalledBundle.local(url: Self.bundleURL), as: TDTTranscriberDriver.self,
+            options: LoadOptions(device: Self.mac)).transcriber()
+        var samples: [Float] = [], reference: [String] = []
+        for entry in index.cases {
+            let directory = Self.referenceURL.appending(path: entry.name)
+            let c = try JSONDecoder().decode(Case.self, from: Data(contentsOf: directory.appending(path: "case.json")))
+            samples += try AudioInput(contentsOf: Self.clipsURL.appending(path: "\(c.id).wav")).monoSamples(sampleRate: 16_000)
+            reference.append(c.transcript)
+        }
+        let started = ContinuousClock.now
+        let transcript = try await transcriber.transcript(AudioInput(mono: samples, sampleRate: 16_000))
+        let elapsed = ContinuousClock.now - started
+        let (errors, words) = Self.wordErrors(reference.joined(separator: " "), transcript.text)
+        let wer = Double(errors) / Double(max(words, 1))
+        print("gate: parakeet long-form \(String(format: "%.1f", transcript.duration)) s in \(transcript.segments.count) "
+              + "windows: WER \(wer) (upstream per clip \(index.wer)), \(elapsed)")
+        #expect(transcript.segments.count >= 2)
+        #expect(wer <= index.wer + 0.01)
+        // Times are increasing and inside the audio.
+        let starts = transcript.words.map(\.start)
+        #expect(zip(starts, starts.dropFirst()).allSatisfy { $0 <= $1 } && (starts.last ?? 0) <= transcript.duration)
+        await transcriber.unload()
+    }
+
     /// For WER: lower case, letters, digits and apostrophes only (`parakeet_graphs.normalize_words`).
     static func normalizedWords(_ text: String) -> [String] {
         let kept = String(text.lowercased().map { $0.isLetter || $0.isNumber || $0 == "'" ? $0 : " " })

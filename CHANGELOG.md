@@ -4,10 +4,13 @@
 
 ### Added
 
+- **Long-form speech recognition and `Aether.transcribe` (#229, part 4).** Audio past one 40.96 s window runs in
+  windows overlapping by 8 s, each keeping the words that start in its middle; `Aether.transcribe(_:)` installs and
+  runs `parakeet-tdt-0.6b-v3` in one call. README and cookbook rows.
 - **Speech recognition: `Transcriber` (#229, part 3).** `tdt-transcriber@1` (MANIFEST.md §5.11) in AetherSpeech
   (`Registry.speech`): `transcribe(_:)` streams `TranscriptSegment`s (text, words and tokens with times) from an
   `AudioInput`; `transcript(_:)` returns them whole. The encoder runs on the GPU, the token-and-duration transducer on
-  the CPU. `Manifest.TDT` types the `tdt` block. One 40.96 s window for now; long-form follows. API-additive.
+  the CPU. `Manifest.TDT` types the `tdt` block. API-additive.
 - **Parakeet TDT 0.6B v3 exporter (#229, part 2).** `Forge/parakeet/` fetches the pinned checkpoint and LibriSpeech
   clips, records upstream float32 references, exports the encoder as one float16 Core AI graph (40.96 s window) with
   the transducer as float32 tables, and gates it: tokens exact on 16 clips, WER 3.05% (as upstream). A weight-free
