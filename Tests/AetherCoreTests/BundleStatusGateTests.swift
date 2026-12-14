@@ -4,7 +4,8 @@ import Testing
 @testable import AetherCore
 
 /// The bundle status on a real local export: the MiniMax H3 bundle (`aether/forge-outputs/minimax-h3/bundle`, or
-/// AETHER_H3_EXPORT; not publicly hosted), about 94 GB in 1,375 declared files. Read-only, no GPU. Off by default:
+/// AETHER_H3_EXPORT, else AETHER_H3_BUNDLE or the converted copy in the Hugging Face cache; not publicly hosted),
+/// about 94 GB in 1,375 declared files. Read-only, no GPU. Off by default:
 /// `AETHER_GATES=1 swift test --filter BundleStatusGateTests`. The cheap status must be ready and stat every declared
 /// file well under a second. The full verified status (every byte hashed) runs only with AETHER_GATES_FULL_VERIFY=1.
 @Suite("Bundle status gate", .serialized, .enabled(if: ProcessInfo.processInfo.environment["AETHER_GATES"] == "1"))
@@ -20,7 +21,17 @@ struct BundleStatusGateTests {
         return URL(filePath: "forge-outputs/minimax-h3")
     }()
 
-    static var bundle: URL { export.appending(path: "bundle") }
+    /// The bundle: AETHER_H3_BUNDLE, else the export's own `bundle/` when it has one, else the converted copy in the
+    /// Hugging Face cache, `$HF_HOME/atelier-converted/minimax-h3` (HF_HOME defaulting to `~/.cache/huggingface`).
+    static var bundle: URL {
+        let environment = ProcessInfo.processInfo.environment
+        if let path = environment["AETHER_H3_BUNDLE"] { return URL(filePath: path) }
+        let local = export.appending(path: "bundle")
+        if FileManager.default.fileExists(atPath: local.path) { return local }
+        let cache = environment["HF_HOME"].map { URL(filePath: $0) }
+            ?? FileManager.default.homeDirectoryForCurrentUser.appending(path: ".cache/huggingface")
+        return cache.appending(path: "atelier-converted/minimax-h3")
+    }
 
     @Test func theLocalExportIsReadyByTheCheapStatus() throws {
         let manifest = try Manifest.load(fromBundle: Self.bundle)
