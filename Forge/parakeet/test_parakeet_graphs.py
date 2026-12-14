@@ -5,7 +5,8 @@
 
 Builds a randomly initialised ParakeetForTDT with the real architecture (conv subsampling by 8, relative-position
 conformer blocks, 2-layer LSTM prediction network, token-and-duration joint) and every size shrunk, and checks:
-- `encoder_length` equals upstream's `_get_subsampling_output_length` for every length up to 600;
+- `encoder_length` and the export patch's integer `subsampling_output_length` equal upstream's
+  `_get_subsampling_output_length` for every length up to 600;
 - `EncoderGraph` (float32, export patches on) equals upstream's `get_audio_features(...).pooler_output` on unpadded
   input, and zero-padded to a bucket with the valid count its valid rows are unchanged (rel L2 <= 1e-5);
 - in float16 the padded graph has no NaN or infinity anywhere and stays near float32 (rel L2 <= 0.02);
@@ -82,6 +83,7 @@ def main() -> None:
     lengths = torch.arange(1, 601)
     upstream = model.encoder._get_subsampling_output_length(lengths).tolist()
     check("encoder_length", [pg.encoder_length(int(n)) for n in lengths] == upstream)
+    check("subsampling_output_length", pg.subsampling_output_length(model.encoder, lengths).tolist() == upstream)
 
     graph = pg.EncoderGraph(model, torch.float32).eval()
     for valid, bucket in [(301, 512), (517, 1024), (256, 256)]:

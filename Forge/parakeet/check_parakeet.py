@@ -8,8 +8,9 @@ reference_parakeet.py's upstream float32 CPU references.
 Using only the bundle (its manifest's roles, buckets and tables, its vocabulary), for every reference case:
 - the reference features, zero-padded to the smallest `tdt.melBuckets` bucket, with the valid count, through the
   graph: the valid encoder frames' relative L2 against upstream's projected encoder output <= ENCODED_BAR;
-- the greedy TDT decode of the graph's output with the bundle's tables: tokens and their frames identical to
-  upstream's (token-exact greedy), and `detokenize` identical to upstream's `batch_decode`;
+- the greedy TDT decode of the graph's output with the bundle's tables: tokens identical to upstream's
+  (token-exact greedy), each token's frame within FRAME_SLACK of upstream's (a float16 encoder can tip a duration
+  decision by one frame), and `detokenize` identical to upstream's `batch_decode`;
 - the same decode of upstream's own float32 encoder output: identical too (the host decoder on its own);
 - a repeat graph run that is bit-identical.
 Overall: the bundle's word error rate against the transcripts no worse than upstream's + WER_SLACK. Also checks the
@@ -35,6 +36,7 @@ import parakeet_graphs as pg  # noqa: E402
 
 ENCODED_BAR = 0.02
 WER_SLACK = 0.005
+FRAME_SLACK = 1        # encoder frames (80 ms) a token's timestamp may move
 
 
 class Graph:
@@ -139,10 +141,16 @@ def main() -> None:
         exact = host["tokens"] == case["tokens"] and host["frames"] == case["frames"]
         record(f"{case['id']}.hostDecoder.tokens", float(exact), 1.0, exact)
         decoded = transducer.greedy(encoded, valid_encoder, tdt["maxSymbolsPerStep"])
-        exact = decoded["tokens"] == case["tokens"] and decoded["frames"] == case["frames"]
+        exact = decoded["tokens"] == case["tokens"]
         text = pg.detokenize(vocab, decoded["tokens"])
         record(f"{case['id']}.tokens", float(exact), 1.0, exact,
                **({} if exact else {"text": text, "reference": case["text"]}))
+        # Timestamps: a reduced-precision encoder may tip a duration decision by one frame (80 ms).
+        if exact:
+            shifts = [abs(a - b) for a, b in zip(decoded["frames"], case["frames"])]
+            worst = max(shifts, default=0)
+            record(f"{case['id']}.frames.maxShift", worst, FRAME_SLACK, worst <= FRAME_SLACK,
+                   shifted=sum(1 for d in shifts if d))
         same_text = text == case["text"]
         record(f"{case['id']}.text", float(same_text), 1.0, same_text)
         e, n = pg.word_errors(case["transcript"], text)

@@ -136,15 +136,28 @@ def attention_forward(self, hidden_states, position_embeddings, attention_mask=N
     return self.o_proj(out), None
 
 
+def subsampling_output_length(self, input_lengths: torch.Tensor) -> torch.Tensor:
+    """`ParakeetPreTrainedModel._get_subsampling_output_length` in integers: upstream's float division and floor
+    over the summed dynamic mask fail MPS type inference (a reshape of the symbolic length); `(n − 1) // 2 + 1` per
+    stride-2 layer is the same for every non-negative length."""
+    lengths = input_lengths.to(torch.int32)
+    for _ in range(int(math.log2(SUBSAMPLING))):
+        lengths = torch.div(lengths - 1, 2, rounding_mode="floor") + 1
+    return lengths
+
+
 @contextlib.contextmanager
 def export_patches():
     from transformers.models.parakeet import modeling_parakeet as mp
-    original = mp.ParakeetEncoderAttention.forward
+    attention = mp.ParakeetEncoderAttention.forward
+    length = mp.ParakeetPreTrainedModel._get_subsampling_output_length
     mp.ParakeetEncoderAttention.forward = attention_forward
+    mp.ParakeetPreTrainedModel._get_subsampling_output_length = subsampling_output_length
     try:
         yield
     finally:
-        mp.ParakeetEncoderAttention.forward = original
+        mp.ParakeetEncoderAttention.forward = attention
+        mp.ParakeetPreTrainedModel._get_subsampling_output_length = length
 
 
 class EncoderGraph(nn.Module):
