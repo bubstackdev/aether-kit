@@ -5,7 +5,8 @@ import AetherSpeech
 import Darwin
 import Foundation
 
-/// The on-device gates (docs/DEVICE.md): SD-Turbo, Kokoro and the M4 models (`VisionGates.swift`) on a physical
+/// The on-device gates (docs/DEVICE.md): SD-Turbo, Kokoro, the M4 models (`VisionGates.swift`) and speculative
+/// decoding (`SpeculationGate.swift`, `--gates spec`) on a physical
 /// iPhone, against the same CPU references and bars as the Mac gates (`LatentDiffusionGateTests`, `KokoroGateTests`,
 /// the M4 `*GateTests`). `run-on-device.sh` copies the bundles and references into Documents and launches with
 /// `--run-id` and `--gates`; the report goes to Documents/gate.json and each SD-Turbo and Kokoro output to
@@ -84,6 +85,7 @@ enum Gate {
         if gates.contains("sd-turbo") { await step("sd-turbo", sdTurbo) }
         if gates.contains("kokoro") { await step("kokoro", kokoro) }
         if gates.contains("m4") { await step("m4", m4) }
+        if gates.contains("spec") { await step("spec", speculation) }
         report.finished = true
         save()
         return report

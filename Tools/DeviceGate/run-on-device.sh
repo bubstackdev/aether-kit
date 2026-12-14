@@ -26,6 +26,8 @@ OUTPUTS=${FORGE_OUTPUTS:-$(find_outputs)}
 OUTPUTS=${OUTPUTS:?no forge-outputs above $PWD; set FORGE_OUTPUTS}
 SD_BUNDLE=${SD_BUNDLE:-$OUTPUTS/sd-turbo-fp16}
 GATES=${GATES:-sd-turbo,kokoro,m4}
+# spec (opt in: GATES=spec): Qwen3.5 0.8B exported with --text-only --logits-rows all --mtp, drafting for itself.
+SPEC_BUNDLE=${SPEC_BUNDLE:-$OUTPUTS/qwen3.5-0.8b-text-rows-all-mtp}
 M4_MODELS=(depth-anything-3-small embeddinggemma-300m clip-vit-b32 yolox-s rf-detr-nano rf-detr-seg-nano)
 has_gate() { [[ ",$GATES," == *",$1,"* ]]; }
 export PATH="$HOME/.local/bin:$PATH"
@@ -64,6 +66,20 @@ with open(sys.argv[2], "w") as f:
     echo "   $id: SHA256SUMS $(shasum -a 256 "$OUTPUTS/$id/bundle/SHA256SUMS" | cut -c1-12), manifest written $(stat -f %Sm "$OUTPUTS/$id/bundle/.aether/aether.json")"
   done
 fi
+if has_gate spec; then
+  echo "==> stage the speculation gate's iOS variant manifest"
+  mkdir -p .staging/manifests
+  python3 -I -c '
+import json, sys
+manifest = json.load(open(sys.argv[1]))
+assert manifest["variant"]["platform"] == "macos", manifest["variant"]
+assert "draft" in manifest["graphs"]["decoder"]["outputs"], "export it with --mtp"
+manifest["variant"]["platform"] = "ios"
+with open(sys.argv[2], "w") as f:
+    json.dump(manifest, f, indent=2, sort_keys=True)
+    f.write("\n")
+' "$SPEC_BUNDLE/.aether/aether.json" .staging/manifests/qwen3.5-0.8b-mtp.json
+fi
 if [[ -z "${SKIP_COPY:-}" ]]; then
   echo "==> copy bundles and references into the app container"
   if has_gate sd-turbo; then
@@ -80,8 +96,9 @@ if [[ -z "${SKIP_COPY:-}" ]]; then
       push "$OUTPUTS/$id/reference" "Documents/references/$id"
     done
   fi
+  if has_gate spec; then push "$SPEC_BUNDLE" Documents/models/qwen3.5-0.8b-mtp; fi
 fi
-if has_gate m4; then push .staging/manifests Documents/manifests; fi
+if has_gate m4 || has_gate spec; then push .staging/manifests Documents/manifests; fi
 
 echo "==> launch (gates $GATES)"
 RUN_ID="run-$(date +%Y%m%d-%H%M%S)-$$"
