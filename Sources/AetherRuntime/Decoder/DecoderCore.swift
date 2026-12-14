@@ -634,6 +634,41 @@ final class DecoderCore {
         imageStateStaleFrom = nil
     }
 
+    // MARK: - Recurrent checkpoints
+
+    /// The recurrent states alone, at the position (``DecoderEngine/checkpoint()``): what a rewind of a hybrid needs
+    /// besides the position, since its KV rows past the position are never read.
+    struct Checkpoint: Sendable {
+        let owner: UUID
+        let position: Int
+        let states: StateSnapshot
+    }
+
+    private func recurrentSet() throws(AetherError) -> StateSet {
+        try StateSet(arena: arena, entries: states.entries.filter { recurrentNames.contains($0.name) })
+    }
+
+    func checkpoint() throws(AetherError) -> Checkpoint {
+        try requireIdle("checkpoint")
+        try requireImageStateConsistent("checkpoint")
+        guard !stateAhead else { throw .unsupportedOperation("checkpoint of a state that ran past its position") }
+        return Checkpoint(owner: snapshotOwner, position: position, states: try recurrentSet().snapshot())
+    }
+
+    /// Back to a checkpoint's position with its recurrent states: the KV rows up to there are still the ones it saw
+    /// (rows are only ever written at or past the position), and the recurrent buffers stay in place across KV growth.
+    func rollback(to checkpoint: Checkpoint) throws(AetherError) {
+        try requireIdle("rollback")
+        guard checkpoint.owner == snapshotOwner else { throw .unsupportedOperation("rollback to a checkpoint another decoder took") }
+        guard checkpoint.position <= position || stateAhead else {
+            throw .unsupportedOperation("rollback to \(checkpoint.position), past the position \(position)")
+        }
+        try recurrentSet().restore(checkpoint.states)
+        position = checkpoint.position
+        stateAhead = false
+        if let start = imageStateStaleFrom, position <= start { imageStateStaleFrom = nil }
+    }
+
     // MARK: - Greedy decode
 
     struct GreedySession {

@@ -85,6 +85,8 @@ extension DraftModel {
         let count = min(count, engine.maxCapacity - fed - 1)
         guard count > 0 else { return ([], [], rng) }
         try await sync(to: context, fed: fed)
+        // A hybrid draft checkpoints here, so the next round rolls back to it rather than prefilling from scratch.
+        try await mark()
         var tokens: [Int32] = [], distributions: [TokenDistribution] = []
         var last = first
         do throws(AetherError) {
@@ -133,6 +135,7 @@ public struct SpeculativeSampler {
     private let start: Int
     private var oneRow = false
     private var ended = false
+    private var roundStart: (position: Int, checkpoint: EngineSnapshot?) = (0, nil)
 
     /// `context`: the tokens the target holds; `first`: the caller's draw from the context's last logits, not yet fed;
     /// `limit`: the most tokens to return after it. `constraint` applies to every token (a padded head's
@@ -141,8 +144,8 @@ public struct SpeculativeSampler {
         target: any LanguageEngine, draft: DraftModel, draftTokens: Int, parameters: SamplingParameters,
         constraint: TokenConstraint = .unconstrained, context: [Int32], first: Int32, limit: Int
     ) throws(AetherError) {
-        guard !target.hasRecurrentState else {
-            throw .unsupportedOperation("speculative decoding on a target with recurrent state (snapshot verification is later work)")
+        guard SpeculationTarget.supports(target) else {
+            throw .unsupportedOperation("speculative decoding on a target with recurrent state and no checkpoints")
         }
         guard draftTokens >= 1 else { throw .generation(.invalidParameters("draftTokens \(draftTokens); at least 1")) }
         guard !parameters.isGreedy, parameters.repetitionPenalty == 1 else {
@@ -164,7 +167,7 @@ public struct SpeculativeSampler {
     public mutating func next() async throws(AetherError) -> Int32? {
         guard !ended, remaining > 0, !Task.isCancelled else { return nil }
         if pending.isEmpty {
-            guard await target.position < target.maxCapacity else { return nil }
+            guard chosen.count <= target.maxCapacity else { return nil }
             try await round()
         }
         let token = pending.removeFirst()
@@ -176,14 +179,21 @@ public struct SpeculativeSampler {
 
     private mutating func round() async throws(AetherError) {
         let position = await target.position
+        // The chosen tokens the target doesn't hold: the newest, and on a hybrid the tokens a rejection left unfed.
+        let unfed = Array(chosen[position...])
         let room = target.maxCapacity - position
         let width = target.vocab
-        let k = oneRow ? 0 : max(0, min(draftTokens, remaining - 1, room - 1))
+        if !oneRow, let reason = SpeculationTarget.oneTokenPerCall(target) {
+            summary.fallback = reason
+            oneRow = true
+        }
+        let k = oneRow ? 0 : max(0, min(draftTokens, remaining - 1, room - unfed.count))
         let drafted = try await draft.sample(after: chosen, count: k, parameters: parameters, constraint: constraint,
                                              width: width, rng: rng)
         rng = drafted.rng
         let proposals = drafted.tokens
-        let fed = [chosen[chosen.count - 1]] + proposals
+        let fed = unfed + proposals
+        roundStart = (position, try await SpeculationTarget.checkpoint(target))
         let logits: Logits
         do throws(AetherError) {
             guard let rows = try await target.prefill(fed, logits: .all) else {
@@ -199,10 +209,11 @@ public struct SpeculativeSampler {
         guard logits.rows == fed.count else {
             throw .manifestMismatch(field: "logits rows", expected: "\(fed.count)", found: "\(logits.rows)")
         }
+        let offset = unfed.count - 1
         var accepted = 0
         var next: Int32?
         for (i, token) in proposals.enumerated() {
-            let p = try TokenDistribution(row: logits.row(i), parameters: parameters, constraint: constraint, width: width)
+            let p = try TokenDistribution(row: logits.row(offset + i), parameters: parameters, constraint: constraint, width: width)
             let check = TokenDistribution.verify(token, target: p, draft: drafted.distributions[i], rng: &rng)
             if !check.accepted {
                 next = check.token
@@ -211,7 +222,7 @@ public struct SpeculativeSampler {
             accepted += 1
         }
         if next == nil {
-            let p = try TokenDistribution(row: logits.row(accepted), parameters: parameters, constraint: constraint, width: width)
+            let p = try TokenDistribution(row: logits.row(offset + accepted), parameters: parameters, constraint: constraint, width: width)
             next = p.draw(rng.nextUnit())
         }
         if !oneRow {
@@ -219,7 +230,8 @@ public struct SpeculativeSampler {
             summary.drafted += proposals.count
             summary.accepted += accepted
         }
-        try await target.rewind(to: position + 1 + accepted)
+        try await SpeculationTarget.settle(target, fedCount: fed.count, kept: Array(fed.prefix(unfed.count + accepted)),
+                                           after: position, checkpoint: roundStart.checkpoint, deferUpTo: draftTokens)
         pending = Array(proposals.prefix(accepted)) + [next!]
     }
 
@@ -229,7 +241,13 @@ public struct SpeculativeSampler {
         guard !ended else { return returned }
         ended = true
         let fed = start + returned
-        if await target.position != fed { try await target.rewind(to: fed) }
+        let position = await target.position
+        if position < fed {
+            try await SpeculationTarget.catchUp(target, chosen, to: fed)
+        } else if position > fed {
+            let base = min(roundStart.position, fed)
+            try await SpeculationTarget.keep(target, Array(chosen[base..<fed]), after: base, checkpoint: roundStart.checkpoint)
+        }
         return returned
     }
 }

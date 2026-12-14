@@ -21,7 +21,8 @@ past h*w/4 zero. Qwen3-VL's tower (Forge/qwen3vl) without the DeepStack levels.
 * states: `keyCache`, `valueCache` [full layers, 1, kv heads, C, head dim] (C dynamic, written in place at rows
   T-S..T-1, the `sequence` states), `convState` [linear layers, 1, conv dim, kernel - 1] and `recState` [linear
   layers, 1, value heads, key dim, value dim] float32 (the `recurrent` states, replaced each call);
-* output `logits` [1, 1, vocab] float32, the last fed row.
+* output `logits` [1, 1, vocab] float32, the last fed row; with `rows="all"` (`--logits-rows all`, text only),
+  [1, S, vocab], one row per fed token, so speculative decoding verifies a draft's tokens in one call.
 
 **`TextDecoder`** (`--text-only`) is the same decoder without the static image inputs, for a `decoder-lm@1` bundle:
 `input_ids`, `position_ids`, the four states, logits. `StaticCalls` traces it at a static token axis (one token, or
@@ -459,10 +460,13 @@ class Decoder(nn.Module):
 
     def __init__(self, model, slots: int = IMAGE_SLOTS, images: int = MAX_IMAGES, dtype: torch.dtype = torch.float16,
                  attention: torch.dtype = torch.float32, storage: torch.dtype = torch.float16,
-                 before_layer=None, after_layer=None) -> None:
+                 before_layer=None, after_layer=None, rows: str = "last") -> None:
         """`before_layer(i, layer)` runs before upstream layer i is read (an exporter loads its weights there) and
         `after_layer(i, mixer, mlp)` after its modules are built (an exporter quantizes them and frees the source)."""
         super().__init__()
+        if rows not in ("last", "all"):
+            raise SystemExit(f"logits rows {rows!r}: last or all")
+        self.rows = rows
         cfg = model.config.text_config
         self.cfg, self.dtype, self.storage = cfg, dtype, storage
         self.vocab, self.hidden, self.slots, self.images = cfg.vocab_size, cfg.hidden_size, slots, images
@@ -560,7 +564,7 @@ class Decoder(nn.Module):
                 x = x + out
                 li += 1
             x = x + mlp(rms_norm_plus_one(x, self.post_norms[i], self.eps))
-        hidden = rms_norm_plus_one(x[:, -1:], self.norm, self.eps)
+        hidden = rms_norm_plus_one(x if self.rows == "all" else x[:, -1:], self.norm, self.eps)
         return self.head(hidden).float()
 
     def empty_state(self, capacity: int):

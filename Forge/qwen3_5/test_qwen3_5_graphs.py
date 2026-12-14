@@ -15,7 +15,8 @@ checks, in float32:
   calls of irregular sizes, and then greedy tokens one at a time (rel L2 <= 1e-4);
 - `TextDecoder` (the `--text-only` graph, no image inputs) gives upstream's text-only logits the same way, on an untied
   and on a tied-embedding model (Qwen3.5-0.8B ties its head to the embedding); its `StaticCalls` (`--step-function`)
-  the same, fed as the runtime feeds a two-function graph (whole CALL_TOKENS chunks to prefill, the rest one at a time).
+  the same, fed as the runtime feeds a two-function graph (whole CALL_TOKENS chunks to prefill, the rest one at a time);
+  with `rows="all"` it gives upstream's logits at every fed position.
 Exits nonzero on a failure. A few seconds.
 """
 from __future__ import annotations
@@ -270,6 +271,16 @@ def text_only(model, name: str, check) -> None:
     check(f"text.{name}.twoFunctions.relL2", qg.rel_l2(two_got, want) <= 1e-4, qg.rel_l2(two_got, want))
     check(f"text.{name}.twoFunctions.scanRowsRestored",
           all(m.scan_rows == qg.CALL_TOKENS + 1 for m in decoder.mixers if isinstance(m, qg.LinearAttention)))
+    # `rows="all"` (`--logits-rows all`): one row per fed token, each upstream's, in irregular calls.
+    every = qg.TextDecoder(model, dtype=torch.float32, attention=torch.float32, storage=torch.float32, rows="all").eval()
+    all_state, i, worst, shapes = every.empty_state(length + 8), 0, 0.0, True
+    for n in [qg.CALL_TOKENS, 5, 1, 3, qg.CALL_TOKENS, length - 2 * qg.CALL_TOKENS - 11, 2]:
+        rows = every(ids32[:, i:i + n], torch.arange(i + n, dtype=torch.int32)[None], *all_state)[0].numpy()
+        shapes = shapes and rows.shape[0] == n
+        worst = max([worst] + [qg.rel_l2(rows[r], out.logits[0, i + r].numpy()) for r in range(min(n, rows.shape[0]))])
+        i += n
+    check(f"text.{name}.rowsAll.shape", shapes)
+    check(f"text.{name}.rowsAll.worstRelL2", worst <= 1e-4, worst)
     past, row = out.past_key_values, out.logits[0, -1]
     for step in range(3):
         token = int(row.argmax())

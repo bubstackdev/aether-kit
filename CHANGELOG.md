@@ -71,6 +71,16 @@
   min(1, p/q), and a rejected one is replaced from the residual, so tokens follow the target's own distribution. A
   seed gives other draws than plain sampling does (reproducible for a seed, draft and `draftTokens`). New:
   `SpeculativeSampler`, `TokenDistribution`, `DraftModel.sample(after:count:parameters:constraint:width:rng:)`. (#225)
+- **Speculation on hybrid models (part 4).** Targets and drafts with recurrent state (Qwen3.5/3.6, LFM2, Granite 4
+  hybrids) now speculate, greedy and sampled. A new `RecurrentCheckpointing` protocol, which `DecoderEngine` adopts,
+  saves only the recurrent states (`checkpoint()`) before a verify feed and, when a drafted token is rejected, restores
+  them and moves the position back (`rollback(to:)`); the KV rows past the position are never read again, so they need
+  no copy. The kept tokens ride along in the next verification feed rather than costing a feed of their own. An
+  engine whose graph takes one token at a time falls back to its own decode.
+  `Forge/qwen3_5/export_qwen3_5.py --text-only --logits-rows all` exports a Qwen3.5/3.6 decoder that returns every fed
+  row. `HybridSpeculationGateTests`: Qwen3.5 0.8B drafting for Qwen3.6 27B keeps the target's replies (up to near
+  ties); greedy went from 20.9 to 22.7 tok/s overall (k = 2; copy edits 27–31 tok/s), sampled from 17.2 to 18.3 tok/s
+  (k = 3). API-additive. (#225)
 
 ## 0.3.0 — 2026-12-04
 

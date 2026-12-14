@@ -13,7 +13,7 @@ import Metal
 /// progress makes every other call fail with `unsupportedOperation` until ``endGreedy()``. Beyond the protocol it
 /// exposes its Core AI specifics: ``Options`` (capacity, pipeline depth, the canary), ``canary``, ``decodeMode``,
 /// ``description`` and ``sizing``.
-public actor DecoderEngine: LanguageEngine {
+public actor DecoderEngine: LanguageEngine, RecurrentCheckpointing {
     public struct Options: Sendable, Hashable {
         public enum Execution: Sendable, Hashable {
             /// `encode` on a Metal-backed arena for real graphs; `run` for other backends (test fakes).
@@ -853,6 +853,25 @@ public actor DecoderEngine: LanguageEngine {
             throw .unsupportedOperation("restore of a snapshot taken with other images bound before its position; bind its images first")
         }
         try core.restore(state)
+    }
+
+    // MARK: - Recurrent checkpoints
+
+    /// A host copy of the recurrent states alone, at the position: on a hybrid, the cheap way back for speculative
+    /// decoding (``RecurrentCheckpointing``). Qwen3.5's conv and delta-rule states, not its KV.
+    public func checkpoint() throws(AetherError) -> EngineSnapshot {
+        let c = try core.checkpoint()
+        return EngineSnapshot(position: c.position, byteCount: c.states.byteCount, payload: c)
+    }
+
+    /// Back to a checkpoint this engine took at or before the position, with no tokens fed since that were fed with
+    /// other images.
+    public func rollback(to checkpoint: EngineSnapshot) throws(AetherError) {
+        guard let c = checkpoint.payload as? DecoderCore.Checkpoint else {
+            throw .unsupportedOperation("rollback to a checkpoint another engine type took (\(type(of: checkpoint.payload)))")
+        }
+        try core.rollback(to: c)
+        if let imageBinder { try core.withStatics { statics throws(AetherError) in try imageBinder.truncate(to: c.position, statics) } }
     }
 
     // MARK: - Greedy decoding

@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+@_spi(Testing) import AetherHost
 @testable import AetherText
 import AetherTestSupport
 
@@ -113,13 +114,41 @@ struct SpeculativeGeneratorTests {
         #expect(reply.summary?.decodeMode.hasPrefix("speculative") == false)
     }
 
-    @Test func aRecurrentTargetIgnoresIt() async throws {
+    /// A hybrid target whose graph decodes one token per call (the zoo's static step) can't verify several tokens:
+    /// the reply falls back to its own greedy path, unchanged.
+    @Test func aOneTokenHybridFallsBack() async throws {
         let plain = try await FakeChat.generator(recurrent: true)
         let g = try await FakeChat.generator(recurrent: true)
         let speculation = Speculation(draft: try await Self.draft())
         let a = try await FakeChat.collect(plain.generate([.user("hello")], parameters: GenerationParameters(maxTokens: 16)))
         let b = try await FakeChat.collect(g.generate([.user("hello")], parameters: Self.parameters(16, speculation)))
         #expect(a.text == b.text)
-        #expect(b.summary?.speculation == nil)
+        #expect(b.summary?.speculation?.fallback != nil)
+    }
+
+    /// A hybrid target with a dynamic token axis, and a hybrid draft: replies equal plain decoding's over several
+    /// turns, with the Generator's snapshot reuse in between.
+    @Test func hybridsSpeculateAcrossTurns() async throws {
+        func hybrid(_ reply: @escaping @Sendable ([Int32]) -> [Int32]) async throws -> DecoderEngine {
+            let fake = FakeLM(FakeLM.Config(recurrent: true, predict: FakeChat.scripted(reply)))
+            return try await DecoderEngine(step: fake, graph: fake.manifestGraph(), device: FakeChat.device,
+                                           options: DecoderEngine.Options(memoryBudget: .bytes(1 << 30)))
+        }
+        func generator() async throws -> Generator {
+            Generator(engine: try await hybrid(FakeChat.echo), decoder: FakeDecoding(), renderer: FakeRenderer(),
+                      stopTokens: [Vocab.stop], profile: .plain, gpu: .unadmitted)
+        }
+        let plain = ChatSession(generator: try await generator(), configuration: .init(parameters: GenerationParameters(maxTokens: 32)))
+        let draft = try DraftModel(engine: try await hybrid(Self.sloppy))
+        let fast = ChatSession(generator: try await generator(),
+                               configuration: .init(parameters: Self.parameters(32, Speculation(draft: draft))))
+        for turn in ["hello there", "and now", "one more"] {
+            let a = try await FakeChat.collect(await plain.respond(to: turn))
+            let b = try await FakeChat.collect(await fast.respond(to: turn))
+            #expect(a.text == b.text)
+            #expect(a.summary?.reusedTokens == b.summary?.reusedTokens)
+            let s = try #require(b.summary?.speculation)
+            #expect(s.fallback == nil && s.accepted > 0)
+        }
     }
 }

@@ -187,14 +187,68 @@ struct SpeculationTests {
         #expect(await target.position == 40)
     }
 
-    @Test func recurrentEnginesAreRefused() async throws {
-        let (recurrent, _, _) = try await T.engine(FakeLM.Config(recurrent: true))
-        #expect(throws: AetherError.self) { _ = try DraftModel(engine: recurrent) }
+    // MARK: - Hybrids (recurrent state)
+
+    static func hybrid(_ predict: @escaping @Sendable ([Int32]) -> Int32 = target, capacity: Int? = nil) async throws -> DecoderEngine {
+        try await T.engine(FakeLM.Config(recurrent: true, predict: predict), options: T.options(capacity: capacity)).0
+    }
+
+    /// The fake's recurrent rule moves the prediction when the recurrent state disagrees with the tokens held, so a
+    /// rollback that restored the wrong state (or none) changes the output.
+    @Test func aHybridEngineRollsBackToACheckpoint() async throws {
+        let engine = try await Self.hybrid()
+        let prompt = T.prompt(20)
+        _ = try await engine.prefill(prompt)
+        let checkpoint = try await engine.checkpoint()
+        let before = try await engine.step(5)
+        _ = try await engine.prefill([9, 8, 7, 6])
+        try await engine.rollback(to: checkpoint)
+        #expect(await engine.position == prompt.count)
+        #expect(try await engine.step(5) == before)
+        // A plain rewind of a hybrid is still refused; a checkpoint past the position is refused unchanged.
+        await #expect(throws: AetherError.self) { try await engine.rewind(to: 3) }
+        let late = try await engine.checkpoint()
+        try await engine.rollback(to: checkpoint)
+        await #expect(throws: AetherError.self) { try await engine.rollback(to: late) }
+        #expect(await engine.position == prompt.count)
+    }
+
+    @Test(arguments: [(true, false), (false, true), (true, true)])
+    func hybridTargetsAndDraftsKeepTheTargetsGreedyOutput(hybridTarget: Bool, hybridDraft: Bool) async throws {
+        let wrong: @Sendable ([Int32]) -> Bool = { $0.count % 3 == 0 }
+        for k in [1, 3, 5] {
+            let target = hybridTarget ? try await Self.hybrid() : try await T.engine().0
+            let draftEngine = hybridDraft ? try await Self.hybrid(Self.draftPredict(wrong: wrong))
+                : try await T.engine(FakeLM.Config(predict: Self.draftPredict(wrong: wrong))).0
+            let draft = try DraftModel(engine: draftEngine)
+            let prompt = T.prompt(29)
+            let run = try await Self.speculate(target, draft, prompt: prompt, k: k, limit: 40)
+            #expect([run.first] + run.tokens == Self.reference(prompt, count: 41), "k \(k)")
+            #expect(await target.position == prompt.count + run.tokens.count)
+            #expect(run.summary.accepted > 0)
+            // Stop mid-round, then keep decoding by stepping: the state is the greedy one.
+            try await target.reset()
+            let short = try await Self.speculate(target, draft, prompt: prompt, k: k, limit: 40, stopAfter: 7)
+            #expect(await target.position == prompt.count + 7)
+            let row = try await target.step(short.tokens.last!)
+            #expect(try Logits.argmax(row.last) == Self.reference(prompt, count: 9)[8])
+        }
+    }
+
+    @Test func aPerfectHybridDraftIsAlwaysAcceptedAcrossRequests() async throws {
+        let target = try await Self.hybrid()
+        let draft = try DraftModel(engine: try await Self.hybrid())
+        for prompt in [T.prompt(18), T.prompt(30, seed: 5), T.prompt(18)] {
+            try await target.reset()
+            let run = try await Self.speculate(target, draft, prompt: prompt, k: 4, limit: 20)
+            #expect([run.first] + run.tokens == Self.reference(prompt, count: 21))
+            #expect(run.summary.acceptanceRate == 1)
+        }
+    }
+
+    @Test func refusals() async throws {
         let (plain, _, _) = try await T.engine()
         let draft = try DraftModel(engine: plain)
-        #expect(throws: AetherError.self) {
-            _ = try SpeculativeGreedyDecoder(target: recurrent, draft: draft, draftTokens: 4, context: [], first: 1, limit: 4)
-        }
         let (target, _, _) = try await T.engine()
         #expect(throws: AetherError.self) {
             _ = try SpeculativeGreedyDecoder(target: target, draft: draft, draftTokens: 0, context: [], first: 1, limit: 4)

@@ -321,7 +321,7 @@ def stop_ref() -> str:
 
 
 def text_manifest(files: dict[str, dict], report: dict, platform_name: str, prec: dict, template_sha: str,
-                  step_function: bool = False) -> dict:
+                  step_function: bool = False, rows: str = "last") -> dict:
     """The `--text-only` bundle: `decoder-lm@1` (MANIFEST.md §1.1) over TextDecoder, with the VLM manifest's decoder
     states, limits and tokenizer."""
     doc = manifest(files, report, platform_name, prec, None, template_sha=template_sha)
@@ -339,6 +339,10 @@ def text_manifest(files: dict[str, dict], report: dict, platform_name: str, prec
                           "logits are the last fed row. Text only: the VLM decoder without its static image inputs "
                           "(no image in the context makes the M-RoPE the plain rotary at the running position).")
     del doc["provenance"]["refs"]["preprocess.image"]
+    if rows == "all":
+        decoder["outputs"]["logits"]["rows"] = "all"
+        decoder["x-notes"] = decoder["x-notes"].replace("logits are the last fed row.",
+                                                        "logits are one row per fed token (speculative decoding).")
     if step_function:
         del decoder["function"]
         decoder["functions"] = {"step": "main", "prefill": "prefill"}
@@ -615,6 +619,8 @@ def main() -> None:
     parser.add_argument("--step-function", action="store_true",
                         help="with --text-only: a static one-token step function beside a static CALL_TOKENS prefill "
                              "function (faster decode, a second copy of the weights in Metal)")
+    parser.add_argument("--logits-rows", choices=["last", "all"], default="last",
+                        help="text only: logits for the last fed token, or for every fed token (speculative decoding)")
     parser.add_argument("--layers", type=int, help="debug: keep only the first N decoder layers")
     parser.add_argument("--creation-date", default=CREATION_DATE)
     args = parser.parse_args()
@@ -633,6 +639,8 @@ def main() -> None:
     graphs = set(args.graphs.split(","))
     if not graphs <= {"vision", "decoder"}:
         parser.error("--graphs takes vision and/or decoder")
+    if args.logits_rows == "all" and (not args.text_only or args.step_function):
+        parser.error("--logits-rows all needs --text-only and one function (no --step-function)")
     if args.step_function and not args.text_only:
         parser.error("--step-function needs --text-only")
     if args.text_only:
@@ -660,6 +668,7 @@ def main() -> None:
         "embeddingBits": args.embedding_bits,
         "patchCapacity": qg.PATCH_CAPACITY, "callTokens": qg.CALL_TOKENS, "scanPiece": qg.SCAN_PIECE,
         "contextMax": qg.CONTEXT_MAX, "textOnly": args.text_only, "stepFunction": args.step_function,
+        "logitsRows": args.logits_rows,
         "imageSlots": None if args.text_only else args.slots, "maxImages": None if args.text_only else args.images,
         "compute": COMPUTE, "conversion": {}, "stages": {}, "quantized": {},
     }
@@ -723,7 +732,7 @@ def main() -> None:
                 log.event("build-decoder", f"layer {i + 1} of {len(lm.layers)}", peakRSSGB=peak_rss_gb())
 
         common = dict(dtype=qg_dtype(DECODER_COMPUTE), attention=qg_dtype(DECODER_ATTENTION), storage=torch.float16,
-                      before_layer=before, after_layer=after)
+                      before_layer=before, after_layer=after, rows=args.logits_rows)
         decoder = (qg.TextDecoder(model, **common) if args.text_only
                    else qg.Decoder(model, slots=args.slots, images=args.images, **common)).eval()
         if args.embedding_bits == 8:
@@ -751,7 +760,9 @@ def main() -> None:
                   else f"with static image inputs ({args.slots} slots, {args.images} images)")
         description = (f"{names.title} hybrid decoder ({qg.REPO}@{qg.REVISION[:12]}): input_ids [1,S] (S "
                        f"1..{qg.CALL_TOKENS}) and position_ids i32 {images}, keyCache/valueCache and "
-                       f"convState/recState states -> last-row logits f32 [1,1,{text.vocab_size}].")
+                       f"convState/recState states -> "
+                       + ("last-row logits f32 [1,1," if args.logits_rows == "last" else "logits f32 for every fed row [1,S,")
+                       + f"{text.vocab_size}].")
         report["conversion"]["decoder"] = convert(functions, args.output / names.decoder, creation_date,
                                                   TEXT_DECODER_INPUTS if args.text_only else DECODER_INPUTS,
                                                   DECODER_OUTPUTS, DECODER_STATES, description)
@@ -781,7 +792,8 @@ def main() -> None:
     (args.output / ".aether").mkdir()
     manifest_path = args.output / ".aether/aether.json"
     template_sha = qg.sha256_file(args.output / "tokenizer/chat_template.jinja")
-    doc = (text_manifest(files, report, args.platform, prec, template_sha, args.step_function) if args.text_only
+    doc = (text_manifest(files, report, args.platform, prec, template_sha, args.step_function, args.logits_rows)
+           if args.text_only
            else manifest(files, report, args.platform, prec, cfg, template_sha=template_sha, slots=args.slots,
                          images=args.images))
     manifest_path.write_text(json.dumps(doc, indent=2) + "\n")
