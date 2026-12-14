@@ -163,6 +163,28 @@ enum SpeculationTarget {
         return try await hybrid.checkpoint()
     }
 
+    /// After a verification feed of `fedCount` tokens from `base` that kept the first `kept`: an attention-only
+    /// target rewinds past the rest. A hybrid that rejected some rolls back to the checkpoint and, while `kept` holds
+    /// at most `deferUpTo` tokens, leaves them unfed: the next verification feed carries them for almost nothing (a
+    /// feed of a few tokens costs about one step), where feeding them now would cost a whole extra call.
+    static func settle(_ target: any LanguageEngine, fedCount: Int, kept: [Int32], after base: Int,
+                       checkpoint: EngineSnapshot?, deferUpTo: Int) async throws(AetherError)
+    {
+        guard kept.count < fedCount else { return }
+        if let checkpoint, let hybrid = target as? any RecurrentCheckpointing {
+            try await hybrid.rollback(to: checkpoint)
+            if kept.count > deferUpTo { _ = try await target.prefill(kept, logits: .none) }
+        } else {
+            try await target.rewind(to: base + kept.count)
+        }
+    }
+
+    /// Feeds the chosen tokens the target doesn't hold yet, up to `end` (a hybrid's deferred tokens).
+    static func catchUp(_ target: any LanguageEngine, _ chosen: [Int32], to end: Int) async throws(AetherError) {
+        let position = await target.position
+        if position < end { _ = try await target.prefill(Array(chosen[position..<end]), logits: .none) }
+    }
+
     /// Leaves the target holding `kept` after `base` (the checkpoint's position), from wherever it is past there.
     static func keep(_ target: any LanguageEngine, _ kept: [Int32], after base: Int, checkpoint: EngineSnapshot?)
         async throws(AetherError)
@@ -211,8 +233,8 @@ public struct SpeculationSummary: Sendable, Hashable {
 /// the target's argmax, and the target's own argmax at the first disagreement (or after the last proposal) follows
 /// them. So every token returned is the target's greedy choice, exactly as stepping would produce, and each round
 /// returns at least one. The target is then rewound past the rejected proposals; a hybrid target (recurrent state,
-/// ``RecurrentCheckpointing``) is checkpointed before the feed and, after a rejection, rolled back and fed the kept
-/// tokens again.
+/// ``RecurrentCheckpointing``) is checkpointed before the feed and, after a rejection, rolled back, and the next
+/// round's feed carries the kept tokens again ahead of its proposals.
 ///
 /// Needs a target whose feeds can return every row (`LogitsSelection.all`). A target that
 /// refuses that (a `rows: last` graph) is detected on the first round, before anything is fed, and the rest of the
@@ -263,7 +285,7 @@ public struct SpeculativeGreedyDecoder {
         }
         if pending.isEmpty {
             // At capacity the newest chosen token can't be fed: the reply ends there, as stepping would end it.
-            guard await target.position < target.maxCapacity else { return nil }
+            guard chosen.count <= target.maxCapacity else { return nil }
             try await round()
         }
         if fallback { return try await next() }
@@ -283,17 +305,20 @@ public struct SpeculativeGreedyDecoder {
         if let reason = SpeculationTarget.oneTokenPerCall(target) {
             summary.fallback = reason
             fallback = true
+            try await SpeculationTarget.catchUp(target, chosen, to: chosen.count - 1)
             try await target.beginGreedy(first: chosen[chosen.count - 1], limit: remaining)
             return
         }
         let position = await target.position
+        // The chosen tokens the target doesn't hold: the newest, and on a hybrid the tokens a rejection left unfed.
+        let unfed = Array(chosen[position...])
         let room = target.maxCapacity - position
-        // The round returns accepted + 1 tokens; feeding the newest chosen token and k proposals needs k + 1 slots.
-        let k = max(0, min(draftTokens, remaining - 1, room - 1))
+        // The round returns accepted + 1 tokens; feeding the unfed tokens and k proposals needs that many slots.
+        let k = max(0, min(draftTokens, remaining - 1, room - unfed.count))
         var proposals = try await draft.propose(after: chosen, count: k)
         // A draft token outside the target's head can't be accepted: stop the proposals there.
         if let bad = proposals.firstIndex(where: { $0 < 0 || Int($0) >= target.vocab }) { proposals.removeSubrange(bad...) }
-        let fed = [chosen[chosen.count - 1]] + proposals
+        let fed = unfed + proposals
         roundStart = (position, try await SpeculationTarget.checkpoint(target))
         let logits: Logits
         do throws(AetherError) {
@@ -305,23 +330,27 @@ public struct SpeculativeGreedyDecoder {
             // Refused before anything was fed: decode the rest on the target's own greedy path.
             summary.fallback = "the target returns one logits row per feed (\(found))"
             fallback = true
+            try await SpeculationTarget.catchUp(target, chosen, to: chosen.count - 1)
             try await target.beginGreedy(first: chosen[chosen.count - 1], limit: remaining)
             return
         }
         guard logits.rows == fed.count else {
             throw .manifestMismatch(field: "logits rows", expected: "\(fed.count)", found: "\(logits.rows)")
         }
+        // The row after the newest chosen token checks the first proposal.
+        let offset = unfed.count - 1
         var accepted = 0
-        var next = try Logits.argmax(logits.row(0))
+        var next = try Logits.argmax(logits.row(offset))
         while accepted < proposals.count, next == proposals[accepted] {
             accepted += 1
-            next = try Logits.argmax(logits.row(accepted))
+            next = try Logits.argmax(logits.row(offset + accepted))
         }
         summary.rounds += 1
         summary.drafted += proposals.count
         summary.accepted += accepted
-        // Keep the newest chosen token and the accepted proposals; drop the rejected ones.
-        try await SpeculationTarget.keep(target, Array(fed.prefix(1 + accepted)), after: position, checkpoint: roundStart.checkpoint)
+        // Keep the unfed tokens and the accepted proposals; drop the rejected ones.
+        try await SpeculationTarget.settle(target, fedCount: fed.count, kept: Array(fed.prefix(unfed.count + accepted)),
+                                           after: position, checkpoint: roundStart.checkpoint, deferUpTo: draftTokens)
         pending = Array(proposals.prefix(accepted)) + [next]
     }
 
@@ -337,7 +366,10 @@ public struct SpeculativeGreedyDecoder {
         }
         // context + [first] + returned.dropLast(): the first token is fed once anything followed it.
         let fed = start + returned
-        if await target.position != fed {
+        let position = await target.position
+        if position < fed {
+            try await SpeculationTarget.catchUp(target, chosen, to: fed)
+        } else if position > fed {
             let base = min(roundStart.position, fed)
             try await SpeculationTarget.keep(target, Array(chosen[base..<fed]), after: base, checkpoint: roundStart.checkpoint)
         }

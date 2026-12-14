@@ -165,7 +165,7 @@ public struct SpeculativeSampler {
     public mutating func next() async throws(AetherError) -> Int32? {
         guard !ended, remaining > 0, !Task.isCancelled else { return nil }
         if pending.isEmpty {
-            guard await target.position < target.maxCapacity else { return nil }
+            guard chosen.count <= target.maxCapacity else { return nil }
             try await round()
         }
         let token = pending.removeFirst()
@@ -177,18 +177,20 @@ public struct SpeculativeSampler {
 
     private mutating func round() async throws(AetherError) {
         let position = await target.position
+        // The chosen tokens the target doesn't hold: the newest, and on a hybrid the tokens a rejection left unfed.
+        let unfed = Array(chosen[position...])
         let room = target.maxCapacity - position
         let width = target.vocab
         if !oneRow, let reason = SpeculationTarget.oneTokenPerCall(target) {
             summary.fallback = reason
             oneRow = true
         }
-        let k = oneRow ? 0 : max(0, min(draftTokens, remaining - 1, room - 1))
+        let k = oneRow ? 0 : max(0, min(draftTokens, remaining - 1, room - unfed.count))
         let drafted = try await draft.sample(after: chosen, count: k, parameters: parameters, constraint: constraint,
                                              width: width, rng: rng)
         rng = drafted.rng
         let proposals = drafted.tokens
-        let fed = [chosen[chosen.count - 1]] + proposals
+        let fed = unfed + proposals
         roundStart = (position, try await SpeculationTarget.checkpoint(target))
         let logits: Logits
         do throws(AetherError) {
@@ -205,10 +207,11 @@ public struct SpeculativeSampler {
         guard logits.rows == fed.count else {
             throw .manifestMismatch(field: "logits rows", expected: "\(fed.count)", found: "\(logits.rows)")
         }
+        let offset = unfed.count - 1
         var accepted = 0
         var next: Int32?
         for (i, token) in proposals.enumerated() {
-            let p = try TokenDistribution(row: logits.row(i), parameters: parameters, constraint: constraint, width: width)
+            let p = try TokenDistribution(row: logits.row(offset + i), parameters: parameters, constraint: constraint, width: width)
             let check = TokenDistribution.verify(token, target: p, draft: drafted.distributions[i], rng: &rng)
             if !check.accepted {
                 next = check.token
@@ -217,7 +220,7 @@ public struct SpeculativeSampler {
             accepted += 1
         }
         if next == nil {
-            let p = try TokenDistribution(row: logits.row(accepted), parameters: parameters, constraint: constraint, width: width)
+            let p = try TokenDistribution(row: logits.row(offset + accepted), parameters: parameters, constraint: constraint, width: width)
             next = p.draw(rng.nextUnit())
         }
         if !oneRow {
@@ -225,7 +228,8 @@ public struct SpeculativeSampler {
             summary.drafted += proposals.count
             summary.accepted += accepted
         }
-        try await SpeculationTarget.keep(target, Array(fed.prefix(1 + accepted)), after: position, checkpoint: roundStart.checkpoint)
+        try await SpeculationTarget.settle(target, fedCount: fed.count, kept: Array(fed.prefix(unfed.count + accepted)),
+                                           after: position, checkpoint: roundStart.checkpoint, deferUpTo: draftTokens)
         pending = Array(proposals.prefix(accepted)) + [next!]
     }
 
@@ -235,7 +239,10 @@ public struct SpeculativeSampler {
         guard !ended else { return returned }
         ended = true
         let fed = start + returned
-        if await target.position != fed {
+        let position = await target.position
+        if position < fed {
+            try await SpeculationTarget.catchUp(target, chosen, to: fed)
+        } else if position > fed {
             let base = min(roundStart.position, fed)
             try await SpeculationTarget.keep(target, Array(chosen[base..<fed]), after: base, checkpoint: roundStart.checkpoint)
         }
