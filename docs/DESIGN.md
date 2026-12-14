@@ -555,7 +555,7 @@ phonemes into 24 kHz float32 PCM (`GeneratedAudio`):
 **Speech recognition (#229, in progress; first model Parakeet TDT 0.6B v3).** The shared input half lives in
 AetherRuntime beside `ImageInput`, so any module that takes audio uses it:
 
-- `AudioInput`: samples, a `GeneratedAudio` or a file (`AVAudioFile`), checked against `maximumDuration` (an hour by
+- `AudioInput`: samples, a `GeneratedAudio` or a file (Audio Toolbox's `ExtAudioFile`; AVFAudio would leak CoreMedia conformances into the API baseline), checked against `maximumDuration` (an hour by
   default) before decoding; `monoSamples(sampleRate:)` averages the channels and resamples.
 - `AudioResampler`: SciPy's `resample_poly` (Kaiser β 5 `firwin`, polyphase, in Double), the one filter the kit checks.
 - `LogMelSpectrogram`: the `preprocess.audio` recipe (MANIFEST.md §2.5), one pipeline that covers NeMo/Parakeet and

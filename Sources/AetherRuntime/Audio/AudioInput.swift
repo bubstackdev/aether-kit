@@ -1,4 +1,4 @@
-import AVFAudio
+import AudioToolbox
 public import Foundation
 
 // The speech-recognition drivers' audio input (DESIGN.md §6.7): what an app hands over, and its decode to mono float32
@@ -39,7 +39,7 @@ public struct AudioInput: Sendable {
         self.maximumDuration = maximumDuration
     }
 
-    /// An audio file in any format `AVAudioFile` reads (WAV, AIFF, CAF, M4A/AAC, MP3, FLAC, …), decoded to float32 at
+    /// An audio file in any format Core Audio reads (WAV, AIFF, CAF, M4A/AAC, MP3, FLAC, …), decoded to float32 at
     /// its own rate.
     public init(contentsOf url: URL, maximumDuration: Duration = AudioInput.defaultMaximumDuration) {
         source = .file(url)
@@ -86,35 +86,69 @@ public struct AudioInput: Sendable {
         }
     }
 
+    /// Decodes with Audio Toolbox's `ExtAudioFile` to interleaved float32 at the file's own rate. (Not `AVAudioFile`:
+    /// AVFAudio brings CoreMedia's conformances on `Array` into every module above this one.)
     func read(_ url: URL) throws(AetherError) -> (channels: [[Float]], sampleRate: Int) {
         let name = url.lastPathComponent
-        let file: AVAudioFile
-        do {
-            file = try AVAudioFile(forReading: url, commonFormat: .pcmFormatFloat32, interleaved: false)
-        } catch {
-            throw .invalidInput("\(name) is not an audio file this platform reads: \(error.localizedDescription)")
+        var opened: ExtAudioFileRef?
+        guard ExtAudioFileOpenURL(url as CFURL, &opened) == noErr, let file = opened else {
+            throw .invalidInput("\(name) is not an audio file this platform reads")
         }
-        let format = file.processingFormat
-        let rate = format.sampleRate
+        defer { ExtAudioFileDispose(file) }
+
+        var source = AudioStreamBasicDescription()
+        var size = UInt32(MemoryLayout<AudioStreamBasicDescription>.size)
+        guard ExtAudioFileGetProperty(file, kExtAudioFileProperty_FileDataFormat, &size, &source) == noErr else {
+            throw .invalidInput("\(name) has no readable audio format")
+        }
+        let rate = source.mSampleRate
         guard rate.rounded() == rate, rate >= 1, rate <= Double(AudioResampler.sampleRates.upperBound) else {
             throw .invalidInput("\(name) has a sample rate of \(rate) Hz; whole rates in \(AudioResampler.sampleRates) are supported")
         }
-        let frames = Int(file.length), channelCount = Int(format.channelCount)
+        let channelCount = Int(source.mChannelsPerFrame)
+        var length: Int64 = 0
+        size = UInt32(MemoryLayout<Int64>.size)
+        guard ExtAudioFileGetProperty(file, kExtAudioFileProperty_FileLengthFrames, &size, &length) == noErr else {
+            throw .invalidInput("\(name) has no readable length")
+        }
+        // The length is an estimate for some compressed formats; the read below stops at the real end.
+        try check(frames: max(Int(length), 1), channels: channelCount, sampleRate: Int(rate), name: name)
+
+        let bytesPerFrame = UInt32(4 * channelCount)
+        var client = AudioStreamBasicDescription(
+            mSampleRate: rate, mFormatID: kAudioFormatLinearPCM, mFormatFlags: kAudioFormatFlagIsFloat | kAudioFormatFlagIsPacked,
+            mBytesPerPacket: bytesPerFrame, mFramesPerPacket: 1, mBytesPerFrame: bytesPerFrame,
+            mChannelsPerFrame: UInt32(channelCount), mBitsPerChannel: 32, mReserved: 0)
+        guard ExtAudioFileSetProperty(
+            file, kExtAudioFileProperty_ClientDataFormat, UInt32(MemoryLayout<AudioStreamBasicDescription>.size), &client) == noErr
+        else {
+            throw .invalidInput("\(name) cannot be decoded to float32")
+        }
+
+        let chunk = 32_768
+        let limit = Int(length) + chunk
+        var interleaved: [Float] = []
+        interleaved.reserveCapacity(Int(length) * channelCount)
+        var scratch = [Float](repeating: 0, count: chunk * channelCount)
+        while true {
+            var frames = UInt32(chunk)
+            let status = scratch.withUnsafeMutableBytes { raw -> OSStatus in
+                var list = AudioBufferList(
+                    mNumberBuffers: 1,
+                    mBuffers: AudioBuffer(mNumberChannels: UInt32(channelCount), mDataByteSize: UInt32(raw.count), mData: raw.baseAddress))
+                return ExtAudioFileRead(file, &frames, &list)
+            }
+            guard status == noErr else { throw .invalidInput("\(name) could not be decoded (OSStatus \(status))") }
+            if frames == 0 { break }
+            interleaved.append(contentsOf: scratch[0..<(Int(frames) * channelCount)])
+            let decoded = interleaved.count / channelCount
+            if decoded > limit {
+                try check(frames: decoded, channels: channelCount, sampleRate: Int(rate), name: name)
+            }
+        }
+        let frames = interleaved.count / channelCount
         try check(frames: frames, channels: channelCount, sampleRate: Int(rate), name: name)
-        guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(frames)) else {
-            throw .capacity(what: "\(name) samples", needed: Int64(frames) * Int64(channelCount) * 4, available: 0)
-        }
-        do {
-            try file.read(into: buffer)
-        } catch {
-            throw .invalidInput("\(name) could not be decoded: \(error.localizedDescription)")
-        }
-        guard let data = buffer.floatChannelData else {
-            throw .invalidInput("\(name) did not decode to float32 samples")
-        }
-        let read = Int(buffer.frameLength)
-        guard read > 0 else { throw .invalidInput("\(name) is empty") }
-        let channels = (0..<channelCount).map { Array(UnsafeBufferPointer(start: data[$0], count: read)) }
+        let channels = (0..<channelCount).map { c in (0..<frames).map { interleaved[$0 * channelCount + c] } }
         guard channels.allSatisfy({ $0.allSatisfy(\.isFinite) }) else {
             throw .invalidInput("\(name) has a non-finite sample")
         }
