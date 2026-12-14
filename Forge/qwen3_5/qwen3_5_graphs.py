@@ -628,7 +628,7 @@ class Decoder(nn.Module):
         # A gather, not a slice of S - 1 rows: torch.export specializes sizes 0 and 1, so a derived S - 1 axis would
         # force S >= 3 on the dynamic token axis.
         rows = torch.arange(s, device=hidden.device)
-        shifted = self.fed_ids[(rows + 1) % s]  # the last row wraps to row 0, replaced below
+        shifted = self.fed_ids[mod(rows + 1, s)]  # the last row wraps to row 0, replaced below
         last = logits[0, -1].argmax(-1).to(torch.int32)
         ids = torch.where(rows == s - 1, last, shifted)
         e = self.embed_text(ids)[None]
