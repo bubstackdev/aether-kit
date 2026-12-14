@@ -61,6 +61,19 @@ extension LanguageEngine {
     }
 }
 
+/// An engine with recurrent state that can go back to an earlier position cheaply: a checkpoint holds the recurrent
+/// states alone (the attention KV rows up to its position stay valid), and a rollback restores them and moves the
+/// position back. What speculative decoding needs on a hybrid model, where ``LanguageEngine/rewind(to:)`` refuses a
+/// partial rewind and a full ``LanguageEngine/snapshot()`` copies the KV too. On a model without recurrent state a
+/// checkpoint holds nothing, and a rollback is a rewind.
+public protocol RecurrentCheckpointing: LanguageEngine {
+    /// The recurrent states at ``LanguageEngine/position``.
+    func checkpoint() async throws(AetherError) -> EngineSnapshot
+    /// Back to `checkpoint`'s position (at or before the current one) with its recurrent states. Only this engine's
+    /// checkpoints; a refused call changes nothing.
+    func rollback(to checkpoint: EngineSnapshot) async throws(AetherError)
+}
+
 /// An engine's state at one position (``LanguageEngine/snapshot()``): `Sendable`, opaque outside the engine that took
 /// it. Only that engine can restore it.
 public struct EngineSnapshot: Sendable {

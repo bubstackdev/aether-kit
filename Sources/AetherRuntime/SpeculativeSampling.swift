@@ -133,6 +133,7 @@ public struct SpeculativeSampler {
     private let start: Int
     private var oneRow = false
     private var ended = false
+    private var roundStart: (position: Int, checkpoint: EngineSnapshot?) = (0, nil)
 
     /// `context`: the tokens the target holds; `first`: the caller's draw from the context's last logits, not yet fed;
     /// `limit`: the most tokens to return after it. `constraint` applies to every token (a padded head's
@@ -141,8 +142,8 @@ public struct SpeculativeSampler {
         target: any LanguageEngine, draft: DraftModel, draftTokens: Int, parameters: SamplingParameters,
         constraint: TokenConstraint = .unconstrained, context: [Int32], first: Int32, limit: Int
     ) throws(AetherError) {
-        guard !target.hasRecurrentState else {
-            throw .unsupportedOperation("speculative decoding on a target with recurrent state (snapshot verification is later work)")
+        guard SpeculationTarget.supports(target) else {
+            throw .unsupportedOperation("speculative decoding on a target with recurrent state and no checkpoints")
         }
         guard draftTokens >= 1 else { throw .generation(.invalidParameters("draftTokens \(draftTokens); at least 1")) }
         guard !parameters.isGreedy, parameters.repetitionPenalty == 1 else {
@@ -184,6 +185,7 @@ public struct SpeculativeSampler {
         rng = drafted.rng
         let proposals = drafted.tokens
         let fed = [chosen[chosen.count - 1]] + proposals
+        roundStart = (position, try await SpeculationTarget.checkpoint(target))
         let logits: Logits
         do throws(AetherError) {
             guard let rows = try await target.prefill(fed, logits: .all) else {
@@ -219,7 +221,7 @@ public struct SpeculativeSampler {
             summary.drafted += proposals.count
             summary.accepted += accepted
         }
-        try await target.rewind(to: position + 1 + accepted)
+        try await SpeculationTarget.keep(target, Array(fed.prefix(1 + accepted)), after: position, checkpoint: roundStart.checkpoint)
         pending = Array(proposals.prefix(accepted)) + [next!]
     }
 
@@ -229,7 +231,10 @@ public struct SpeculativeSampler {
         guard !ended else { return returned }
         ended = true
         let fed = start + returned
-        if await target.position != fed { try await target.rewind(to: fed) }
+        if await target.position != fed {
+            let base = min(roundStart.position, fed)
+            try await SpeculationTarget.keep(target, Array(chosen[base..<fed]), after: base, checkpoint: roundStart.checkpoint)
+        }
         return returned
     }
 }

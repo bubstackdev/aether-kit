@@ -1,30 +1,33 @@
 /// A small model that drafts tokens for a larger one (speculative decoding, issue #225): the draft proposes a few
-/// tokens greedily, the target checks them all in one feed, and every token the target agrees with costs one draft
-/// step instead of one target step. The output is the target's own: speculation changes how fast tokens come, never
-/// which ones.
+/// tokens, the target checks them all in one feed, and every token the target agrees with costs one draft step instead
+/// of one target step. Greedy output is the target's own (speculation changes how fast tokens come, never which ones);
+/// sampled output keeps the target's distribution.
 ///
 /// A `DraftModel` owns its engine and a mirror of the tokens that engine holds, so consecutive requests (and
-/// consecutive rounds of one request) reuse the draft's state by rewinding to the longest common prefix. The draft
-/// must share the target's tokenizer (Qwen3 0.6B drafting for Qwen3 4B): its token ids are read as the target's.
-/// One draft can serve several generators; its calls are serialized by the actor, and a context switch costs a
-/// rewind and a prefill.
-///
-/// The draft engine must not have recurrent state (it is rewound to arbitrary positions every round).
+/// consecutive rounds of one request) reuse the draft's state: by rewinding to the longest common prefix, or on a
+/// hybrid draft (recurrent state, ``RecurrentCheckpointing``) by rolling back to the checkpoint taken where its last
+/// proposals began. The draft must share the target's tokenizer (Qwen3 0.6B drafting for Qwen3 4B, Qwen3.5 0.8B for
+/// Qwen3.6 27B): its token ids are read as the target's. One draft can serve several generators; its calls are
+/// serialized by the actor, and a context switch costs a rewind and a prefill.
 public actor DraftModel {
     public nonisolated let engine: any LanguageEngine
     /// The tokens the draft engine holds (its position, when `valid`).
     var mirror: [Int32] = []
     private var valid = true
+    /// A hybrid draft's recurrent states where its last proposals began (or its last prefill ended), and the tokens
+    /// held there.
+    private var checkpoint: (state: EngineSnapshot, tokens: Int)?
 
     /// Forgets the state after a failure: the next call starts the draft over.
     func invalidate() {
         valid = false
         mirror = []
+        checkpoint = nil
     }
 
     public init(engine: any LanguageEngine) throws(AetherError) {
-        guard !engine.hasRecurrentState else {
-            throw .unsupportedOperation("a draft model with recurrent state (speculation rewinds the draft every round)")
+        guard !engine.hasRecurrentState || engine is any RecurrentCheckpointing else {
+            throw .unsupportedOperation("a draft model with recurrent state and no checkpoints (speculation rolls the draft back every round)")
         }
         self.engine = engine
     }
@@ -38,15 +41,42 @@ public actor DraftModel {
     public func prefill(_ context: [Int32]) async throws(AetherError) {
         guard context.count < engine.maxCapacity else { return }
         try await sync(to: context, fed: context.count)
+        try await mark()
     }
 
-    /// Rewinds to the common prefix of the mirror and `context.prefix(fed)`, then feeds the rest of that prefix.
+    /// Takes a hybrid draft's checkpoint at its position.
+    private func mark() async throws(AetherError) {
+        guard engine.hasRecurrentState, let engine = engine as? any RecurrentCheckpointing else { return }
+        do throws(AetherError) {
+            checkpoint = (try await engine.checkpoint(), mirror.count)
+        } catch {
+            invalidate()
+            throw error
+        }
+    }
+
+    /// Brings the engine to `context.prefix(fed)`: back to the longest common prefix with the mirror (a rewind, or on
+    /// a hybrid the checkpoint at or before it, else a reset), then feeds the rest.
     func sync(to context: [Int32], fed: Int) async throws(AetherError) {
         do throws(AetherError) {
             let position = await engine.position
-            var keep = valid && position == mirror.count ? Self.commonPrefix(mirror, context, limit: fed) : 0
+            let ahead = await engine.stateRanAhead
+            var keep = valid && !ahead && position == mirror.count ? Self.commonPrefix(mirror, context, limit: fed) : 0
             if keep > position { keep = position }
-            try await engine.rewind(to: keep)
+            if engine.hasRecurrentState {
+                if keep < mirror.count || !valid || ahead {
+                    if let checkpoint, checkpoint.tokens <= keep, let hybrid = engine as? any RecurrentCheckpointing {
+                        try await hybrid.rollback(to: checkpoint.state)
+                        keep = checkpoint.tokens
+                    } else {
+                        try await engine.reset()
+                        keep = 0
+                        checkpoint = nil
+                    }
+                }
+            } else {
+                try await engine.rewind(to: keep)
+            }
             mirror = Array(context.prefix(keep))
             valid = true
             if keep < fed {
@@ -54,8 +84,7 @@ public actor DraftModel {
                 mirror = Array(context.prefix(fed))
             }
         } catch {
-            valid = false
-            mirror = []
+            invalidate()
             throw error
         }
     }
@@ -70,24 +99,35 @@ public actor DraftModel {
         let count = min(count, room - 1)
         guard count > 0 else { return [] }
         try await sync(to: context, fed: fed)
+        try await mark()
         do throws(AetherError) {
             var drafted: [Int32] = []
             drafted.reserveCapacity(count)
-            try await engine.beginGreedy(first: first, limit: count)
-            do throws(AetherError) {
-                while drafted.count < count, let next = try await engine.nextGreedy() { drafted.append(next) }
-            } catch {
-                _ = try? await engine.endGreedy()
-                throw error
+            if engine.hasRecurrentState {
+                // Host steps: a pipelined decode could run the recurrent state past the last token it returns.
+                var last = first
+                while drafted.count < count {
+                    let row = try await engine.step(last)
+                    mirror.append(last)
+                    last = try Logits.argmax(row.last)
+                    drafted.append(last)
+                }
+            } else {
+                try await engine.beginGreedy(first: first, limit: count)
+                do throws(AetherError) {
+                    while drafted.count < count, let next = try await engine.nextGreedy() { drafted.append(next) }
+                } catch {
+                    _ = try? await engine.endGreedy()
+                    throw error
+                }
+                try await engine.endGreedy()
+                // Fed: `first` and every drafted token but the last.
+                mirror = context + drafted.dropLast()
             }
-            try await engine.endGreedy()
-            // Fed: `first` and every drafted token but the last.
-            mirror = context + drafted.dropLast()
             valid = await engine.position == mirror.count
             return drafted
         } catch {
-            valid = false
-            mirror = []
+            invalidate()
             throw error
         }
     }
@@ -96,6 +136,36 @@ public actor DraftModel {
         var n = 0
         while n < a.count, n < b.count, n < limit, a[n] == b[n] { n += 1 }
         return n
+    }
+}
+
+/// The target side of a round, shared by the greedy and sampled decoders: a hybrid target (recurrent state) is
+/// checkpointed before each verification feed and, when a proposal is rejected, rolled back and fed the kept tokens
+/// again; an attention-only one is rewound.
+enum SpeculationTarget {
+    static func supports(_ target: any LanguageEngine) -> Bool {
+        !target.hasRecurrentState || target is any RecurrentCheckpointing
+    }
+
+    static func checkpoint(_ target: any LanguageEngine) async throws(AetherError) -> EngineSnapshot? {
+        guard target.hasRecurrentState else { return nil }
+        guard let hybrid = target as? any RecurrentCheckpointing else {
+            throw .unsupportedOperation("speculative decoding on a target with recurrent state and no checkpoints")
+        }
+        return try await hybrid.checkpoint()
+    }
+
+    /// Leaves the target holding `kept` after `base` (the checkpoint's position), from wherever it is past there.
+    static func keep(_ target: any LanguageEngine, _ kept: [Int32], after base: Int, checkpoint: EngineSnapshot?)
+        async throws(AetherError)
+    {
+        guard await target.position != base + kept.count else { return }
+        if let checkpoint, let hybrid = target as? any RecurrentCheckpointing {
+            try await hybrid.rollback(to: checkpoint)
+            if !kept.isEmpty { _ = try await target.prefill(kept, logits: .none) }
+        } else {
+            try await target.rewind(to: base + kept.count)
+        }
     }
 }
 
@@ -132,9 +202,11 @@ public struct SpeculationSummary: Sendable, Hashable {
 /// and the proposals in one call, reading one logits row per fed token; the proposals are accepted while they equal
 /// the target's argmax, and the target's own argmax at the first disagreement (or after the last proposal) follows
 /// them. So every token returned is the target's greedy choice, exactly as stepping would produce, and each round
-/// returns at least one. The target is then rewound past the rejected proposals.
+/// returns at least one. The target is then rewound past the rejected proposals; a hybrid target (recurrent state,
+/// ``RecurrentCheckpointing``) is checkpointed before the feed and, after a rejection, rolled back and fed the kept
+/// tokens again.
 ///
-/// Needs a target without recurrent state whose feeds can return every row (`LogitsSelection.all`). A target that
+/// Needs a target whose feeds can return every row (`LogitsSelection.all`). A target that
 /// refuses that (a `rows: last` graph) is detected on the first round, before anything is fed, and the rest of the
 /// reply runs on the target's own greedy path (``SpeculationSummary/fallback`` says why).
 public struct SpeculativeGreedyDecoder {
@@ -154,14 +226,16 @@ public struct SpeculativeGreedyDecoder {
     /// The target's own greedy decode, once speculation fell back to it.
     private var fallback = false
     private var ended = false
+    /// A hybrid target's recurrent states where the current round began, and that position.
+    private var roundStart: (position: Int, checkpoint: EngineSnapshot?) = (0, nil)
 
     /// `context`: the tokens the target holds (its position must equal `context.count`); `first`: the caller's pick
     /// from the context's last logits, not yet fed; `limit`: the most tokens to return after it.
     public init(target: any LanguageEngine, draft: DraftModel, draftTokens: Int, context: [Int32], first: Int32, limit: Int)
         throws(AetherError)
     {
-        guard !target.hasRecurrentState else {
-            throw .unsupportedOperation("speculative decoding on a target with recurrent state (snapshot verification is later work)")
+        guard SpeculationTarget.supports(target) else {
+            throw .unsupportedOperation("speculative decoding on a target with recurrent state and no checkpoints")
         }
         guard draftTokens >= 1 else { throw .generation(.invalidParameters("draftTokens \(draftTokens); at least 1")) }
         self.target = target
@@ -206,6 +280,7 @@ public struct SpeculativeGreedyDecoder {
         // A draft token outside the target's head can't be accepted: stop the proposals there.
         if let bad = proposals.firstIndex(where: { $0 < 0 || Int($0) >= target.vocab }) { proposals.removeSubrange(bad...) }
         let fed = [chosen[chosen.count - 1]] + proposals
+        roundStart = (position, try await SpeculationTarget.checkpoint(target))
         let logits: Logits
         do throws(AetherError) {
             guard let rows = try await target.prefill(fed, logits: .all) else {
@@ -232,7 +307,7 @@ public struct SpeculativeGreedyDecoder {
         summary.drafted += proposals.count
         summary.accepted += accepted
         // Keep the newest chosen token and the accepted proposals; drop the rejected ones.
-        try await target.rewind(to: position + 1 + accepted)
+        try await SpeculationTarget.keep(target, Array(fed.prefix(1 + accepted)), after: position, checkpoint: roundStart.checkpoint)
         pending = Array(proposals.prefix(accepted)) + [next]
     }
 
@@ -248,7 +323,10 @@ public struct SpeculativeGreedyDecoder {
         }
         // context + [first] + returned.dropLast(): the first token is fed once anything followed it.
         let fed = start + returned
-        if await target.position != fed { try await target.rewind(to: fed) }
+        if await target.position != fed {
+            let base = min(roundStart.position, fed)
+            try await SpeculationTarget.keep(target, Array(chosen[base..<fed]), after: base, checkpoint: roundStart.checkpoint)
+        }
         return returned
     }
 }

@@ -145,6 +145,24 @@ struct SpeculativeSamplingTests {
         #expect(run.summary.rounds == 0)
     }
 
+    /// A hybrid target and draft: a seed gives the same reply as on attention-only engines with the same rows (the
+    /// rows don't depend on the recurrent state here, so this checks the rollbacks keep positions and draws in step).
+    @Test func hybridsSampleTheSameReplies() async throws {
+        let (target, draft) = try await Self.engines(draftSalt: 5)
+        var t = FakeLM.Config(vocab: Self.vocab, recurrent: true)
+        t.rowOverride = Self.softRow(salt: 0)
+        var d = FakeLM.Config(vocab: Self.vocab, recurrent: true)
+        d.rowOverride = Self.softRow(salt: 5)
+        let hybridTarget = try await T.engine(t).0
+        let hybridDraft = try DraftModel(engine: try await T.engine(d).0)
+        for seed in [1, 2, 3] as [UInt64] {
+            let a = try await Self.run(target, draft, prompt: [3, 1, 4, 1, 5], seed: seed, limit: 14)
+            let b = try await Self.run(hybridTarget, hybridDraft, prompt: [3, 1, 4, 1, 5], seed: seed, limit: 14)
+            #expect(a.tokens == b.tokens)
+            #expect(a.summary == b.summary)
+        }
+    }
+
     @Test func greedyOrAPenaltyIsRefused() async throws {
         let (target, draft) = try await Self.engines(draftSalt: 5)
         #expect(throws: AetherError.self) {

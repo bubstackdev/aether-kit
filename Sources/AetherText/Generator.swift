@@ -18,7 +18,8 @@ public struct GenerationParameters: Sendable {
     /// The reply's GPU priority (absent: `.medium`). Keep the job to change it while the reply waits for the GPU.
     public var job: GPUJob?
     /// Speculative decoding with a draft model (off by default). Used without a repetition penalty or a logits
-    /// processor, on a text-only prompt, on a target without recurrent state; other replies ignore it, and
+    /// processor, on a text-only prompt, on a target without recurrent state or with checkpoints (a hybrid
+    /// ``DecoderEngine``); other replies ignore it, and
     /// ``GenerationSummary/speculation`` stays nil. Greedy replies are the same tokens as without it
     /// (``SpeculativeGreedyDecoder``). Sampled replies come from the same distribution (``SpeculativeSampler``), but a
     /// seed gives other draws than without it. Set it on a value (the frozen initializer has no parameter for it).
@@ -563,7 +564,7 @@ public actor Generator {
         // round a prefill: the draft resyncs then).
         // Speculation takes plain greedy and plain sampling (no penalty, no processor) of a text prompt.
         let speculable = processors.isEmpty && parameters.sampling.repetitionPenalty == 1 && imaging == nil
-            && !engine.hasRecurrentState
+            && (!engine.hasRecurrentState || engine is any RecurrentCheckpointing)
         let speculation = speculable ? parameters.speculation : nil
         do {
             async let first = Self.begin(processors, history, base: base)
