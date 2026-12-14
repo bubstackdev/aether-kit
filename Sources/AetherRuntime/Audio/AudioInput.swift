@@ -1,4 +1,4 @@
-import AVFoundation
+import AVFAudio
 public import Foundation
 
 // The speech-recognition drivers' audio input (DESIGN.md §6.7): what an app hands over, and its decode to mono float32
