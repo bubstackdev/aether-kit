@@ -11,6 +11,10 @@ private let mtpSpeculationGateEnabled = ProcessInfo.processInfo.environment["AET
 ///     AETHER_GATES=1 AETHER_QWEN35_MTP_TARGET=<export> scripts/gpu-lease -- swift test -c release \
 ///         -Xswiftc -enable-testing --scratch-path .build-release --no-parallel --filter MTPSpeculationGateTests
 ///
+/// 2026-12-14, M-series Mac (64 GB), release: Qwen3.6 27B (abliterated, 8-bit head) greedy 19.4 → 29.2 tok/s
+/// (acceptance 0.86, 1.6–1.9 tokens a feed), sampled 16.0 → 22.4 tok/s (0.84); Qwen3.5 0.8B (8-bit) greedy 80.8 →
+/// 108.1 tok/s (0.69), sampled 65.6 → 77.0 tok/s.
+///
 /// **The bar.** No fallback, and every speculative greedy reply equals the plain one up to a near tie of the target's
 /// (top-1 minus top-2 below 0.1). Speed and acceptance are printed (`GATE mtp-spec …`), not gated.
 @Suite("MTP speculative decoding gate", .serialized, .enabled(if: mtpSpeculationGateEnabled))

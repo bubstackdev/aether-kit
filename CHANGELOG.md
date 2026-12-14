@@ -89,7 +89,9 @@
   there is no draft model to load or step. Greedy replies stay the target's own; sampled ones keep its distribution
   (the draft is a point mass, kept with probability p). `mtp_probe_qwen3_5.py` pinned the head's wiring (the
   post-norm hidden state, the embedding first): it guesses Qwen3.5-0.8B's greedy token after next 75% of the time.
-  API-additive. (#225)
+  `MTPSpeculationGateTests`: on Qwen3.6 27B greedy went from 19.4 to 29.2 tok/s (86% of drafts kept) and sampled from
+  16.0 to 22.4 tok/s, against about 22 and 18 with Qwen3.5 0.8B as a draft model; on the 0.8B itself, 80.8 to 108.1
+  tok/s. API-additive. (#225)
 
 ## 0.3.0 — 2026-12-04
 
