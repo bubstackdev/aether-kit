@@ -10,6 +10,5338 @@
         "children": [
          {
           "kind": "TypeNominal",
+          "name": "Duration",
+          "printedName": "Swift.Duration",
+          "usr": "s:s8DurationV"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime10AudioInputV15maximumDurations0F0Vvg",
+        "moduleName": "AetherRuntime",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:13AetherRuntime10AudioInputV15maximumDurations0F0Vvg"
+       },
+       {
+        "accessorKind": "set",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Void",
+          "printedName": "()"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "Duration",
+          "printedName": "Swift.Duration",
+          "usr": "s:s8DurationV"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime10AudioInputV15maximumDurations0F0Vvs",
+        "moduleName": "AetherRuntime",
+        "name": "Set",
+        "printedName": "Set()",
+        "usr": "s:13AetherRuntime10AudioInputV15maximumDurations0F0Vvs"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Duration",
+        "printedName": "Swift.Duration",
+        "usr": "s:s8DurationV"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "kind": "Var",
+      "mangledName": "$s13AetherRuntime10AudioInputV15maximumDurations0F0Vvp",
+      "moduleName": "AetherRuntime",
+      "name": "maximumDuration",
+      "printedName": "maximumDuration",
+      "usr": "s:13AetherRuntime10AudioInputV15maximumDurations0F0Vvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Duration",
+          "printedName": "Swift.Duration",
+          "usr": "s:s8DurationV"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime10AudioInputV22defaultMaximumDurations0G0VvgZ",
+        "moduleName": "AetherRuntime",
+        "name": "Get",
+        "printedName": "Get()",
+        "static": true,
+        "usr": "s:13AetherRuntime10AudioInputV22defaultMaximumDurations0G0VvgZ"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Duration",
+        "printedName": "Swift.Duration",
+        "usr": "s:s8DurationV"
+       }
+      ],
+      "declAttributes": [
+       "HasInitialValue",
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s13AetherRuntime10AudioInputV22defaultMaximumDurations0G0VvpZ",
+      "moduleName": "AetherRuntime",
+      "name": "defaultMaximumDuration",
+      "printedName": "defaultMaximumDuration",
+      "static": true,
+      "usr": "s:13AetherRuntime10AudioInputV22defaultMaximumDurations0G0VvpZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "AudioInput",
+        "printedName": "AetherRuntime.AudioInput",
+        "usr": "s:13AetherRuntime10AudioInputV"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Float",
+          "printedName": "Swift.Float",
+          "usr": "s:Sf"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[Swift.Float]",
+        "usr": "s:Sa"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Duration",
+        "printedName": "Swift.Duration",
+        "usr": "s:s8DurationV"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Designated",
+      "kind": "Constructor",
+      "mangledName": "$s13AetherRuntime10AudioInputV4mono10sampleRate15maximumDurationACSaySfG_Sis0I0Vtcfc",
+      "moduleName": "AetherRuntime",
+      "name": "init",
+      "printedName": "init(mono:sampleRate:maximumDuration:)",
+      "usr": "s:13AetherRuntime10AudioInputV4mono10sampleRate15maximumDurationACSaySfG_Sis0I0Vtcfc"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "AudioInput",
+        "printedName": "AetherRuntime.AudioInput",
+        "usr": "s:13AetherRuntime10AudioInputV"
+       },
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Float",
+            "printedName": "Swift.Float",
+            "usr": "s:Sf"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Array",
+          "printedName": "[Swift.Float]",
+          "usr": "s:Sa"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[[Swift.Float]]",
+        "usr": "s:Sa"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Duration",
+        "printedName": "Swift.Duration",
+        "usr": "s:s8DurationV"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Designated",
+      "kind": "Constructor",
+      "mangledName": "$s13AetherRuntime10AudioInputV8channels10sampleRate15maximumDurationACSaySaySfGG_Sis0I0Vtcfc",
+      "moduleName": "AetherRuntime",
+      "name": "init",
+      "printedName": "init(channels:sampleRate:maximumDuration:)",
+      "usr": "s:13AetherRuntime10AudioInputV8channels10sampleRate15maximumDurationACSaySaySfGG_Sis0I0Vtcfc"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "AudioInput",
+        "printedName": "AetherRuntime.AudioInput",
+        "usr": "s:13AetherRuntime10AudioInputV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "GeneratedAudio",
+        "printedName": "AetherRuntime.GeneratedAudio",
+        "usr": "s:13AetherRuntime14GeneratedAudioV"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Duration",
+        "printedName": "Swift.Duration",
+        "usr": "s:s8DurationV"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Designated",
+      "kind": "Constructor",
+      "mangledName": "$s13AetherRuntime10AudioInputV_15maximumDurationAcA09GeneratedC0V_s0F0Vtcfc",
+      "moduleName": "AetherRuntime",
+      "name": "init",
+      "printedName": "init(_:maximumDuration:)",
+      "usr": "s:13AetherRuntime10AudioInputV_15maximumDurationAcA09GeneratedC0V_s0F0Vtcfc"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "AudioInput",
+        "printedName": "AetherRuntime.AudioInput",
+        "usr": "s:13AetherRuntime10AudioInputV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "URL",
+        "printedName": "Foundation.URL",
+        "usr": "s:10Foundation3URLV"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Duration",
+        "printedName": "Swift.Duration",
+        "usr": "s:s8DurationV"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Designated",
+      "kind": "Constructor",
+      "mangledName": "$s13AetherRuntime10AudioInputV10contentsOf15maximumDurationAC10Foundation3URLV_s0H0Vtcfc",
+      "moduleName": "AetherRuntime",
+      "name": "init",
+      "printedName": "init(contentsOf:maximumDuration:)",
+      "usr": "s:13AetherRuntime10AudioInputV10contentsOf15maximumDurationAC10Foundation3URLV_s0H0Vtcfc"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Float",
+          "printedName": "Swift.Float",
+          "usr": "s:Sf"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[Swift.Float]",
+        "usr": "s:Sa"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime10AudioInputV11monoSamples10sampleRateSaySfGSi_t0A4Core0A5ErrorOYKF",
+      "moduleName": "AetherRuntime",
+      "name": "monoSamples",
+      "printedName": "monoSamples(sampleRate:)",
+      "throwing": true,
+      "usr": "s:13AetherRuntime10AudioInputV11monoSamples10sampleRateSaySfGSi_t0A4Core0A5ErrorOYKF"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Struct",
+    "kind": "TypeDecl",
+    "mangledName": "$s13AetherRuntime10AudioInputV",
+    "moduleName": "AetherRuntime",
+    "name": "AudioInput",
+    "printedName": "AudioInput",
+    "usr": "s:13AetherRuntime10AudioInputV"
+   },
+   {
+    "children": [
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "ClosedRange",
+          "printedName": "Swift.ClosedRange<Swift.Int>",
+          "usr": "s:SN"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime14AudioResamplerO11sampleRatesSNySiGvgZ",
+        "moduleName": "AetherRuntime",
+        "name": "Get",
+        "printedName": "Get()",
+        "static": true,
+        "usr": "s:13AetherRuntime14AudioResamplerO11sampleRatesSNySiGvgZ"
+       }
+      ],
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "ClosedRange",
+        "printedName": "Swift.ClosedRange<Swift.Int>",
+        "usr": "s:SN"
+       }
+      ],
+      "declAttributes": [
+       "HasInitialValue",
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s13AetherRuntime14AudioResamplerO11sampleRatesSNySiGvpZ",
+      "moduleName": "AetherRuntime",
+      "name": "sampleRates",
+      "printedName": "sampleRates",
+      "static": true,
+      "usr": "s:13AetherRuntime14AudioResamplerO11sampleRatesSNySiGvpZ"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Float",
+          "printedName": "Swift.Float",
+          "usr": "s:Sf"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[Swift.Float]",
+        "usr": "s:Sa"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Float",
+          "printedName": "Swift.Float",
+          "usr": "s:Sf"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[Swift.Float]",
+        "usr": "s:Sa"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime14AudioResamplerO8resample_4from2toSaySfGAG_S2it0A4Core0A5ErrorOYKFZ",
+      "moduleName": "AetherRuntime",
+      "name": "resample",
+      "printedName": "resample(_:from:to:)",
+      "static": true,
+      "throwing": true,
+      "usr": "s:13AetherRuntime14AudioResamplerO8resample_4from2toSaySfGAG_S2it0A4Core0A5ErrorOYKFZ"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     }
+    ],
+    "declKind": "Enum",
+    "isEnumExhaustive": true,
+    "kind": "TypeDecl",
+    "mangledName": "$s13AetherRuntime14AudioResamplerO",
+    "moduleName": "AetherRuntime",
+    "name": "AudioResampler",
+    "printedName": "AudioResampler",
+    "usr": "s:13AetherRuntime14AudioResamplerO"
+   },
+   {
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "PadMode",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.PadMode",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO"
+             },
+             {
+              "children": [
+               {
+                "kind": "TypeNominal",
+                "name": "PadMode",
+                "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.PadMode",
+                "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO"
+               }
+              ],
+              "kind": "TypeNominal",
+              "name": "Metatype",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.PadMode.Type"
+             }
+            ],
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "(AetherRuntime.LogMelSpectrogram.Configuration.PadMode.Type) -> AetherRuntime.LogMelSpectrogram.Configuration.PadMode"
+           }
+          ],
+          "declKind": "EnumElement",
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO7reflectyA2GmF",
+          "moduleName": "AetherRuntime",
+          "name": "reflect",
+          "printedName": "reflect",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO7reflectyA2GmF"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "PadMode",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.PadMode",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO"
+             },
+             {
+              "children": [
+               {
+                "kind": "TypeNominal",
+                "name": "PadMode",
+                "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.PadMode",
+                "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO"
+               }
+              ],
+              "kind": "TypeNominal",
+              "name": "Metatype",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.PadMode.Type"
+             }
+            ],
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "(AetherRuntime.LogMelSpectrogram.Configuration.PadMode.Type) -> AetherRuntime.LogMelSpectrogram.Configuration.PadMode"
+           }
+          ],
+          "declKind": "EnumElement",
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO8constantyA2GmF",
+          "moduleName": "AetherRuntime",
+          "name": "constant",
+          "printedName": "constant",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO8constantyA2GmF"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "PadMode",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.PadMode",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO"
+             }
+            ],
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.PadMode?",
+            "usr": "s:Sq"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declAttributes": [
+           "Inlinable"
+          ],
+          "declKind": "Constructor",
+          "implicit": true,
+          "init_kind": "Designated",
+          "kind": "Constructor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO8rawValueAGSgSS_tcfc",
+          "moduleName": "AetherRuntime",
+          "name": "init",
+          "printedName": "init(rawValue:)",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO8rawValueAGSgSS_tcfc"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declKind": "TypeAlias",
+          "implicit": true,
+          "kind": "TypeAlias",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO8RawValuea",
+          "moduleName": "AetherRuntime",
+          "name": "RawValue",
+          "printedName": "RawValue",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO8RawValuea"
+         },
+         {
+          "accessors": [
+           {
+            "accessorKind": "get",
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "String",
+              "printedName": "Swift.String",
+              "usr": "s:SS"
+             }
+            ],
+            "declAttributes": [
+             "Inlinable"
+            ],
+            "declKind": "Accessor",
+            "implicit": true,
+            "kind": "Accessor",
+            "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO8rawValueSSvg",
+            "moduleName": "AetherRuntime",
+            "name": "Get",
+            "printedName": "Get()",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO8rawValueSSvg"
+           }
+          ],
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declKind": "Var",
+          "implicit": true,
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO8rawValueSSvp",
+          "moduleName": "AetherRuntime",
+          "name": "rawValue",
+          "printedName": "rawValue",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO8rawValueSSvp"
+         }
+        ],
+        "conformances": [
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss8CopyableP",
+          "name": "Copyable",
+          "printedName": "Copyable",
+          "usr": "s:s8CopyableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSe",
+          "name": "Decodable",
+          "printedName": "Decodable",
+          "usr": "s:Se"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSE",
+          "name": "Encodable",
+          "printedName": "Encodable",
+          "usr": "s:SE"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSQ",
+          "name": "Equatable",
+          "printedName": "Equatable",
+          "usr": "s:SQ"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss9EscapableP",
+          "name": "Escapable",
+          "printedName": "Escapable",
+          "usr": "s:s9EscapableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSH",
+          "name": "Hashable",
+          "printedName": "Hashable",
+          "usr": "s:SH"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "String",
+              "printedName": "Swift.String",
+              "usr": "s:SS"
+             }
+            ],
+            "kind": "TypeWitness",
+            "name": "RawValue",
+            "printedName": "RawValue"
+           }
+          ],
+          "kind": "Conformance",
+          "mangledName": "$sSY",
+          "name": "RawRepresentable",
+          "printedName": "RawRepresentable",
+          "usr": "s:SY"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss8SendableP",
+          "name": "Sendable",
+          "printedName": "Sendable",
+          "usr": "s:s8SendableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss16SendableMetatypeP",
+          "name": "SendableMetatype",
+          "printedName": "SendableMetatype",
+          "usr": "s:s16SendableMetatypeP"
+         }
+        ],
+        "declKind": "Enum",
+        "enumRawTypeName": "String",
+        "isEnumExhaustive": true,
+        "kind": "TypeDecl",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO",
+        "moduleName": "AetherRuntime",
+        "name": "PadMode",
+        "printedName": "PadMode",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO"
+       },
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "MelScale",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelScale",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO"
+             },
+             {
+              "children": [
+               {
+                "kind": "TypeNominal",
+                "name": "MelScale",
+                "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelScale",
+                "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO"
+               }
+              ],
+              "kind": "TypeNominal",
+              "name": "Metatype",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelScale.Type"
+             }
+            ],
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "(AetherRuntime.LogMelSpectrogram.Configuration.MelScale.Type) -> AetherRuntime.LogMelSpectrogram.Configuration.MelScale"
+           }
+          ],
+          "declKind": "EnumElement",
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO6slaneyyA2GmF",
+          "moduleName": "AetherRuntime",
+          "name": "slaney",
+          "printedName": "slaney",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO6slaneyyA2GmF"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "MelScale",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelScale",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO"
+             },
+             {
+              "children": [
+               {
+                "kind": "TypeNominal",
+                "name": "MelScale",
+                "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelScale",
+                "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO"
+               }
+              ],
+              "kind": "TypeNominal",
+              "name": "Metatype",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelScale.Type"
+             }
+            ],
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "(AetherRuntime.LogMelSpectrogram.Configuration.MelScale.Type) -> AetherRuntime.LogMelSpectrogram.Configuration.MelScale"
+           }
+          ],
+          "declKind": "EnumElement",
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO3htkyA2GmF",
+          "moduleName": "AetherRuntime",
+          "name": "htk",
+          "printedName": "htk",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO3htkyA2GmF"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "MelScale",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelScale",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO"
+             }
+            ],
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelScale?",
+            "usr": "s:Sq"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declAttributes": [
+           "Inlinable"
+          ],
+          "declKind": "Constructor",
+          "implicit": true,
+          "init_kind": "Designated",
+          "kind": "Constructor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO8rawValueAGSgSS_tcfc",
+          "moduleName": "AetherRuntime",
+          "name": "init",
+          "printedName": "init(rawValue:)",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO8rawValueAGSgSS_tcfc"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declKind": "TypeAlias",
+          "implicit": true,
+          "kind": "TypeAlias",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO8RawValuea",
+          "moduleName": "AetherRuntime",
+          "name": "RawValue",
+          "printedName": "RawValue",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO8RawValuea"
+         },
+         {
+          "accessors": [
+           {
+            "accessorKind": "get",
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "String",
+              "printedName": "Swift.String",
+              "usr": "s:SS"
+             }
+            ],
+            "declAttributes": [
+             "Inlinable"
+            ],
+            "declKind": "Accessor",
+            "implicit": true,
+            "kind": "Accessor",
+            "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO8rawValueSSvg",
+            "moduleName": "AetherRuntime",
+            "name": "Get",
+            "printedName": "Get()",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO8rawValueSSvg"
+           }
+          ],
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declKind": "Var",
+          "implicit": true,
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO8rawValueSSvp",
+          "moduleName": "AetherRuntime",
+          "name": "rawValue",
+          "printedName": "rawValue",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO8rawValueSSvp"
+         }
+        ],
+        "conformances": [
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss8CopyableP",
+          "name": "Copyable",
+          "printedName": "Copyable",
+          "usr": "s:s8CopyableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSe",
+          "name": "Decodable",
+          "printedName": "Decodable",
+          "usr": "s:Se"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSE",
+          "name": "Encodable",
+          "printedName": "Encodable",
+          "usr": "s:SE"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSQ",
+          "name": "Equatable",
+          "printedName": "Equatable",
+          "usr": "s:SQ"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss9EscapableP",
+          "name": "Escapable",
+          "printedName": "Escapable",
+          "usr": "s:s9EscapableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSH",
+          "name": "Hashable",
+          "printedName": "Hashable",
+          "usr": "s:SH"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "String",
+              "printedName": "Swift.String",
+              "usr": "s:SS"
+             }
+            ],
+            "kind": "TypeWitness",
+            "name": "RawValue",
+            "printedName": "RawValue"
+           }
+          ],
+          "kind": "Conformance",
+          "mangledName": "$sSY",
+          "name": "RawRepresentable",
+          "printedName": "RawRepresentable",
+          "usr": "s:SY"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss8SendableP",
+          "name": "Sendable",
+          "printedName": "Sendable",
+          "usr": "s:s8SendableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss16SendableMetatypeP",
+          "name": "SendableMetatype",
+          "printedName": "SendableMetatype",
+          "usr": "s:s16SendableMetatypeP"
+         }
+        ],
+        "declKind": "Enum",
+        "enumRawTypeName": "String",
+        "isEnumExhaustive": true,
+        "kind": "TypeDecl",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO",
+        "moduleName": "AetherRuntime",
+        "name": "MelScale",
+        "printedName": "MelScale",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO"
+       },
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "MelNorm",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelNorm",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO"
+             },
+             {
+              "children": [
+               {
+                "kind": "TypeNominal",
+                "name": "MelNorm",
+                "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelNorm",
+                "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO"
+               }
+              ],
+              "kind": "TypeNominal",
+              "name": "Metatype",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelNorm.Type"
+             }
+            ],
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "(AetherRuntime.LogMelSpectrogram.Configuration.MelNorm.Type) -> AetherRuntime.LogMelSpectrogram.Configuration.MelNorm"
+           }
+          ],
+          "declKind": "EnumElement",
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO6slaneyyA2GmF",
+          "moduleName": "AetherRuntime",
+          "name": "slaney",
+          "printedName": "slaney",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO6slaneyyA2GmF"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "MelNorm",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelNorm",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO"
+             },
+             {
+              "children": [
+               {
+                "kind": "TypeNominal",
+                "name": "MelNorm",
+                "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelNorm",
+                "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO"
+               }
+              ],
+              "kind": "TypeNominal",
+              "name": "Metatype",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelNorm.Type"
+             }
+            ],
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "(AetherRuntime.LogMelSpectrogram.Configuration.MelNorm.Type) -> AetherRuntime.LogMelSpectrogram.Configuration.MelNorm"
+           }
+          ],
+          "declKind": "EnumElement",
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO4noneyA2GmF",
+          "moduleName": "AetherRuntime",
+          "name": "none",
+          "printedName": "none",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO4noneyA2GmF"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "MelNorm",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelNorm",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO"
+             }
+            ],
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelNorm?",
+            "usr": "s:Sq"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declAttributes": [
+           "Inlinable"
+          ],
+          "declKind": "Constructor",
+          "implicit": true,
+          "init_kind": "Designated",
+          "kind": "Constructor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO8rawValueAGSgSS_tcfc",
+          "moduleName": "AetherRuntime",
+          "name": "init",
+          "printedName": "init(rawValue:)",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO8rawValueAGSgSS_tcfc"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declKind": "TypeAlias",
+          "implicit": true,
+          "kind": "TypeAlias",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO8RawValuea",
+          "moduleName": "AetherRuntime",
+          "name": "RawValue",
+          "printedName": "RawValue",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO8RawValuea"
+         },
+         {
+          "accessors": [
+           {
+            "accessorKind": "get",
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "String",
+              "printedName": "Swift.String",
+              "usr": "s:SS"
+             }
+            ],
+            "declAttributes": [
+             "Inlinable"
+            ],
+            "declKind": "Accessor",
+            "implicit": true,
+            "kind": "Accessor",
+            "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO8rawValueSSvg",
+            "moduleName": "AetherRuntime",
+            "name": "Get",
+            "printedName": "Get()",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO8rawValueSSvg"
+           }
+          ],
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declKind": "Var",
+          "implicit": true,
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO8rawValueSSvp",
+          "moduleName": "AetherRuntime",
+          "name": "rawValue",
+          "printedName": "rawValue",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO8rawValueSSvp"
+         }
+        ],
+        "conformances": [
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss8CopyableP",
+          "name": "Copyable",
+          "printedName": "Copyable",
+          "usr": "s:s8CopyableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSe",
+          "name": "Decodable",
+          "printedName": "Decodable",
+          "usr": "s:Se"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSE",
+          "name": "Encodable",
+          "printedName": "Encodable",
+          "usr": "s:SE"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSQ",
+          "name": "Equatable",
+          "printedName": "Equatable",
+          "usr": "s:SQ"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss9EscapableP",
+          "name": "Escapable",
+          "printedName": "Escapable",
+          "usr": "s:s9EscapableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSH",
+          "name": "Hashable",
+          "printedName": "Hashable",
+          "usr": "s:SH"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "String",
+              "printedName": "Swift.String",
+              "usr": "s:SS"
+             }
+            ],
+            "kind": "TypeWitness",
+            "name": "RawValue",
+            "printedName": "RawValue"
+           }
+          ],
+          "kind": "Conformance",
+          "mangledName": "$sSY",
+          "name": "RawRepresentable",
+          "printedName": "RawRepresentable",
+          "usr": "s:SY"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss8SendableP",
+          "name": "Sendable",
+          "printedName": "Sendable",
+          "usr": "s:s8SendableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss16SendableMetatypeP",
+          "name": "SendableMetatype",
+          "printedName": "SendableMetatype",
+          "usr": "s:s16SendableMetatypeP"
+         }
+        ],
+        "declKind": "Enum",
+        "enumRawTypeName": "String",
+        "isEnumExhaustive": true,
+        "kind": "TypeDecl",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO",
+        "moduleName": "AetherRuntime",
+        "name": "MelNorm",
+        "printedName": "MelNorm",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO"
+       },
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Logarithm",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Logarithm",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO"
+             },
+             {
+              "children": [
+               {
+                "kind": "TypeNominal",
+                "name": "Logarithm",
+                "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Logarithm",
+                "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO"
+               }
+              ],
+              "kind": "TypeNominal",
+              "name": "Metatype",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Logarithm.Type"
+             }
+            ],
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "(AetherRuntime.LogMelSpectrogram.Configuration.Logarithm.Type) -> AetherRuntime.LogMelSpectrogram.Configuration.Logarithm"
+           }
+          ],
+          "declKind": "EnumElement",
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO2lnyA2GmF",
+          "moduleName": "AetherRuntime",
+          "name": "ln",
+          "printedName": "ln",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO2lnyA2GmF"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Logarithm",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Logarithm",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO"
+             },
+             {
+              "children": [
+               {
+                "kind": "TypeNominal",
+                "name": "Logarithm",
+                "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Logarithm",
+                "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO"
+               }
+              ],
+              "kind": "TypeNominal",
+              "name": "Metatype",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Logarithm.Type"
+             }
+            ],
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "(AetherRuntime.LogMelSpectrogram.Configuration.Logarithm.Type) -> AetherRuntime.LogMelSpectrogram.Configuration.Logarithm"
+           }
+          ],
+          "declKind": "EnumElement",
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO5log10yA2GmF",
+          "moduleName": "AetherRuntime",
+          "name": "log10",
+          "printedName": "log10",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO5log10yA2GmF"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Logarithm",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Logarithm",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO"
+             }
+            ],
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Logarithm?",
+            "usr": "s:Sq"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declAttributes": [
+           "Inlinable"
+          ],
+          "declKind": "Constructor",
+          "implicit": true,
+          "init_kind": "Designated",
+          "kind": "Constructor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO8rawValueAGSgSS_tcfc",
+          "moduleName": "AetherRuntime",
+          "name": "init",
+          "printedName": "init(rawValue:)",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO8rawValueAGSgSS_tcfc"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declKind": "TypeAlias",
+          "implicit": true,
+          "kind": "TypeAlias",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO8RawValuea",
+          "moduleName": "AetherRuntime",
+          "name": "RawValue",
+          "printedName": "RawValue",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO8RawValuea"
+         },
+         {
+          "accessors": [
+           {
+            "accessorKind": "get",
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "String",
+              "printedName": "Swift.String",
+              "usr": "s:SS"
+             }
+            ],
+            "declAttributes": [
+             "Inlinable"
+            ],
+            "declKind": "Accessor",
+            "implicit": true,
+            "kind": "Accessor",
+            "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO8rawValueSSvg",
+            "moduleName": "AetherRuntime",
+            "name": "Get",
+            "printedName": "Get()",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO8rawValueSSvg"
+           }
+          ],
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declKind": "Var",
+          "implicit": true,
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO8rawValueSSvp",
+          "moduleName": "AetherRuntime",
+          "name": "rawValue",
+          "printedName": "rawValue",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO8rawValueSSvp"
+         }
+        ],
+        "conformances": [
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss8CopyableP",
+          "name": "Copyable",
+          "printedName": "Copyable",
+          "usr": "s:s8CopyableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSe",
+          "name": "Decodable",
+          "printedName": "Decodable",
+          "usr": "s:Se"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSE",
+          "name": "Encodable",
+          "printedName": "Encodable",
+          "usr": "s:SE"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSQ",
+          "name": "Equatable",
+          "printedName": "Equatable",
+          "usr": "s:SQ"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss9EscapableP",
+          "name": "Escapable",
+          "printedName": "Escapable",
+          "usr": "s:s9EscapableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSH",
+          "name": "Hashable",
+          "printedName": "Hashable",
+          "usr": "s:SH"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "String",
+              "printedName": "Swift.String",
+              "usr": "s:SS"
+             }
+            ],
+            "kind": "TypeWitness",
+            "name": "RawValue",
+            "printedName": "RawValue"
+           }
+          ],
+          "kind": "Conformance",
+          "mangledName": "$sSY",
+          "name": "RawRepresentable",
+          "printedName": "RawRepresentable",
+          "usr": "s:SY"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss8SendableP",
+          "name": "Sendable",
+          "printedName": "Sendable",
+          "usr": "s:s8SendableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss16SendableMetatypeP",
+          "name": "SendableMetatype",
+          "printedName": "SendableMetatype",
+          "usr": "s:s16SendableMetatypeP"
+         }
+        ],
+        "declKind": "Enum",
+        "enumRawTypeName": "String",
+        "isEnumExhaustive": true,
+        "kind": "TypeDecl",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO",
+        "moduleName": "AetherRuntime",
+        "name": "Logarithm",
+        "printedName": "Logarithm",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO"
+       },
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "LogGuard",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.LogGuard",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO"
+             },
+             {
+              "children": [
+               {
+                "kind": "TypeNominal",
+                "name": "LogGuard",
+                "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.LogGuard",
+                "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO"
+               }
+              ],
+              "kind": "TypeNominal",
+              "name": "Metatype",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.LogGuard.Type"
+             }
+            ],
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "(AetherRuntime.LogMelSpectrogram.Configuration.LogGuard.Type) -> AetherRuntime.LogMelSpectrogram.Configuration.LogGuard"
+           }
+          ],
+          "declKind": "EnumElement",
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO3addyA2GmF",
+          "moduleName": "AetherRuntime",
+          "name": "add",
+          "printedName": "add",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO3addyA2GmF"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "LogGuard",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.LogGuard",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO"
+             },
+             {
+              "children": [
+               {
+                "kind": "TypeNominal",
+                "name": "LogGuard",
+                "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.LogGuard",
+                "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO"
+               }
+              ],
+              "kind": "TypeNominal",
+              "name": "Metatype",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.LogGuard.Type"
+             }
+            ],
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "(AetherRuntime.LogMelSpectrogram.Configuration.LogGuard.Type) -> AetherRuntime.LogMelSpectrogram.Configuration.LogGuard"
+           }
+          ],
+          "declKind": "EnumElement",
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO5clampyA2GmF",
+          "moduleName": "AetherRuntime",
+          "name": "clamp",
+          "printedName": "clamp",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO5clampyA2GmF"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "LogGuard",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.LogGuard",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO"
+             }
+            ],
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.LogGuard?",
+            "usr": "s:Sq"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declAttributes": [
+           "Inlinable"
+          ],
+          "declKind": "Constructor",
+          "implicit": true,
+          "init_kind": "Designated",
+          "kind": "Constructor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO8rawValueAGSgSS_tcfc",
+          "moduleName": "AetherRuntime",
+          "name": "init",
+          "printedName": "init(rawValue:)",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO8rawValueAGSgSS_tcfc"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declKind": "TypeAlias",
+          "implicit": true,
+          "kind": "TypeAlias",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO8RawValuea",
+          "moduleName": "AetherRuntime",
+          "name": "RawValue",
+          "printedName": "RawValue",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO8RawValuea"
+         },
+         {
+          "accessors": [
+           {
+            "accessorKind": "get",
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "String",
+              "printedName": "Swift.String",
+              "usr": "s:SS"
+             }
+            ],
+            "declAttributes": [
+             "Inlinable"
+            ],
+            "declKind": "Accessor",
+            "implicit": true,
+            "kind": "Accessor",
+            "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO8rawValueSSvg",
+            "moduleName": "AetherRuntime",
+            "name": "Get",
+            "printedName": "Get()",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO8rawValueSSvg"
+           }
+          ],
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declKind": "Var",
+          "implicit": true,
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO8rawValueSSvp",
+          "moduleName": "AetherRuntime",
+          "name": "rawValue",
+          "printedName": "rawValue",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO8rawValueSSvp"
+         }
+        ],
+        "conformances": [
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss8CopyableP",
+          "name": "Copyable",
+          "printedName": "Copyable",
+          "usr": "s:s8CopyableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSe",
+          "name": "Decodable",
+          "printedName": "Decodable",
+          "usr": "s:Se"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSE",
+          "name": "Encodable",
+          "printedName": "Encodable",
+          "usr": "s:SE"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSQ",
+          "name": "Equatable",
+          "printedName": "Equatable",
+          "usr": "s:SQ"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss9EscapableP",
+          "name": "Escapable",
+          "printedName": "Escapable",
+          "usr": "s:s9EscapableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSH",
+          "name": "Hashable",
+          "printedName": "Hashable",
+          "usr": "s:SH"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "String",
+              "printedName": "Swift.String",
+              "usr": "s:SS"
+             }
+            ],
+            "kind": "TypeWitness",
+            "name": "RawValue",
+            "printedName": "RawValue"
+           }
+          ],
+          "kind": "Conformance",
+          "mangledName": "$sSY",
+          "name": "RawRepresentable",
+          "printedName": "RawRepresentable",
+          "usr": "s:SY"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss8SendableP",
+          "name": "Sendable",
+          "printedName": "Sendable",
+          "usr": "s:s8SendableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss16SendableMetatypeP",
+          "name": "SendableMetatype",
+          "printedName": "SendableMetatype",
+          "usr": "s:s16SendableMetatypeP"
+         }
+        ],
+        "declKind": "Enum",
+        "enumRawTypeName": "String",
+        "isEnumExhaustive": true,
+        "kind": "TypeDecl",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO",
+        "moduleName": "AetherRuntime",
+        "name": "LogGuard",
+        "printedName": "LogGuard",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO"
+       },
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Normalize",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Normalize",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO"
+             },
+             {
+              "children": [
+               {
+                "kind": "TypeNominal",
+                "name": "Normalize",
+                "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Normalize",
+                "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO"
+               }
+              ],
+              "kind": "TypeNominal",
+              "name": "Metatype",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Normalize.Type"
+             }
+            ],
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "(AetherRuntime.LogMelSpectrogram.Configuration.Normalize.Type) -> AetherRuntime.LogMelSpectrogram.Configuration.Normalize"
+           }
+          ],
+          "declKind": "EnumElement",
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO4noneyA2GmF",
+          "moduleName": "AetherRuntime",
+          "name": "none",
+          "printedName": "none",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO4noneyA2GmF"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Normalize",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Normalize",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO"
+             },
+             {
+              "children": [
+               {
+                "kind": "TypeNominal",
+                "name": "Normalize",
+                "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Normalize",
+                "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO"
+               }
+              ],
+              "kind": "TypeNominal",
+              "name": "Metatype",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Normalize.Type"
+             }
+            ],
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "(AetherRuntime.LogMelSpectrogram.Configuration.Normalize.Type) -> AetherRuntime.LogMelSpectrogram.Configuration.Normalize"
+           }
+          ],
+          "declKind": "EnumElement",
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO10perFeatureyA2GmF",
+          "moduleName": "AetherRuntime",
+          "name": "perFeature",
+          "printedName": "perFeature",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO10perFeatureyA2GmF"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Normalize",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Normalize",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO"
+             }
+            ],
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Normalize?",
+            "usr": "s:Sq"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declAttributes": [
+           "Inlinable"
+          ],
+          "declKind": "Constructor",
+          "implicit": true,
+          "init_kind": "Designated",
+          "kind": "Constructor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO8rawValueAGSgSS_tcfc",
+          "moduleName": "AetherRuntime",
+          "name": "init",
+          "printedName": "init(rawValue:)",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO8rawValueAGSgSS_tcfc"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declKind": "TypeAlias",
+          "implicit": true,
+          "kind": "TypeAlias",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO8RawValuea",
+          "moduleName": "AetherRuntime",
+          "name": "RawValue",
+          "printedName": "RawValue",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO8RawValuea"
+         },
+         {
+          "accessors": [
+           {
+            "accessorKind": "get",
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "String",
+              "printedName": "Swift.String",
+              "usr": "s:SS"
+             }
+            ],
+            "declAttributes": [
+             "Inlinable"
+            ],
+            "declKind": "Accessor",
+            "implicit": true,
+            "kind": "Accessor",
+            "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO8rawValueSSvg",
+            "moduleName": "AetherRuntime",
+            "name": "Get",
+            "printedName": "Get()",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO8rawValueSSvg"
+           }
+          ],
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declKind": "Var",
+          "implicit": true,
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO8rawValueSSvp",
+          "moduleName": "AetherRuntime",
+          "name": "rawValue",
+          "printedName": "rawValue",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO8rawValueSSvp"
+         }
+        ],
+        "conformances": [
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss8CopyableP",
+          "name": "Copyable",
+          "printedName": "Copyable",
+          "usr": "s:s8CopyableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSe",
+          "name": "Decodable",
+          "printedName": "Decodable",
+          "usr": "s:Se"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSE",
+          "name": "Encodable",
+          "printedName": "Encodable",
+          "usr": "s:SE"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSQ",
+          "name": "Equatable",
+          "printedName": "Equatable",
+          "usr": "s:SQ"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss9EscapableP",
+          "name": "Escapable",
+          "printedName": "Escapable",
+          "usr": "s:s9EscapableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSH",
+          "name": "Hashable",
+          "printedName": "Hashable",
+          "usr": "s:SH"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "String",
+              "printedName": "Swift.String",
+              "usr": "s:SS"
+             }
+            ],
+            "kind": "TypeWitness",
+            "name": "RawValue",
+            "printedName": "RawValue"
+           }
+          ],
+          "kind": "Conformance",
+          "mangledName": "$sSY",
+          "name": "RawRepresentable",
+          "printedName": "RawRepresentable",
+          "usr": "s:SY"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss8SendableP",
+          "name": "Sendable",
+          "printedName": "Sendable",
+          "usr": "s:s8SendableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss16SendableMetatypeP",
+          "name": "SendableMetatype",
+          "printedName": "SendableMetatype",
+          "usr": "s:s16SendableMetatypeP"
+         }
+        ],
+        "declKind": "Enum",
+        "enumRawTypeName": "String",
+        "isEnumExhaustive": true,
+        "kind": "TypeDecl",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO",
+        "moduleName": "AetherRuntime",
+        "name": "Normalize",
+        "printedName": "Normalize",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO"
+       },
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "ValidFrames",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.ValidFrames",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO"
+             },
+             {
+              "children": [
+               {
+                "kind": "TypeNominal",
+                "name": "ValidFrames",
+                "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.ValidFrames",
+                "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO"
+               }
+              ],
+              "kind": "TypeNominal",
+              "name": "Metatype",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.ValidFrames.Type"
+             }
+            ],
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "(AetherRuntime.LogMelSpectrogram.Configuration.ValidFrames.Type) -> AetherRuntime.LogMelSpectrogram.Configuration.ValidFrames"
+           }
+          ],
+          "declKind": "EnumElement",
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO3allyA2GmF",
+          "moduleName": "AetherRuntime",
+          "name": "all",
+          "printedName": "all",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO3allyA2GmF"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "ValidFrames",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.ValidFrames",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO"
+             },
+             {
+              "children": [
+               {
+                "kind": "TypeNominal",
+                "name": "ValidFrames",
+                "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.ValidFrames",
+                "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO"
+               }
+              ],
+              "kind": "TypeNominal",
+              "name": "Metatype",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.ValidFrames.Type"
+             }
+            ],
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "(AetherRuntime.LogMelSpectrogram.Configuration.ValidFrames.Type) -> AetherRuntime.LogMelSpectrogram.Configuration.ValidFrames"
+           }
+          ],
+          "declKind": "EnumElement",
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO14samplesOverHopyA2GmF",
+          "moduleName": "AetherRuntime",
+          "name": "samplesOverHop",
+          "printedName": "samplesOverHop",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO14samplesOverHopyA2GmF"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "ValidFrames",
+              "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.ValidFrames",
+              "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO"
+             }
+            ],
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.ValidFrames?",
+            "usr": "s:Sq"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declAttributes": [
+           "Inlinable"
+          ],
+          "declKind": "Constructor",
+          "implicit": true,
+          "init_kind": "Designated",
+          "kind": "Constructor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO8rawValueAGSgSS_tcfc",
+          "moduleName": "AetherRuntime",
+          "name": "init",
+          "printedName": "init(rawValue:)",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO8rawValueAGSgSS_tcfc"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declKind": "TypeAlias",
+          "implicit": true,
+          "kind": "TypeAlias",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO8RawValuea",
+          "moduleName": "AetherRuntime",
+          "name": "RawValue",
+          "printedName": "RawValue",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO8RawValuea"
+         },
+         {
+          "accessors": [
+           {
+            "accessorKind": "get",
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "String",
+              "printedName": "Swift.String",
+              "usr": "s:SS"
+             }
+            ],
+            "declAttributes": [
+             "Inlinable"
+            ],
+            "declKind": "Accessor",
+            "implicit": true,
+            "kind": "Accessor",
+            "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO8rawValueSSvg",
+            "moduleName": "AetherRuntime",
+            "name": "Get",
+            "printedName": "Get()",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO8rawValueSSvg"
+           }
+          ],
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "declKind": "Var",
+          "implicit": true,
+          "kind": "Var",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO8rawValueSSvp",
+          "moduleName": "AetherRuntime",
+          "name": "rawValue",
+          "printedName": "rawValue",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO8rawValueSSvp"
+         }
+        ],
+        "conformances": [
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss8CopyableP",
+          "name": "Copyable",
+          "printedName": "Copyable",
+          "usr": "s:s8CopyableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSe",
+          "name": "Decodable",
+          "printedName": "Decodable",
+          "usr": "s:Se"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSE",
+          "name": "Encodable",
+          "printedName": "Encodable",
+          "usr": "s:SE"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSQ",
+          "name": "Equatable",
+          "printedName": "Equatable",
+          "usr": "s:SQ"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss9EscapableP",
+          "name": "Escapable",
+          "printedName": "Escapable",
+          "usr": "s:s9EscapableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$sSH",
+          "name": "Hashable",
+          "printedName": "Hashable",
+          "usr": "s:SH"
+         },
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "String",
+              "printedName": "Swift.String",
+              "usr": "s:SS"
+             }
+            ],
+            "kind": "TypeWitness",
+            "name": "RawValue",
+            "printedName": "RawValue"
+           }
+          ],
+          "kind": "Conformance",
+          "mangledName": "$sSY",
+          "name": "RawRepresentable",
+          "printedName": "RawRepresentable",
+          "usr": "s:SY"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss8SendableP",
+          "name": "Sendable",
+          "printedName": "Sendable",
+          "usr": "s:s8SendableP"
+         },
+         {
+          "kind": "Conformance",
+          "mangledName": "$ss16SendableMetatypeP",
+          "name": "SendableMetatype",
+          "printedName": "SendableMetatype",
+          "usr": "s:s16SendableMetatypeP"
+         }
+        ],
+        "declKind": "Enum",
+        "enumRawTypeName": "String",
+        "isEnumExhaustive": true,
+        "kind": "TypeDecl",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO",
+        "moduleName": "AetherRuntime",
+        "name": "ValidFrames",
+        "printedName": "ValidFrames",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV10sampleRateSivg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV10sampleRateSivg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV10sampleRateSivs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV10sampleRateSivs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV10sampleRateSivp",
+        "moduleName": "AetherRuntime",
+        "name": "sampleRate",
+        "printedName": "sampleRate",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV10sampleRateSivp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV4nFFTSivg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV4nFFTSivg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV4nFFTSivs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV4nFFTSivs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV4nFFTSivp",
+        "moduleName": "AetherRuntime",
+        "name": "nFFT",
+        "printedName": "nFFT",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV4nFFTSivp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Int",
+              "printedName": "Swift.Int",
+              "usr": "s:Si"
+             }
+            ],
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.Int?",
+            "usr": "s:Sq"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV12windowLengthSiSgvg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV12windowLengthSiSgvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Int",
+              "printedName": "Swift.Int",
+              "usr": "s:Si"
+             }
+            ],
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.Int?",
+            "usr": "s:Sq"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV12windowLengthSiSgvs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV12windowLengthSiSgvs"
+         }
+        ],
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Optional",
+          "printedName": "Swift.Int?",
+          "usr": "s:Sq"
+         }
+        ],
+        "declAttributes": [
+         "HasInitialValue",
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV12windowLengthSiSgvp",
+        "moduleName": "AetherRuntime",
+        "name": "windowLength",
+        "printedName": "windowLength",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV12windowLengthSiSgvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV3hopSivg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV3hopSivg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV3hopSivs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV3hopSivs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV3hopSivp",
+        "moduleName": "AetherRuntime",
+        "name": "hop",
+        "printedName": "hop",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV3hopSivp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Bool",
+            "printedName": "Swift.Bool",
+            "usr": "s:Sb"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV8periodicSbvg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV8periodicSbvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "Bool",
+            "printedName": "Swift.Bool",
+            "usr": "s:Sb"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV8periodicSbvs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV8periodicSbvs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Bool",
+          "printedName": "Swift.Bool",
+          "usr": "s:Sb"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV8periodicSbvp",
+        "moduleName": "AetherRuntime",
+        "name": "periodic",
+        "printedName": "periodic",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV8periodicSbvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Bool",
+            "printedName": "Swift.Bool",
+            "usr": "s:Sb"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV6centerSbvg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV6centerSbvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "Bool",
+            "printedName": "Swift.Bool",
+            "usr": "s:Sb"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV6centerSbvs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV6centerSbvs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Bool",
+          "printedName": "Swift.Bool",
+          "usr": "s:Sb"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV6centerSbvp",
+        "moduleName": "AetherRuntime",
+        "name": "center",
+        "printedName": "center",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV6centerSbvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "PadMode",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.PadMode",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV7padModeAE03PadH0Ovg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7padModeAE03PadH0Ovg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "PadMode",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.PadMode",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV7padModeAE03PadH0Ovs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7padModeAE03PadH0Ovs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "PadMode",
+          "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.PadMode",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV7padModeAE03PadH0Ovp",
+        "moduleName": "AetherRuntime",
+        "name": "padMode",
+        "printedName": "padMode",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7padModeAE03PadH0Ovp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Float",
+              "printedName": "Swift.Float",
+              "usr": "s:Sf"
+             }
+            ],
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.Float?",
+            "usr": "s:Sq"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV11preemphasisSfSgvg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11preemphasisSfSgvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Float",
+              "printedName": "Swift.Float",
+              "usr": "s:Sf"
+             }
+            ],
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.Float?",
+            "usr": "s:Sq"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV11preemphasisSfSgvs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11preemphasisSfSgvs"
+         }
+        ],
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Float",
+            "printedName": "Swift.Float",
+            "usr": "s:Sf"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Optional",
+          "printedName": "Swift.Float?",
+          "usr": "s:Sq"
+         }
+        ],
+        "declAttributes": [
+         "HasInitialValue",
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV11preemphasisSfSgvp",
+        "moduleName": "AetherRuntime",
+        "name": "preemphasis",
+        "printedName": "preemphasis",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11preemphasisSfSgvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV5nMelsSivg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV5nMelsSivg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV5nMelsSivs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV5nMelsSivs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV5nMelsSivp",
+        "moduleName": "AetherRuntime",
+        "name": "nMels",
+        "printedName": "nMels",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV5nMelsSivp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Double",
+            "printedName": "Swift.Double",
+            "usr": "s:Sd"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV4fMinSdvg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV4fMinSdvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "Double",
+            "printedName": "Swift.Double",
+            "usr": "s:Sd"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV4fMinSdvs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV4fMinSdvs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Double",
+          "printedName": "Swift.Double",
+          "usr": "s:Sd"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV4fMinSdvp",
+        "moduleName": "AetherRuntime",
+        "name": "fMin",
+        "printedName": "fMin",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV4fMinSdvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Double",
+              "printedName": "Swift.Double",
+              "usr": "s:Sd"
+             }
+            ],
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.Double?",
+            "usr": "s:Sq"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV4fMaxSdSgvg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV4fMaxSdSgvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Double",
+              "printedName": "Swift.Double",
+              "usr": "s:Sd"
+             }
+            ],
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.Double?",
+            "usr": "s:Sq"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV4fMaxSdSgvs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV4fMaxSdSgvs"
+         }
+        ],
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Double",
+            "printedName": "Swift.Double",
+            "usr": "s:Sd"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Optional",
+          "printedName": "Swift.Double?",
+          "usr": "s:Sq"
+         }
+        ],
+        "declAttributes": [
+         "HasInitialValue",
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV4fMaxSdSgvp",
+        "moduleName": "AetherRuntime",
+        "name": "fMax",
+        "printedName": "fMax",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV4fMaxSdSgvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "MelScale",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelScale",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV8melScaleAE0dH0Ovg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV8melScaleAE0dH0Ovg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "MelScale",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelScale",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV8melScaleAE0dH0Ovs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV8melScaleAE0dH0Ovs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "MelScale",
+          "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelScale",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV8melScaleAE0dH0Ovp",
+        "moduleName": "AetherRuntime",
+        "name": "melScale",
+        "printedName": "melScale",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV8melScaleAE0dH0Ovp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "MelNorm",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelNorm",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV7melNormAE0dH0Ovg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7melNormAE0dH0Ovg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "MelNorm",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelNorm",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV7melNormAE0dH0Ovs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7melNormAE0dH0Ovs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "MelNorm",
+          "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelNorm",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV7melNormAE0dH0Ovp",
+        "moduleName": "AetherRuntime",
+        "name": "melNorm",
+        "printedName": "melNorm",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7melNormAE0dH0Ovp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV5powerSivg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV5powerSivg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV5powerSivs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV5powerSivs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV5powerSivp",
+        "moduleName": "AetherRuntime",
+        "name": "power",
+        "printedName": "power",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV5powerSivp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Logarithm",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Logarithm",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV3logAE9LogarithmOvg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV3logAE9LogarithmOvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "Logarithm",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Logarithm",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV3logAE9LogarithmOvs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV3logAE9LogarithmOvs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Logarithm",
+          "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Logarithm",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV3logAE9LogarithmOvp",
+        "moduleName": "AetherRuntime",
+        "name": "log",
+        "printedName": "log",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV3logAE9LogarithmOvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "LogGuard",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.LogGuard",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV8logGuardAE0cH0Ovg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV8logGuardAE0cH0Ovg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "LogGuard",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.LogGuard",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV8logGuardAE0cH0Ovs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV8logGuardAE0cH0Ovs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "LogGuard",
+          "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.LogGuard",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV8logGuardAE0cH0Ovp",
+        "moduleName": "AetherRuntime",
+        "name": "logGuard",
+        "printedName": "logGuard",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV8logGuardAE0cH0Ovp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Double",
+            "printedName": "Swift.Double",
+            "usr": "s:Sd"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV10logEpsilonSdvg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV10logEpsilonSdvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "Double",
+            "printedName": "Swift.Double",
+            "usr": "s:Sd"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV10logEpsilonSdvs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV10logEpsilonSdvs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Double",
+          "printedName": "Swift.Double",
+          "usr": "s:Sd"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV10logEpsilonSdvp",
+        "moduleName": "AetherRuntime",
+        "name": "logEpsilon",
+        "printedName": "logEpsilon",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV10logEpsilonSdvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Bool",
+            "printedName": "Swift.Bool",
+            "usr": "s:Sb"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV13dropLastFrameSbvg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV13dropLastFrameSbvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "Bool",
+            "printedName": "Swift.Bool",
+            "usr": "s:Sb"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV13dropLastFrameSbvs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV13dropLastFrameSbvs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Bool",
+          "printedName": "Swift.Bool",
+          "usr": "s:Sb"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV13dropLastFrameSbvp",
+        "moduleName": "AetherRuntime",
+        "name": "dropLastFrame",
+        "printedName": "dropLastFrame",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV13dropLastFrameSbvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Double",
+              "printedName": "Swift.Double",
+              "usr": "s:Sd"
+             }
+            ],
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.Double?",
+            "usr": "s:Sq"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV12dynamicRangeSdSgvg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV12dynamicRangeSdSgvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Double",
+              "printedName": "Swift.Double",
+              "usr": "s:Sd"
+             }
+            ],
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.Double?",
+            "usr": "s:Sq"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV12dynamicRangeSdSgvs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV12dynamicRangeSdSgvs"
+         }
+        ],
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Double",
+            "printedName": "Swift.Double",
+            "usr": "s:Sd"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Optional",
+          "printedName": "Swift.Double?",
+          "usr": "s:Sq"
+         }
+        ],
+        "declAttributes": [
+         "HasInitialValue",
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV12dynamicRangeSdSgvp",
+        "moduleName": "AetherRuntime",
+        "name": "dynamicRange",
+        "printedName": "dynamicRange",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV12dynamicRangeSdSgvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Double",
+            "printedName": "Swift.Double",
+            "usr": "s:Sd"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV6offsetSdvg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV6offsetSdvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "Double",
+            "printedName": "Swift.Double",
+            "usr": "s:Sd"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV6offsetSdvs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV6offsetSdvs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Double",
+          "printedName": "Swift.Double",
+          "usr": "s:Sd"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV6offsetSdvp",
+        "moduleName": "AetherRuntime",
+        "name": "offset",
+        "printedName": "offset",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV6offsetSdvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Double",
+            "printedName": "Swift.Double",
+            "usr": "s:Sd"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV5scaleSdvg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV5scaleSdvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "Double",
+            "printedName": "Swift.Double",
+            "usr": "s:Sd"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV5scaleSdvs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV5scaleSdvs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Double",
+          "printedName": "Swift.Double",
+          "usr": "s:Sd"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV5scaleSdvp",
+        "moduleName": "AetherRuntime",
+        "name": "scale",
+        "printedName": "scale",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV5scaleSdvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Normalize",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Normalize",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV9normalizeAE9NormalizeOvg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9normalizeAE9NormalizeOvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "Normalize",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Normalize",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV9normalizeAE9NormalizeOvs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9normalizeAE9NormalizeOvs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Normalize",
+          "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Normalize",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV9normalizeAE9NormalizeOvp",
+        "moduleName": "AetherRuntime",
+        "name": "normalize",
+        "printedName": "normalize",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9normalizeAE9NormalizeOvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Double",
+            "printedName": "Swift.Double",
+            "usr": "s:Sd"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV16normalizeEpsilonSdvg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV16normalizeEpsilonSdvg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "Double",
+            "printedName": "Swift.Double",
+            "usr": "s:Sd"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV16normalizeEpsilonSdvs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV16normalizeEpsilonSdvs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Double",
+          "printedName": "Swift.Double",
+          "usr": "s:Sd"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV16normalizeEpsilonSdvp",
+        "moduleName": "AetherRuntime",
+        "name": "normalizeEpsilon",
+        "printedName": "normalizeEpsilon",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV16normalizeEpsilonSdvp"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "ValidFrames",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.ValidFrames",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV11validFramesAE05ValidH0Ovg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11validFramesAE05ValidH0Ovg"
+         },
+         {
+          "accessorKind": "set",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "ValidFrames",
+            "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.ValidFrames",
+            "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO"
+           }
+          ],
+          "declAttributes": [
+           "Transparent"
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV11validFramesAE05ValidH0Ovs",
+          "moduleName": "AetherRuntime",
+          "name": "Set",
+          "printedName": "Set()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11validFramesAE05ValidH0Ovs"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "ValidFrames",
+          "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.ValidFrames",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO"
+         }
+        ],
+        "declAttributes": [
+         "HasStorage"
+        ],
+        "declKind": "Var",
+        "hasStorage": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV11validFramesAE05ValidH0Ovp",
+        "moduleName": "AetherRuntime",
+        "name": "validFrames",
+        "printedName": "validFrames",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11validFramesAE05ValidH0Ovp"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Configuration",
+          "printedName": "AetherRuntime.LogMelSpectrogram.Configuration",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV"
+         },
+         {
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+           }
+          ],
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "Optional",
+          "printedName": "Swift.Int?",
+          "usr": "s:Sq"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         },
+         {
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "Bool",
+          "printedName": "Swift.Bool",
+          "usr": "s:Sb"
+         },
+         {
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "Bool",
+          "printedName": "Swift.Bool",
+          "usr": "s:Sb"
+         },
+         {
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "PadMode",
+          "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.PadMode",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV7PadModeO"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Float",
+            "printedName": "Swift.Float",
+            "usr": "s:Sf"
+           }
+          ],
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "Optional",
+          "printedName": "Swift.Float?",
+          "usr": "s:Sq"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         },
+         {
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "Double",
+          "printedName": "Swift.Double",
+          "usr": "s:Sd"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Double",
+            "printedName": "Swift.Double",
+            "usr": "s:Sd"
+           }
+          ],
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "Optional",
+          "printedName": "Swift.Double?",
+          "usr": "s:Sq"
+         },
+         {
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "MelScale",
+          "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelScale",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D5ScaleO"
+         },
+         {
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "MelNorm",
+          "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.MelNorm",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0D4NormO"
+         },
+         {
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         },
+         {
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "Logarithm",
+          "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Logarithm",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9LogarithmO"
+         },
+         {
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "LogGuard",
+          "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.LogGuard",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV0C5GuardO"
+         },
+         {
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "Double",
+          "printedName": "Swift.Double",
+          "usr": "s:Sd"
+         },
+         {
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "Bool",
+          "printedName": "Swift.Bool",
+          "usr": "s:Sb"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Double",
+            "printedName": "Swift.Double",
+            "usr": "s:Sd"
+           }
+          ],
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "Optional",
+          "printedName": "Swift.Double?",
+          "usr": "s:Sq"
+         },
+         {
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "Double",
+          "printedName": "Swift.Double",
+          "usr": "s:Sd"
+         },
+         {
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "Double",
+          "printedName": "Swift.Double",
+          "usr": "s:Sd"
+         },
+         {
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "Normalize",
+          "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.Normalize",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9NormalizeO"
+         },
+         {
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "Double",
+          "printedName": "Swift.Double",
+          "usr": "s:Sd"
+         },
+         {
+          "hasDefaultArg": true,
+          "kind": "TypeNominal",
+          "name": "ValidFrames",
+          "printedName": "AetherRuntime.LogMelSpectrogram.Configuration.ValidFrames",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV11ValidFramesO"
+         }
+        ],
+        "declKind": "Constructor",
+        "init_kind": "Designated",
+        "kind": "Constructor",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV10sampleRate4nFFT12windowLength3hop8periodic6center7padMode11preemphasis5nMels4fMin4fMax8melScale0U4Norm5power3log0Y5Guard0Y7Epsilon13dropLastFrame12dynamicRange6offset5scale9normalize16normalizeEpsilon11validFramesAESi_S2iSgSiS2bAE03PadP0OSfSgSiS2dSgAE0dV0OAE0dW0OSiAE9LogarithmOAE0cZ0OSdSbA6_S2dAE9NormalizeOSdAE11ValidFramesOtcfc",
+        "moduleName": "AetherRuntime",
+        "name": "init",
+        "printedName": "init(sampleRate:nFFT:windowLength:hop:periodic:center:padMode:preemphasis:nMels:fMin:fMax:melScale:melNorm:power:log:logGuard:logEpsilon:dropLastFrame:dynamicRange:offset:scale:normalize:normalizeEpsilon:validFrames:)",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV10sampleRate4nFFT12windowLength3hop8periodic6center7padMode11preemphasis5nMels4fMin4fMax8melScale0U4Norm5power3log0Y5Guard0Y7Epsilon13dropLastFrame12dynamicRange6offset5scale9normalize16normalizeEpsilon11validFramesAESi_S2iSgSiS2bAE03PadP0OSfSgSiS2dSgAE0dV0OAE0dW0OSiAE9LogarithmOAE0cZ0OSdSbA6_S2dAE9NormalizeOSdAE11ValidFramesOtcfc"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Configuration",
+          "printedName": "AetherRuntime.LogMelSpectrogram.Configuration",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "Decoder",
+          "printedName": "any Swift.Decoder",
+          "usr": "s:s7DecoderP"
+         }
+        ],
+        "declKind": "Constructor",
+        "init_kind": "Designated",
+        "kind": "Constructor",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV4fromAEs7Decoder_p_tKcfc",
+        "moduleName": "AetherRuntime",
+        "name": "init",
+        "printedName": "init(from:)",
+        "throwing": true,
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV4fromAEs7Decoder_p_tKcfc"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Configuration",
+          "printedName": "AetherRuntime.LogMelSpectrogram.Configuration",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "JSONValue",
+            "printedName": "AetherCore.JSONValue",
+            "usr": "s:10AetherCore9JSONValueO"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Dictionary",
+          "printedName": "[Swift.String : AetherCore.JSONValue]",
+          "usr": "s:SD"
+         }
+        ],
+        "declKind": "Constructor",
+        "init_kind": "Designated",
+        "kind": "Constructor",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV10preprocessAESDySS0A4Core9JSONValueOG_tAG0A5ErrorOYKcfc",
+        "moduleName": "AetherRuntime",
+        "name": "init",
+        "printedName": "init(preprocess:)",
+        "throwing": true,
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV10preprocessAESDySS0A4Core9JSONValueOG_tAG0A5ErrorOYKcfc"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+           }
+          ],
+          "declKind": "Accessor",
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV4binsSivg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV4binsSivg"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declKind": "Var",
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV4binsSivp",
+        "moduleName": "AetherRuntime",
+        "name": "bins",
+        "printedName": "bins",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV4binsSivp"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Void",
+          "printedName": "()"
+         }
+        ],
+        "declKind": "Func",
+        "funcSelfKind": "NonMutating",
+        "kind": "Function",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV8validateyy0A4Core0A5ErrorOYKF",
+        "moduleName": "AetherRuntime",
+        "name": "validate",
+        "printedName": "validate()",
+        "throwing": true,
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV8validateyy0A4Core0A5ErrorOYKF"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Bool",
+          "printedName": "Swift.Bool",
+          "usr": "s:Sb"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "Configuration",
+          "printedName": "AetherRuntime.LogMelSpectrogram.Configuration",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "Configuration",
+          "printedName": "AetherRuntime.LogMelSpectrogram.Configuration",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV"
+         }
+        ],
+        "declAttributes": [
+         "Implements"
+        ],
+        "declKind": "Func",
+        "funcSelfKind": "NonMutating",
+        "implicit": true,
+        "kind": "Function",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV23__derived_struct_equalsySbAE_AEtFZ",
+        "moduleName": "AetherRuntime",
+        "name": "__derived_struct_equals",
+        "printedName": "__derived_struct_equals(_:_:)",
+        "static": true,
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV23__derived_struct_equalsySbAE_AEtFZ"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Void",
+          "printedName": "()"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "Encoder",
+          "printedName": "any Swift.Encoder",
+          "usr": "s:s7EncoderP"
+         }
+        ],
+        "declKind": "Func",
+        "funcSelfKind": "NonMutating",
+        "implicit": true,
+        "kind": "Function",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV6encode2toys7Encoder_p_tKF",
+        "moduleName": "AetherRuntime",
+        "name": "encode",
+        "printedName": "encode(to:)",
+        "throwing": true,
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV6encode2toys7Encoder_p_tKF"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Void",
+          "printedName": "()"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "Hasher",
+          "paramValueOwnership": "InOut",
+          "printedName": "Swift.Hasher",
+          "usr": "s:s6HasherV"
+         }
+        ],
+        "declKind": "Func",
+        "funcSelfKind": "NonMutating",
+        "implicit": true,
+        "kind": "Function",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV4hash4intoys6HasherVz_tF",
+        "moduleName": "AetherRuntime",
+        "name": "hash",
+        "printedName": "hash(into:)",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV4hash4intoys6HasherVz_tF"
+       },
+       {
+        "accessors": [
+         {
+          "accessorKind": "get",
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+           }
+          ],
+          "declKind": "Accessor",
+          "implicit": true,
+          "kind": "Accessor",
+          "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV9hashValueSivg",
+          "moduleName": "AetherRuntime",
+          "name": "Get",
+          "printedName": "Get()",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9hashValueSivg"
+         }
+        ],
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declKind": "Var",
+        "implicit": true,
+        "kind": "Var",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV9hashValueSivp",
+        "moduleName": "AetherRuntime",
+        "name": "hashValue",
+        "printedName": "hashValue",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV9hashValueSivp"
+       }
+      ],
+      "conformances": [
+       {
+        "kind": "Conformance",
+        "mangledName": "$ss8CopyableP",
+        "name": "Copyable",
+        "printedName": "Copyable",
+        "usr": "s:s8CopyableP"
+       },
+       {
+        "kind": "Conformance",
+        "mangledName": "$sSe",
+        "name": "Decodable",
+        "printedName": "Decodable",
+        "usr": "s:Se"
+       },
+       {
+        "kind": "Conformance",
+        "mangledName": "$sSE",
+        "name": "Encodable",
+        "printedName": "Encodable",
+        "usr": "s:SE"
+       },
+       {
+        "kind": "Conformance",
+        "mangledName": "$sSQ",
+        "name": "Equatable",
+        "printedName": "Equatable",
+        "usr": "s:SQ"
+       },
+       {
+        "kind": "Conformance",
+        "mangledName": "$ss9EscapableP",
+        "name": "Escapable",
+        "printedName": "Escapable",
+        "usr": "s:s9EscapableP"
+       },
+       {
+        "kind": "Conformance",
+        "mangledName": "$sSH",
+        "name": "Hashable",
+        "printedName": "Hashable",
+        "usr": "s:SH"
+       },
+       {
+        "kind": "Conformance",
+        "mangledName": "$ss8SendableP",
+        "name": "Sendable",
+        "printedName": "Sendable",
+        "usr": "s:s8SendableP"
+       },
+       {
+        "kind": "Conformance",
+        "mangledName": "$ss16SendableMetatypeP",
+        "name": "SendableMetatype",
+        "printedName": "SendableMetatype",
+        "usr": "s:s16SendableMetatypeP"
+       }
+      ],
+      "declKind": "Struct",
+      "kind": "TypeDecl",
+      "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13ConfigurationV",
+      "moduleName": "AetherRuntime",
+      "name": "Configuration",
+      "printedName": "Configuration",
+      "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Configuration",
+          "printedName": "AetherRuntime.LogMelSpectrogram.Configuration",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13configurationAC13ConfigurationVvg",
+        "moduleName": "AetherRuntime",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13configurationAC13ConfigurationVvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Configuration",
+        "printedName": "AetherRuntime.LogMelSpectrogram.Configuration",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s13AetherRuntime17LogMelSpectrogramV13configurationAC13ConfigurationVvp",
+      "moduleName": "AetherRuntime",
+      "name": "configuration",
+      "printedName": "configuration",
+      "usr": "s:13AetherRuntime17LogMelSpectrogramV13configurationAC13ConfigurationVvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Float",
+            "printedName": "Swift.Float",
+            "usr": "s:Sf"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Array",
+          "printedName": "[Swift.Float]",
+          "usr": "s:Sa"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime17LogMelSpectrogramV10filterbankSaySfGvg",
+        "moduleName": "AetherRuntime",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV10filterbankSaySfGvg"
+       }
+      ],
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Float",
+          "printedName": "Swift.Float",
+          "usr": "s:Sf"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[Swift.Float]",
+        "usr": "s:Sa"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s13AetherRuntime17LogMelSpectrogramV10filterbankSaySfGvp",
+      "moduleName": "AetherRuntime",
+      "name": "filterbank",
+      "printedName": "filterbank",
+      "usr": "s:13AetherRuntime17LogMelSpectrogramV10filterbankSaySfGvp"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "LogMelSpectrogram",
+        "printedName": "AetherRuntime.LogMelSpectrogram",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Configuration",
+        "printedName": "AetherRuntime.LogMelSpectrogram.Configuration",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV13ConfigurationV"
+       },
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Float",
+            "printedName": "Swift.Float",
+            "usr": "s:Sf"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Array",
+          "printedName": "[Swift.Float]",
+          "usr": "s:Sa"
+         }
+        ],
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "[Swift.Float]?",
+        "usr": "s:Sq"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Designated",
+      "kind": "Constructor",
+      "mangledName": "$s13AetherRuntime17LogMelSpectrogramV_10filterbankA2C13ConfigurationV_SaySfGSgt0A4Core0A5ErrorOYKcfc",
+      "moduleName": "AetherRuntime",
+      "name": "init",
+      "printedName": "init(_:filterbank:)",
+      "throwing": true,
+      "usr": "s:13AetherRuntime17LogMelSpectrogramV_10filterbankA2C13ConfigurationV_SaySfGSgt0A4Core0A5ErrorOYKcfc"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime17LogMelSpectrogramV10frameCount7samplesS2i_tF",
+      "moduleName": "AetherRuntime",
+      "name": "frameCount",
+      "printedName": "frameCount(samples:)",
+      "usr": "s:13AetherRuntime17LogMelSpectrogramV10frameCount7samplesS2i_tF"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "LogMelFeatures",
+        "printedName": "AetherRuntime.LogMelFeatures",
+        "usr": "s:13AetherRuntime14LogMelFeaturesV"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Float",
+          "printedName": "Swift.Float",
+          "usr": "s:Sf"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[Swift.Float]",
+        "usr": "s:Sa"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime17LogMelSpectrogramV8featuresyAA0cD8FeaturesVSaySfG0A4Core0A5ErrorOYKF",
+      "moduleName": "AetherRuntime",
+      "name": "features",
+      "printedName": "features(_:)",
+      "throwing": true,
+      "usr": "s:13AetherRuntime17LogMelSpectrogramV8featuresyAA0cD8FeaturesVSaySfG0A4Core0A5ErrorOYKF"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Struct",
+    "kind": "TypeDecl",
+    "mangledName": "$s13AetherRuntime17LogMelSpectrogramV",
+    "moduleName": "AetherRuntime",
+    "name": "LogMelSpectrogram",
+    "printedName": "LogMelSpectrogram",
+    "usr": "s:13AetherRuntime17LogMelSpectrogramV"
+   },
+   {
+    "children": [
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime14LogMelFeaturesV8melCountSivg",
+        "moduleName": "AetherRuntime",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:13AetherRuntime14LogMelFeaturesV8melCountSivg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s13AetherRuntime14LogMelFeaturesV8melCountSivp",
+      "moduleName": "AetherRuntime",
+      "name": "melCount",
+      "printedName": "melCount",
+      "usr": "s:13AetherRuntime14LogMelFeaturesV8melCountSivp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime14LogMelFeaturesV10frameCountSivg",
+        "moduleName": "AetherRuntime",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:13AetherRuntime14LogMelFeaturesV10frameCountSivg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s13AetherRuntime14LogMelFeaturesV10frameCountSivp",
+      "moduleName": "AetherRuntime",
+      "name": "frameCount",
+      "printedName": "frameCount",
+      "usr": "s:13AetherRuntime14LogMelFeaturesV10frameCountSivp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime14LogMelFeaturesV15validFrameCountSivg",
+        "moduleName": "AetherRuntime",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:13AetherRuntime14LogMelFeaturesV15validFrameCountSivg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s13AetherRuntime14LogMelFeaturesV15validFrameCountSivp",
+      "moduleName": "AetherRuntime",
+      "name": "validFrameCount",
+      "printedName": "validFrameCount",
+      "usr": "s:13AetherRuntime14LogMelFeaturesV15validFrameCountSivp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Float",
+            "printedName": "Swift.Float",
+            "usr": "s:Sf"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Array",
+          "printedName": "[Swift.Float]",
+          "usr": "s:Sa"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime14LogMelFeaturesV6valuesSaySfGvg",
+        "moduleName": "AetherRuntime",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:13AetherRuntime14LogMelFeaturesV6valuesSaySfGvg"
+       }
+      ],
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Float",
+          "printedName": "Swift.Float",
+          "usr": "s:Sf"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[Swift.Float]",
+        "usr": "s:Sa"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s13AetherRuntime14LogMelFeaturesV6valuesSaySfGvp",
+      "moduleName": "AetherRuntime",
+      "name": "values",
+      "printedName": "values",
+      "usr": "s:13AetherRuntime14LogMelFeaturesV6valuesSaySfGvp"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Float",
+          "printedName": "Swift.Float",
+          "usr": "s:Sf"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[Swift.Float]",
+        "usr": "s:Sa"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime14LogMelFeaturesV8melMajorSaySfGyF",
+      "moduleName": "AetherRuntime",
+      "name": "melMajor",
+      "printedName": "melMajor()",
+      "usr": "s:13AetherRuntime14LogMelFeaturesV8melMajorSaySfGyF"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Bool",
+        "printedName": "Swift.Bool",
+        "usr": "s:Sb"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "LogMelFeatures",
+        "printedName": "AetherRuntime.LogMelFeatures",
+        "usr": "s:13AetherRuntime14LogMelFeaturesV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "LogMelFeatures",
+        "printedName": "AetherRuntime.LogMelFeatures",
+        "usr": "s:13AetherRuntime14LogMelFeaturesV"
+       }
+      ],
+      "declAttributes": [
+       "Implements"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "implicit": true,
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime14LogMelFeaturesV23__derived_struct_equalsySbAC_ACtFZ",
+      "moduleName": "AetherRuntime",
+      "name": "__derived_struct_equals",
+      "printedName": "__derived_struct_equals(_:_:)",
+      "static": true,
+      "usr": "s:13AetherRuntime14LogMelFeaturesV23__derived_struct_equalsySbAC_ACtFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Void",
+        "printedName": "()"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Hasher",
+        "paramValueOwnership": "InOut",
+        "printedName": "Swift.Hasher",
+        "usr": "s:s6HasherV"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "implicit": true,
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime14LogMelFeaturesV4hash4intoys6HasherVz_tF",
+      "moduleName": "AetherRuntime",
+      "name": "hash",
+      "printedName": "hash(into:)",
+      "usr": "s:13AetherRuntime14LogMelFeaturesV4hash4intoys6HasherVz_tF"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime14LogMelFeaturesV9hashValueSivg",
+        "moduleName": "AetherRuntime",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:13AetherRuntime14LogMelFeaturesV9hashValueSivg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declKind": "Var",
+      "implicit": true,
+      "kind": "Var",
+      "mangledName": "$s13AetherRuntime14LogMelFeaturesV9hashValueSivp",
+      "moduleName": "AetherRuntime",
+      "name": "hashValue",
+      "printedName": "hashValue",
+      "usr": "s:13AetherRuntime14LogMelFeaturesV9hashValueSivp"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sSQ",
+      "name": "Equatable",
+      "printedName": "Equatable",
+      "usr": "s:SQ"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sSH",
+      "name": "Hashable",
+      "printedName": "Hashable",
+      "usr": "s:SH"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Struct",
+    "kind": "TypeDecl",
+    "mangledName": "$s13AetherRuntime14LogMelFeaturesV",
+    "moduleName": "AetherRuntime",
+    "name": "LogMelFeatures",
+    "printedName": "LogMelFeatures",
+    "usr": "s:13AetherRuntime14LogMelFeaturesV"
+   },
+   {
+    "children": [
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
           "name": "TensorArena",
           "printedName": "AetherRuntime.TensorArena",
           "usr": "s:13AetherRuntime11TensorArenaC"
