@@ -577,8 +577,11 @@ AetherRuntime beside `ImageInput`, so any module that takes audio uses it:
   vision drivers: `AudioInput` → mono 16 kHz → `LogMelSpectrogram` (CPU) → the encoder at its mel bucket (GPU, one
   grant per window) → the greedy TDT decode on the CPU (`vDSP_mmul` matrix-vector products over the tables, ~25 MB
   of LSTM and joint weights read once at init) → `TranscriptSegment`s with token and word times (80 ms frames).
-  `transcribe(_:)` streams a segment per window and `transcript(_:)` collects them. Audio past one window (40.96 s)
-  is refused until long-form chunking lands. Known answers for the decode and detokenizer from the Python reference
+  `transcribe(_:)` streams a segment per window and `transcript(_:)` collects them. Long-form: audio past one
+  window (40.96 s) runs in windows that overlap by 2 × 4 s of context; window k starts at k × 32.96 s and keeps the
+  words whose first token starts in its middle (the first from 0, the last to the end), so each word is decoded with
+  context on both sides and comes from exactly one window. Each window computes its own features (per-feature
+  normalization per window, as a short clip has). `Aether.transcribe` is the one-call path. Known answers for the decode and detokenizer from the Python reference
   (`Forge/parakeet/fixtures_transducer.py`); the gate (`TranscriberGateTests`) runs the bundle from upstream's
   features and from the WAV files through Kit's own features. Measured (M5 Max, 16 LibriSpeech clips): tokens exact, no
   frame shifts, the same text from the WAV files as from upstream's features, WER 3.05% as upstream; 5.9 s for the

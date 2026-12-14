@@ -100,10 +100,95 @@ struct TranscriberGateTests {
         #expect(await transcriber.residentRoles.isEmpty)
     }
 
-    /// For WER: lower case, letters, digits and apostrophes only (`parakeet_graphs.normalize_words`).
+    /// Long-form: every clip in order as one recording (about 2.6 minutes, five overlapping windows), with `gap` seconds
+    /// of silence between clips, against the clips' reference transcripts joined in order. Bar: WER at most upstream's
+    /// per-clip WER (same normalizer) + 0.01. Prints each difference from upstream's own per-clip text, with the window edges and clip
+    /// joins, so a loss at a window edge or a join shows.
+    @Test(arguments: [0.5, 0.0]) func longFormKeepsTheShortFormAccuracy(gap: Double) async throws {
+        let index = try JSONDecoder().decode(Index.self, from: Data(contentsOf: Self.referenceURL.appending(path: "references.json")))
+        let transcriber = try await Registry.speech.load(
+            try InstalledBundle.local(url: Self.bundleURL), as: TDTTranscriberDriver.self,
+            options: LoadOptions(device: Self.mac)).transcriber()
+        var samples: [Float] = [], reference: [String] = [], upstream: [String] = [], joins: [Double] = []
+        for entry in index.cases {
+            let directory = Self.referenceURL.appending(path: entry.name)
+            let c = try JSONDecoder().decode(Case.self, from: Data(contentsOf: directory.appending(path: "case.json")))
+            if !samples.isEmpty {
+                samples += [Float](repeating: 0, count: Int(gap * 16_000))
+                joins.append(Double(samples.count) / 16_000)
+            }
+            samples += try AudioInput(contentsOf: Self.clipsURL.appending(path: "\(c.id).wav")).monoSamples(sampleRate: 16_000)
+            reference.append(c.transcript)
+            upstream.append(c.text)
+        }
+        let started = ContinuousClock.now
+        let transcript = try await transcriber.transcript(AudioInput(mono: samples, sampleRate: 16_000))
+        let elapsed = ContinuousClock.now - started
+        let (errors, words) = Self.wordErrors(reference.joined(separator: " "), transcript.text)
+        let wer = Double(errors) / Double(max(words, 1))
+        let (fromUpstream, _) = Self.wordErrors(upstream.joined(separator: " "), transcript.text)
+        // Upstream's per-clip WER under this normalizer (which reads "Mr." as "mister": with a whole recording as
+        // context the model writes the abbreviation where it spells the word out for a lone clip).
+        let (upstreamErrors, _) = Self.wordErrors(reference.joined(separator: " "), upstream.joined(separator: " "))
+        let upstreamWER = Double(upstreamErrors) / Double(max(words, 1))
+        print("gate: parakeet long-form (gap \(gap) s) \(String(format: "%.1f", transcript.duration)) s in "
+              + "\(transcript.segments.count) windows: WER \(wer) (upstream per clip \(upstreamWER)), "
+              + "\(fromUpstream) words differ from upstream's per-clip text, \(elapsed)")
+        print("gate:   window edges \(transcript.segments.map { String(format: "%.2f", $0.end) }.dropLast()); "
+              + "clip joins \(joins.map { String(format: "%.2f", $0) })")
+        for line in Self.differences(upstream.joined(separator: " "), transcript) { print("gate:   \(line)") }
+        #expect(transcript.segments.count >= 2)
+        #expect(wer <= upstreamWER + 0.01)
+        // Times are increasing and inside the audio.
+        let starts = transcript.words.map(\.start)
+        #expect(zip(starts, starts.dropFirst()).allSatisfy { $0 <= $1 } && (starts.last ?? 0) <= transcript.duration)
+        await transcriber.unload()
+    }
+
+    /// The word-level edits from `reference` to the transcript, each with the time of the nearest transcript word.
+    static func differences(_ reference: String, _ transcript: Transcript) -> [String] {
+        let r = normalizedWords(reference)
+        // Hypothesis words with times: each transcript word's normalized pieces share its start.
+        var h: [String] = [], times: [Double] = []
+        for word in transcript.words {
+            for piece in normalizedWords(word.text) {
+                h.append(piece)
+                times.append(word.start)
+            }
+        }
+        var d = [[Int]](repeating: [Int](repeating: 0, count: h.count + 1), count: r.count + 1)
+        for i in 0...r.count { d[i][0] = i }
+        for j in 0...h.count { d[0][j] = j }
+        for i in stride(from: 1, through: r.count, by: 1) {
+            for j in stride(from: 1, through: h.count, by: 1) {
+                d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (r[i - 1] == h[j - 1] ? 0 : 1))
+            }
+        }
+        var out: [String] = []
+        var i = r.count, j = h.count
+        func at(_ j: Int) -> String { times.isEmpty ? "?" : String(format: "%.2f s", times[min(max(j, 0), times.count - 1)]) }
+        while i > 0 || j > 0 {
+            if i > 0, j > 0, d[i][j] == d[i - 1][j - 1] + (r[i - 1] == h[j - 1] ? 0 : 1) {
+                if r[i - 1] != h[j - 1] { out.append("\(at(j - 1)): '\(r[i - 1])' → '\(h[j - 1])'") }
+                i -= 1
+                j -= 1
+            } else if i > 0, d[i][j] == d[i - 1][j] + 1 {
+                out.append("\(at(j)): missing '\(r[i - 1])'")
+                i -= 1
+            } else {
+                out.append("\(at(j - 1)): extra '\(h[j - 1])'")
+                j -= 1
+            }
+        }
+        return out.reversed()
+    }
+
+    /// For WER: lower case, letters, digits and apostrophes only (`parakeet_graphs.normalize_words`), with the titles
+    /// LibriSpeech spells out read as words ("Mr." is "mister"; Whisper's English normalizer does the same).
     static func normalizedWords(_ text: String) -> [String] {
         let kept = String(text.lowercased().map { $0.isLetter || $0.isNumber || $0 == "'" ? $0 : " " })
-        return kept.split(separator: " ").map(String.init)
+        let titles = ["mr": "mister", "mrs": "missus", "dr": "doctor", "st": "saint"]
+        return kept.split(separator: " ").map { titles[String($0)] ?? String($0) }
     }
 
     /// (edit distance in words, reference words).

@@ -87,6 +87,20 @@ public enum Aether {
         }
     }
 
+    /// Transcribes `audio` with `model` (default `parakeet-tdt-0.6b-v3`, 25 European languages): text with word times.
+    /// Any length up to the input's `maximumDuration`; audio past one 40.96 s window runs in overlapping windows.
+    public static func transcribe(
+        _ audio: AudioInput, _ request: TranscriptionRequest = TranscriptionRequest(),
+        model: String = "parakeet-tdt-0.6b-v3", store: ModelStore = .shared, host: ModelHost = .shared,
+        device: Device = .current, progress: (@Sendable (InstallProgress) -> Void)? = nil
+    ) async throws -> Transcript {
+        let bundle = try await install(model, family: "a speech recognition model", drivers: [.tdtTranscriber], store: store,
+                                       host: host, device: device, progress: progress)
+        return try await Registry.speech.withModel(
+            bundle, as: TDTTranscriberDriver.self, options: LoadOptions(device: device), host: host
+        ) { try await $0.transcript(audio, request) }
+    }
+
     /// Embeds `texts` as `role` (`.query` or `.document`) with `model` (default `embeddinggemma-300m`, a gated repo:
     /// pass a store with your Hugging Face token). Compare the vectors with `similarity(_:)`.
     public static func embed(

@@ -40,7 +40,7 @@ struct CatalogTests {
                 }
             }
         }
-        #expect(Set(Catalog.builtin.entries.map(\.id)) == Set(Fixtures.goldenIDs + ["mistral-7b-v0.3", "sd-turbo", "flux2-klein-4b", "kokoro-82m", "krea-2-turbo", "krea-2-turbo-realism", "depth-anything-3-small", "yolox-s", "embeddinggemma-300m", "rf-detr-nano", "rf-detr-seg-nano", "clip-vit-b32"]))
+        #expect(Set(Catalog.builtin.entries.map(\.id)) == Set(Fixtures.goldenIDs + ["mistral-7b-v0.3", "sd-turbo", "flux2-klein-4b", "kokoro-82m", "krea-2-turbo", "krea-2-turbo-realism", "depth-anything-3-small", "yolox-s", "embeddinggemma-300m", "rf-detr-nano", "rf-detr-seg-nano", "clip-vit-b32", "parakeet-tdt-0.6b-v3"]))
     }
 
     /// The generative exports (aether-models): SD-Turbo is the one image model on iOS in 0.1.0; FLUX.2 is macOS-only.

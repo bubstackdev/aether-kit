@@ -20,7 +20,7 @@ AetherKit 0.0.x, which lives on at the `0.0.7` tag and the `legacy/0.0.x` branch
 | `AetherFoundationModels` | `AetherLanguageModel`: any supported catalog model behind Apple's `LanguageModelSession`, with guided generation (`@Generable`) and tool calling. |
 | `AetherHost` | The shared GPU lease (wire-compatible with Atelier's lock), GPU admission (enforced by default, with per-job priorities), `ResourceCoordinator` (an explicitly shared memory budget), the generative pipelines' `PipelineOptions`, and `ModelHost`: every family's models loaded through it (`Registry.withModel`), with idle unload, memory-pressure release, measured residency and LRU eviction under a budget. |
 | `AetherImage` | Image generation from a seed, with measured residency planning: `LatentDiffusionPipeline` runs SD-Turbo (`latent-diffusion@1`), `Flux2KleinPipeline` runs FLUX.2 [klein] 4B (`flux2-klein@1`, macOS only), `Krea2Pipeline` runs Krea 2 Turbo, vanilla and realism (`krea2@1`, macOS only), with progress and metrics, CPU prompt preparation, reusable conditioning, reference images, refine and residency control. SD-Turbo is under the Stability AI Community License; check its terms before shipping it. FLUX.2 [klein] is Apache-2.0. Krea 2 is under the Krea 2 Community License, which requires a content filter: a Krea pipeline is only built with your `ContentFilter`, and what it allows is your responsibility. |
-| `AetherSpeech` | Speech from phonemes: `KokoroSpeechSession` runs Kokoro-82M (`kokoro@1`, 54 voices, 24 kHz), on macOS and iOS. Text-to-phoneme is the app's (`SpeechPhonemizer`): no GPL G2P ships. Apache-2.0. |
+| `AetherSpeech` | Speech from phonemes: `KokoroSpeechSession` runs Kokoro-82M (`kokoro@1`, 54 voices, 24 kHz), on macOS and iOS. Text-to-phoneme is the app's (`SpeechPhonemizer`): no GPL G2P ships. Apache-2.0. Speech recognition: `Transcriber` runs Parakeet TDT 0.6B v3 (`tdt-transcriber@1`, 25 European languages with punctuation, word timestamps, any length in overlapping 40.96 s windows) from an `AudioInput` (samples or an audio file, resampled to 16 kHz), on macOS. |
 | `AetherVideo` | Video with audio: `MiniMaxH3Pipeline` runs MiniMax H3 (`minimax-h3@1`, 5 s and 10 s clips from 704×704 to 1280×704 at 24 fps with 32 kHz stereo audio, each profile admitted under its measured memory envelope), from text or anchored to a first frame, a last frame or both (FL2VA keyframes), macOS only. MiniMax H3 Community License: its territory excludes the EU, UK, South Korea and USA, and the bundle is not publicly hosted: it runs from a bundle you export yourself (`Forge/h3/`). |
 | `AetherVision` | Vision models on static graphs (M4): `DepthEstimator` runs Depth Anything 3 small (`depth-estimator@1`, relative depth and confidence, resized back to the source image); `ObjectDetector` runs YOLOX-S (`detector-dense@1`, the 80 COCO classes, boxes in the source image) and RF-DETR nano and seg-nano (`detector-detr@1`, COCO, seg-nano with instance masks at the source's resolution); `ImageTextEncoder` runs OpenAI CLIP ViT-B/32 (`clip-joint@1`: image and text embeddings, zero-shot classification), on macOS and iOS. Super-resolution comes later; vision-language models run through `AetherText` (`vlm-static-inject@1`). |
 | `AetherEmbeddings` | Embeddings on static graphs (M4): `TextEmbedder` runs EmbeddingGemma 300M (`text-embedder@1`, 768-dimensional unit vectors, query and document prompts, 256 tokens), on macOS and iOS. The reranker, classifiers and page retrieval come after 0.1.0. Gemma is provided under and subject to the Gemma Terms of Use found at [ai.google.dev/gemma/terms](https://ai.google.dev/gemma/terms). |
@@ -36,6 +36,7 @@ AetherKit 0.0.x, which lives on at the `0.0.7` tag and the `legacy/0.0.x` branch
 | `krea-2-turbo` | `krea2@1` | ✓ | refused | Krea 2 Community License: name begins with "Krea", NOTICE line, commercial use only under USD 1M revenue, **content filter required (§4.2)** |
 | `krea-2-turbo-realism` | `krea2@1` | ✓ | refused | as Krea 2, plus the merged adapter's Civitai permissions. **Mature:** trained for explicit adult content; a gated Hugging Face repo (accept its terms, then install with a token) |
 | `kokoro-82m` | `kokoro@1` | ✓ | ✓ (512-frame cap) | Apache-2.0 |
+| `parakeet-tdt-0.6b-v3` | `tdt-transcriber@1` | ✓ | not yet qualified | CC-BY-4.0 (attribution to NVIDIA; the bundle ships the license and a modification notice) |
 | `depth-anything-3-small` | `depth-estimator@1` | ✓ | ✓ | Apache-2.0 |
 | `yolox-s` | `detector-dense@1` | ✓ | ✓ | Apache-2.0 |
 | `rf-detr-nano` | `detector-detr@1` | ✓ | ✓ | Apache-2.0 |
@@ -48,7 +49,7 @@ AetherKit 0.0.x, which lives on at the `0.0.7` tag and the `legacy/0.0.x` branch
 | none: MiniMax H3, a locally exported bundle | `minimax-h3@1` | ✓ | refused | MiniMax H3 Community License: **no rights in the EU, UK, South Korea or USA**; "MiniMax H3" shown in commercial products. Not in the catalog and not publicly hosted |
 
 Every row but MiniMax H3 is in the built-in catalog, pinned to a Hugging Face revision with per-file SHA-256. The image,
-speech, vision and embedding models are our own exports hosted under `aether-models`; the language models are pinned
+speech, speech recognition, vision and embedding models are our own exports hosted under `aether-models`; the language models are pinned
 public Core AI conversions (`mlboydaisuke/*-CoreAI`, with Mistral's tokenizer from `mistralai/Mistral-7B-Instruct-v0.3`).
 Gated repos (`krea-2-turbo-realism`, `embeddinggemma-300m`) approve automatically and need an HF token. H3 has no catalog
 entry: export the bundle with `Forge/h3/` where its license allows, and load it from disk (below). Check each license
@@ -83,6 +84,10 @@ let objects = try await Aether.detect(ImageInput(contentsOf: URL(filePath: "/pat
 
 // Speech: text-to-phoneme is yours (no GPL G2P ships).
 let speech = try await Aether.speak("Hello there.", phonemizer: MyPhonemizer())
+
+// Speech recognition (Parakeet TDT, macOS): text with word times, from a file or samples.
+let transcript = try await Aether.transcribe(AudioInput(contentsOf: URL(filePath: "/path/to/meeting.m4a")))
+print(transcript.text, transcript.words.first?.start ?? 0)
 
 // Embeddings: EmbeddingGemma's repo is gated, so pass a store with your Hugging Face token.
 let gated = ModelStore(root: try ModelStore.defaultRoot(), headers: ModelStore.huggingFaceAuthorization(token: token))
@@ -147,6 +152,14 @@ let speech = try await Registry.speech.load(
     kokoroBundle, as: KokoroDriver.self, options: LoadOptions(device: device)).session()
 let segments = try await speech.synthesize(text: "Hello there.", phonemizer: MyPhonemizer(), SpeechRequest(voice: .afHeart))
 let wav = try segments[0].audio.wavData()
+
+// Parakeet TDT 0.6B v3 (macOS): stream a segment per 40.96 s window as it is decoded.
+let parakeetBundle = try await store.install("parakeet-tdt-0.6b-v3", for: device)
+let transcriber = try await Registry.speech.load(
+    parakeetBundle, as: TDTTranscriberDriver.self, options: LoadOptions(device: device)).transcriber()
+for try await segment in transcriber.transcribe(AudioInput(contentsOf: URL(filePath: "/path/to/talk.wav"))) {
+    print(segment.start, segment.text)   // segment.words: each word's text, start and end in seconds
+}
 
 // Depth Anything 3 small (macOS and iOS): relative depth, larger is farther, at the source image's size.
 let depthBundle = try await store.install("depth-anything-3-small", for: device)

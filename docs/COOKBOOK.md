@@ -77,6 +77,22 @@ let wav = try GeneratedAudio.concatenating(segments.map(\.audio)).wavData()
 
 Each string the phonemizer returns is one segment, synthesized in order.
 
+## Speech recognition
+
+```swift
+// Parakeet TDT 0.6B v3 (macOS): 25 European languages, punctuation and capitals, word times.
+let transcript = try await Aether.transcribe(AudioInput(contentsOf: URL(filePath: "/path/to/interview.m4a")))
+for word in transcript.words { print(String(format: "%6.2f", word.start), word.text) }
+
+// Samples you already have (any rate, mono or channels): resampled to 16 kHz and mixed down.
+let fromMic = try await Aether.transcribe(AudioInput(mono: samples, sampleRate: 48_000))
+```
+
+Audio longer than 40.96 s runs in windows that overlap by 8 s; each keeps the words that start in its middle, so a
+word is never cut. For results as they come, use the transcriber's stream:
+`Registry.speech.withModel(bundle, as: TDTTranscriberDriver.self) { for try await segment in $0.transcribe(audio) { … } }`.
+`AudioInput.maximumDuration` (an hour by default) bounds what is decoded.
+
 ## Embeddings and search
 
 ```swift

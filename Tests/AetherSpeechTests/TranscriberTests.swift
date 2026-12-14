@@ -177,17 +177,61 @@ struct TranscriberTests {
         #expect(transcript.text.isEmpty && transcript.words.isEmpty && transcript.segments.first?.tokens.isEmpty == true)
     }
 
-    @Test func audioPastTheWindowIsRefusedBeforeLoading() async throws {
+    @Test func memoryIsCheckedBeforeLoadingAndTheFullWindowRunsAtItsBucket() async throws {
         let log = Log()
-        let transcriber = try Self.transcriber(log: log)
-        await #expect(throws: AetherError.self) { try await transcriber.transcript(Self.tone(seconds: 41)) }
         // Not enough memory for the encoder's file: refused before it loads.
         let small = try Self.transcriber(log: log, budget: 5)
         await #expect(throws: AetherError.self) { try await small.transcript(Self.tone(seconds: 1)) }
         #expect(log.entries.isEmpty)
-        // The longest audio that fits runs at the one bucket.
-        _ = try await transcriber.transcript(Self.tone(seconds: 40.96))
-        #expect(log.entries == ["load encoder", "encode 4096"])
+        // The longest audio that fits runs as one window at the one bucket.
+        let transcriber = try Self.transcriber(log: log)
+        let transcript = try await transcriber.transcript(Self.tone(seconds: 40.96))
+        #expect(log.entries == ["load encoder", "encode 4096"] && transcript.segments.count == 1)
+        #expect(transcript.segments[0].tokens.count == 128)   // frames 0, 4, …, 508
+    }
+
+    @Test func longAudioRunsInOverlappingWindowsThatKeepTheirMiddles() async throws {
+        let log = Log()
+        let transcriber = try Self.transcriber(log: log)
+        #expect(transcriber.contextFrames == 50)   // 4 s
+        // 41 s: window 0 is frames 0..<512 and keeps words starting before frame 462; window 1 starts at frame 412
+        // (32.96 s: 128 640 samples, 804 mel frames, 101 encoder frames) and keeps from its frame 50 (absolute 462).
+        let transcript = try await transcriber.transcript(Self.tone(seconds: 41))
+        #expect(log.entries == ["load encoder", "encode 4096", "encode 804"])
+        #expect(transcript.segments.count == 2 && transcript.duration == 41)
+        let (a, b) = (transcript.segments[0], transcript.segments[1])
+        #expect(a.start == 0 && abs(a.end - 36.96) < 1e-9 && abs(b.start - 36.96) < 1e-9 && b.end == 41)
+        // Token 5 every 4 frames, each from exactly one window: 0…460 from the first, 464…512 from the second.
+        #expect(a.tokens.count == 116 && b.tokens.count == 13)
+        let starts = transcript.segments.flatMap(\.tokens).map { ($0.start / 0.08).rounded() }
+        #expect(starts == (0...128).map { Double(4 * $0) })
+        #expect(transcript.words.count == 129 && transcript.text == Array(repeating: "w5", count: 129).joined(separator: " "))
+        // The stream delivers the windows in order.
+        var streamed: [TranscriptSegment] = []
+        for try await segment in transcriber.transcribe(Self.tone(seconds: 41)) { streamed.append(segment) }
+        #expect(streamed == transcript.segments)
+    }
+
+    @Test func wordsAreKeptWholeByTheWindowTheyStartIn() throws {
+        // Pieces: 1 "▁he", 2 "llo", 3 "▁you"; a word starting at frame 9 with a continuation at frame 11.
+        let manifest = try Self.manifest()
+        let pieces = ["<unk>", "\u{2581}he", "llo", "\u{2581}you"] + (4..<8192).map { "\u{2581}w\($0)" }
+        let transcriber = try Transcriber(
+            manifest: manifest, device: Self.mac,
+            options: .init(memory: .bytes(1 << 40), gpu: .unadmitted, probe: GPUMemoryProbe { 0 }),
+            vocabulary: try TDTVocabulary(pieces: pieces, special: [0]),
+            load: { _ throws(AetherError) in FakeEncoder(Log(), features: .float32) },
+            readTable: { name throws(AetherError) in [Float](repeating: 0, count: manifest.tables![name]!.shape.reduce(1, *)) },
+            fileBytes: { _ in 10 })
+        let decoded = TDTTransducer.Decoded(tokens: [1, 2, 3, 1, 2], frames: [2, 3, 9, 9, 11], durations: [1, 6, 0, 2, 1])
+        let all = transcriber.segment(decoded, start: 0, end: 2)
+        #expect(all.text == "hello you hello" && all.words.map(\.text) == ["hello", "you", "hello"])
+        #expect(all.words[0].start == 0.16 && abs(all.words[0].end - 0.72) < 1e-12)
+        // Keeping frames 0..<9 drops both words that start at frame 9, the continuation at 11 with them.
+        let head = transcriber.segment(decoded, keep: 0..<9, start: 0, end: 0.72)
+        #expect(head.text == "hello" && head.tokens.map(\.id) == [1, 2])
+        let tail = transcriber.segment(decoded, offset: 10, keep: 9..<Int.max, start: 10.72, end: 11)
+        #expect(tail.text == "you hello" && abs(tail.words[0].start - 10.72) < 1e-12 && tail.tokens.count == 3)
     }
 
     @Test func theDriverIsRegisteredForSpeech() throws {
