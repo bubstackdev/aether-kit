@@ -98,7 +98,7 @@ def main() -> None:
     spec, tdt = manifest["graphs"]["encoder"], manifest["tdt"]
     names = {"features": spec["inputs"]["features"], "length": spec["inputs"]["length"],
              "encoded": spec["outputs"]["encoded"]}
-    vocab = json.loads((args.bundle / tdt["vocabulary"]).read_text())
+    vocab = json.loads((args.bundle / tdt["vocabulary"].split(":", 1)[1]).read_text())
     transducer = pg.Transducer(load_tables(args.bundle, manifest), tdt["blankId"], tdt["durations"])
     checks: list[dict] = []
 
