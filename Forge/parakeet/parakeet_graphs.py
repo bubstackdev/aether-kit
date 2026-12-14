@@ -104,10 +104,13 @@ def bucket_for(mel_frames: int) -> int | None:
 # MARK: the export graph
 
 def _rel_shift(scores: torch.Tensor) -> torch.Tensor:
-    b, h, q, p = scores.shape
-    scores = nn.functional.pad(scores, pad=(1, 0))
-    scores = scores.view(b, h, -1, q)
-    return scores[:, :, 1:].view(b, h, q, p)
+    """Upstream's Transformer-XL shift (pad, view as [2T, T], drop a row, view back, keep T columns) as a gather:
+    query i and key j read relative-position column T - 1 - i + j. The views' symbolic sizes (T · (2T − 1)) fail MPS
+    type inference with a dynamic T; the gather has no reshape."""
+    length = scores.shape[2]
+    rows = torch.arange(length, device=scores.device)
+    index = (length - 1 - rows[:, None] + rows[None, :]).expand(scores.shape[0], scores.shape[1], length, length)
+    return torch.gather(scores, 3, index)
 
 
 def attention_forward(self, hidden_states, position_embeddings, attention_mask=None, **kwargs):
@@ -123,7 +126,7 @@ def attention_forward(self, hidden_states, position_embeddings, attention_mask=N
     query_u = query + self.bias_u.view(1, heads, 1, head_dim)
     query_v = query + self.bias_v.view(1, heads, 1, head_dim)
     relative = self.relative_k_proj(position_embeddings).view(batch, -1, heads, head_dim)
-    bd = _rel_shift(query_v @ relative.permute(0, 2, 3, 1))[..., :length] * self.scaling
+    bd = _rel_shift(query_v @ relative.permute(0, 2, 3, 1)) * self.scaling
     ac = (query_u @ key.transpose(2, 3)) * self.scaling
     scores = (ac + bd).float()
     if attention_mask is not None:

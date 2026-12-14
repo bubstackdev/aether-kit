@@ -75,28 +75,40 @@ def log(stage: str, message: str, path: Path | None = None, **fields) -> None:
     print(f"[parakeet:{stage}] {message}" + (f" {fields}" if fields else ""), file=sys.stderr, flush=True)
 
 
-def export_program(graph: torch.nn.Module, example_frames: int = 1024):
-    """The encoder as an ExportedProgram with a dynamic mel-frame axis (8 · blocks, 16 to 4096 frames)."""
+def export_program(graph: torch.nn.Module, example_frames: int = 1024, dynamic: bool = True):
+    """The encoder as an ExportedProgram: a dynamic mel-frame axis (8 · blocks, 16 to 4096 frames), or static at
+    `example_frames`."""
     features = torch.zeros(1, example_frames, pg.PREPROCESS_AUDIO["nMels"], dtype=graph.dtype)
     length = torch.tensor([example_frames - 3], dtype=torch.int32)
-    blocks = torch.export.Dim("blocks", min=2, max=pg.MAX_MEL_FRAMES // pg.SUBSAMPLING)
-    dynamic = {"features": {1: pg.SUBSAMPLING * blocks}, "length": None}
+    shapes = None
+    if dynamic:
+        blocks = torch.export.Dim("blocks", min=2, max=pg.MAX_MEL_FRAMES // pg.SUBSAMPLING)
+        shapes = {"features": {1: pg.SUBSAMPLING * blocks}, "length": None}
     with torch.no_grad(), pg.export_patches():
-        return torch.export.export(graph, (features, length), dynamic_shapes=dynamic, strict=False)
+        return torch.export.export(graph, (features, length), dynamic_shapes=shapes, strict=False)
 
 
-def convert(graph: torch.nn.Module, path: Path, dtype_name: str) -> dict:
+def bucket_function(bucket: int) -> str:
+    return f"mel{bucket}"
+
+
+def convert(graph: torch.nn.Module, path: Path, dtype_name: str, static: bool) -> dict:
+    """One function with a dynamic axis (`main`), or with `static` one function per mel bucket (`mel256`, …) sharing
+    the weights. Core AI keeps a copy of the weights for every function that runs, so static buckets cost memory per
+    bucket used."""
     import coreai_torch as ct
     from coreai.runtime import AIModelAssetMetadata
 
     t0 = time.monotonic()
-    ep = export_program(graph)
-    ep = ep.run_decompositions(ct.get_decomp_table())
-    t1 = time.monotonic()
     converter = ct.TorchConverter(mode=ct.TorchConverter.Mode.RELEASE)
-    converter.add_exported_program(ep, input_names=INPUTS, output_names=OUTPUTS, state_names=[],
-                                   entrypoint_name=FUNCTION)
-    del ep
+    entries = [(bucket_function(b), b) for b in pg.MEL_BUCKETS] if static else [(FUNCTION, 1024)]
+    for name, frames in entries:
+        ep = export_program(graph, frames, dynamic=not static)
+        ep = ep.run_decompositions(ct.get_decomp_table())
+        converter.add_exported_program(ep, input_names=INPUTS, output_names=OUTPUTS, state_names=[],
+                                       entrypoint_name=name)
+        del ep
+    t1 = time.monotonic()
     program = converter.to_coreai()
     del converter
     program.optimize()
@@ -109,13 +121,23 @@ def convert(graph: torch.nn.Module, path: Path, dtype_name: str) -> dict:
     metadata.creation_date = int(time.time())
     program.save_asset(path, metadata)
     return {"exportSeconds": round(t1 - t0, 1), "convertSeconds": round(time.monotonic() - t1, 1),
-            "bytes": tree_bytes(path), "inputs": INPUTS, "outputs": OUTPUTS, "function": FUNCTION}
+            "bytes": tree_bytes(path), "inputs": INPUTS, "outputs": OUTPUTS,
+            "functions": [name for name, _ in entries]}
 
 
 # MARK: the manifest (`tdt-transcriber@1`)
 
 def manifest(files: dict[str, dict], shapes: dict[str, list[int]], config: dict, report: dict, platform_name: str,
-             dtype_name: str) -> dict:
+             dtype_name: str, static: bool = False) -> dict:
+    encoder = {
+        "file": f"main:{ASSET}", "function": bucket_function(pg.MEL_BUCKETS[0]) if static else FUNCTION,
+        "inputs": {"features": "features", "length": "length"},
+        "outputs": {"encoded": "encoded"},
+        "compute": COMPUTE, "expectFrequentReshapes": False,
+    }
+    if static:
+        encoder["buckets"] = {"axis": "melFrames", "rule": "smallestFitting",
+                              "entries": [{"value": b, "function": bucket_function(b)} for b in pg.MEL_BUCKETS]}
     return {
         "schema": 1,
         "id": ID,
@@ -123,14 +145,7 @@ def manifest(files: dict[str, dict], shapes: dict[str, list[int]], config: dict,
         "driver": "tdt-transcriber@1",
         "variant": {"platform": platform_name},
         "assets": {"main": {"subtree": "", "files": [{"path": p, **meta} for p, meta in sorted(files.items())]}},
-        "graphs": {
-            "encoder": {
-                "file": f"main:{ASSET}", "function": FUNCTION,
-                "inputs": {"features": "features", "length": "length"},
-                "outputs": {"encoded": "encoded"},
-                "compute": COMPUTE, "expectFrequentReshapes": False,
-            },
-        },
+        "graphs": {"encoder": encoder},
         "preprocess": {"audio": pg.PREPROCESS_AUDIO},
         "tables": {name: {"asset": "main", "file": f"tables/{name}.f32", "dtype": "float32", "shape": shapes[name],
                           "layout": "rowMajor littleEndian"} for name in TABLE_ORDER},
@@ -233,6 +248,8 @@ def main() -> None:
     parser.add_argument("--output", type=Path, help="new bundle directory")
     parser.add_argument("--platform", choices=["macos", "ios"], default="macos", help="the manifest's variant")
     parser.add_argument("--dtype", choices=sorted(pg.DTYPES), default="float16", help="the encoder's precision")
+    parser.add_argument("--static-buckets", action="store_true",
+                        help="one static function per mel bucket instead of one dynamic function")
     parser.add_argument("--sample-manifest", action="store_true", help="print the manifest for placeholder files")
     parser.add_argument("--snapshot", type=Path, default=pg.DEFAULT_SNAPSHOT)
     args = parser.parse_args()
@@ -260,7 +277,8 @@ def main() -> None:
         "scriptSHA256": {p.name: pg.sha256_file(p) for p in sorted(HERE.glob("*.py"))},
         "source": {"repository": pg.REPO, "revision": pg.REVISION, "snapshot": str(args.snapshot.resolve())},
         "precision": f"encoder {args.dtype}, attention softmax float32; transducer tables float32",
-        "compute": COMPUTE, "melBuckets": pg.MEL_BUCKETS, "conversion": {}, "stages": {},
+        "compute": COMPUTE, "melBuckets": pg.MEL_BUCKETS, "staticBuckets": args.static_buckets, "conversion": {},
+        "stages": {},
     }
     report_path = args.output / "export-report.json"
 
@@ -294,7 +312,7 @@ def main() -> None:
     t0 = time.monotonic()
     config = model.config.to_dict()
     graph = pg.EncoderGraph(model, pg.DTYPES[args.dtype]).eval()
-    report["conversion"]["encoder"] = convert(graph, args.output / ASSET, args.dtype)
+    report["conversion"]["encoder"] = convert(graph, args.output / ASSET, args.dtype, args.static_buckets)
     del graph, model
     report["stages"]["export"] = round(time.monotonic() - t0, 1)
     log("export", "done", log_path, **report["conversion"]["encoder"])
@@ -308,7 +326,8 @@ def main() -> None:
     report["bundleBytes"] = sum(f["bytes"] for f in files.values())
     (args.output / ".aether").mkdir()
     manifest_path = args.output / ".aether/aether.json"
-    manifest_path.write_text(json.dumps(manifest(files, shapes, config, report, args.platform, args.dtype), indent=2)
+    manifest_path.write_text(json.dumps(manifest(files, shapes, config, report, args.platform, args.dtype,
+                                                      args.static_buckets), indent=2)
                              + "\n")
     report["aetherJSONSHA256"] = pg.sha256_file(manifest_path)
     save()

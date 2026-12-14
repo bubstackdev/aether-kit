@@ -9,7 +9,7 @@ conformer blocks, 2-layer LSTM prediction network, token-and-duration joint) and
 - `EncoderGraph` (float32, export patches on) equals upstream's `get_audio_features(...).pooler_output` on unpadded
   input, and zero-padded to a bucket with the valid count its valid rows are unchanged (rel L2 <= 1e-5);
 - in float16 the padded graph has no NaN or infinity anywhere and stays near float32 (rel L2 <= 0.02);
-- `torch.export` with the dynamic mel-frame axis succeeds, and the program equals eager at two bucket sizes;
+- `torch.export` with the dynamic mel-frame axis, and static at a bucket, succeed and equal eager at two bucket sizes;
 - `Transducer.greedy` on the tables gives upstream `generate`'s tokens and frames exactly;
 - `detokenize` joins pieces, maps the word boundary and byte pieces, drops special tokens;
 - the sample manifest's tables and `preprocess.audio` agree with the model and Transformers' feature extractor.
@@ -114,6 +114,7 @@ def main() -> None:
 
     program = export_parakeet.export_program(graph, example_frames=512).module()
     for valid, bucket in [(200, 256), (900, 1024)]:
+        static = export_parakeet.export_program(graph, example_frames=bucket, dynamic=False).module()
         x = torch.zeros(1, bucket, MELS)
         x[0, :valid] = features(valid, valid)[0]
         length = torch.tensor([valid], dtype=torch.int32)
@@ -122,6 +123,8 @@ def main() -> None:
         exported = program(x, length)
         check(f"export.dynamic.{bucket}", exported.shape == eager.shape
               and pg.rel_l2(exported.numpy(), eager.numpy()) <= 1e-6)
+        fixed = static(x, length)
+        check(f"export.static.{bucket}", fixed.shape == eager.shape and pg.rel_l2(fixed.numpy(), eager.numpy()) <= 1e-6)
 
     tables = pg.transducer_tables(model)
     transducer = pg.Transducer(tables, BLANK, [0, 1, 2, 3, 4])

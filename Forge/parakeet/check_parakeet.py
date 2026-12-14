@@ -44,16 +44,24 @@ class Graph:
         options = (rt.SpecializationOptions.cpu_only() if compute == "cpu" else
                    rt.SpecializationOptions.from_preferred_compute_unit_kind(rt.ComputeUnitKind.gpu()))
         self.model = asyncio.run(rt.AIModel.load(path, options))
-        self.function = self.model.load_function(function)
+        self.default = function
+        self.functions = {}
+
+    def function(self, name: str | None = None):
+        name = name or self.default
+        if name not in self.functions:
+            self.functions[name] = self.model.load_function(name)
+        return self.functions[name]
 
     def input_dtype(self, name: str) -> str:
-        return str(self.function.desc.input_descriptor(name).dtype)
+        return str(self.function().desc.input_descriptor(name).dtype)
 
-    def __call__(self, **feeds: np.ndarray) -> dict[str, np.ndarray]:
+    def __call__(self, function: str | None = None, **feeds: np.ndarray) -> dict[str, np.ndarray]:
         rt = self.rt
+        loaded = self.function(function)
 
         async def go():
-            out = await self.function({k: rt.NDArray(np.ascontiguousarray(v)) for k, v in feeds.items()}, {})
+            out = await loaded({k: rt.NDArray(np.ascontiguousarray(v)) for k, v in feeds.items()}, {})
             return {k: v.numpy().copy() for k, v in out.items()}
         return asyncio.run(go())
 
@@ -92,6 +100,7 @@ def main() -> None:
     t0 = time.monotonic()
     graph = Graph(args.bundle / spec["file"].split(":", 1)[1], spec["function"], spec["compute"])
     load_seconds = round(time.monotonic() - t0, 2)
+    bucket_functions = {e["value"]: e["function"] for e in spec.get("buckets", {}).get("entries", [])}
     feature_dtype = np.float16 if graph.input_dtype(names["features"]).endswith("float16") else np.float32
     errors, words, timings, buckets_seen = 0, 0, [], set()
     for entry in index["cases"]:
@@ -111,7 +120,7 @@ def main() -> None:
         padded[0, :valid_mel] = features[:valid_mel]
         feeds = {names["features"]: padded.astype(feature_dtype), names["length"]: np.array([valid_mel], np.int32)}
         t0 = time.monotonic()
-        out = graph(**feeds)
+        out = graph(bucket_functions.get(bucket), **feeds)
         timings.append({"case": case["id"], "bucket": bucket, "seconds": round(time.monotonic() - t0, 4)})
         encoded = out[names["encoded"]].astype(np.float32)
         if bucket not in buckets_seen:
@@ -122,7 +131,7 @@ def main() -> None:
         e = pg.rel_l2(encoded, want[:valid_encoder])
         record(f"{case['id']}.encoded.relL2", round(e, 6), ENCODED_BAR, e <= ENCODED_BAR,
                maxAbs=float(np.abs(encoded - want[:valid_encoder]).max()))
-        again = graph(**feeds)
+        again = graph(bucket_functions.get(bucket), **feeds)
         same = np.array_equal(again[names["encoded"]], out[names["encoded"]])
         record(f"{case['id']}.repeat.exact", float(same), 1.0, same)
 
