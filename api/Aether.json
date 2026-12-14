@@ -408,6 +408,104 @@
      {
       "children": [
        {
+        "kind": "TypeNominal",
+        "name": "Transcript",
+        "printedName": "AetherSpeech.Transcript",
+        "usr": "s:12AetherSpeech10TranscriptV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "AudioInput",
+        "printedName": "AetherRuntime.AudioInput",
+        "usr": "s:13AetherRuntime10AudioInputV"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "TranscriptionRequest",
+        "printedName": "AetherSpeech.TranscriptionRequest",
+        "usr": "s:12AetherSpeech20TranscriptionRequestV"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "String",
+        "printedName": "Swift.String",
+        "usr": "s:SS"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "ModelStore",
+        "printedName": "AetherCore.ModelStore",
+        "usr": "s:10AetherCore10ModelStoreC"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "ModelHost",
+        "printedName": "AetherHost.ModelHost",
+        "usr": "s:10AetherHost05ModelB0C"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Device",
+        "printedName": "AetherCore.Device",
+        "usr": "s:10AetherCore6DeviceV"
+       },
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "kind": "TypeNominal",
+              "name": "Void",
+              "printedName": "()"
+             }
+            ],
+            "kind": "TypeNameAlias",
+            "name": "Void",
+            "printedName": "Swift.Void"
+           },
+           {
+            "kind": "TypeNominal",
+            "name": "InstallProgress",
+            "printedName": "AetherCore.InstallProgress",
+            "usr": "s:10AetherCore15InstallProgressV"
+           }
+          ],
+          "kind": "TypeFunc",
+          "name": "Function",
+          "printedName": "(AetherCore.InstallProgress) -> Swift.Void"
+         }
+        ],
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "((AetherCore.InstallProgress) -> Swift.Void)?",
+        "usr": "s:Sq"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s6AetherAAO10transcribe__5model5store4host6device8progress0A6Speech10TranscriptV0A7Runtime10AudioInputV_AI20TranscriptionRequestVSS0A4Core10ModelStoreC0A4Host0pR0CAQ6DeviceVyAQ15InstallProgressVYbcSgtYaKFZ",
+      "moduleName": "Aether",
+      "name": "transcribe",
+      "printedName": "transcribe(_:_:model:store:host:device:progress:)",
+      "static": true,
+      "throwing": true,
+      "usr": "s:6AetherAAO10transcribe__5model5store4host6device8progress0A6Speech10TranscriptV0A7Runtime10AudioInputV_AI20TranscriptionRequestVSS0A4Core10ModelStoreC0A4Host0pR0CAQ6DeviceVyAQ15InstallProgressVYbcSgtYaKFZ"
+     },
+     {
+      "children": [
+       {
         "children": [
          {
           "kind": "TypeNominal",
