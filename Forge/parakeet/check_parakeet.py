@@ -40,11 +40,18 @@ FRAME_SLACK = 1        # encoder frames (80 ms) a token's timestamp may move
 
 
 class Graph:
-    def __init__(self, path: Path, function: str, compute: str) -> None:
+    def __init__(self, path: Path, function: str, compute: str, reshapes: bool) -> None:
         import coreai.runtime as rt
         self.rt = rt
         options = (rt.SpecializationOptions.cpu_only() if compute == "cpu" else
                    rt.SpecializationOptions.from_preferred_compute_unit_kind(rt.ComputeUnitKind.gpu()))
+        if reshapes:
+            # The manifest's `expectFrequentReshapes`, as the Swift runtime sets it (Graph.swift).
+            names = [n for n in ("expect_frequent_reshapes", "expectFrequentReshapes") if hasattr(options, n)]
+            if not names:
+                raise SystemExit("this coreai runtime's SpecializationOptions has no frequent-reshapes option: "
+                                 + ", ".join(n for n in dir(options) if not n.startswith("_")))
+            setattr(options, names[0], True)
         self.model = asyncio.run(rt.AIModel.load(path, options))
         self.default = function
         self.functions = {}
@@ -82,6 +89,7 @@ def main() -> None:
     ap.add_argument("--bundle", type=Path, required=True)
     ap.add_argument("--reference", type=Path, required=True)
     ap.add_argument("--report", type=Path, required=True)
+    ap.add_argument("--reshapes", choices=["on", "off"], help="override the manifest's expectFrequentReshapes")
     args = ap.parse_args()
     if args.report.exists():
         raise SystemExit("report already exists; choose a new path")
@@ -100,7 +108,8 @@ def main() -> None:
 
     started = time.monotonic()
     t0 = time.monotonic()
-    graph = Graph(args.bundle / spec["file"].split(":", 1)[1], spec["function"], spec["compute"])
+    reshapes = spec.get("expectFrequentReshapes", False) if args.reshapes is None else args.reshapes == "on"
+    graph = Graph(args.bundle / spec["file"].split(":", 1)[1], spec["function"], spec["compute"], reshapes)
     load_seconds = round(time.monotonic() - t0, 2)
     bucket_functions = {e["value"]: e["function"] for e in spec.get("buckets", {}).get("entries", [])}
     feature_dtype = np.float16 if graph.input_dtype(names["features"]).endswith("float16") else np.float32
@@ -163,6 +172,7 @@ def main() -> None:
     args.report.write_text(json.dumps({"passed": passed, "seconds": round(time.monotonic() - started, 1),
                                        "loadSeconds": load_seconds, "runSeconds": timings,
                                        "featureDType": np.dtype(feature_dtype).name,
+                                       "expectFrequentReshapes": reshapes,
                                        "bundle": str(args.bundle), "reference": str(args.reference),
                                        "aetherJSONSHA256": pg.sha256_file(args.bundle / ".aether/aether.json"),
                                        "checks": checks}, indent=2) + "\n")
