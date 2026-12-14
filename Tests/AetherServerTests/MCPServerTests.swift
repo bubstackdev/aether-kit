@@ -1,7 +1,9 @@
 import AetherCore
+import AetherImage
 import AetherServer
 import AetherText
 import Foundation
+import Synchronization
 import Testing
 
 @Suite("MCP server")

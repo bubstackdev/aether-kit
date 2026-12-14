@@ -226,7 +226,7 @@ public actor MCPStdio {
         let server = self.server
         let task = Task {
             if let response = await server.handle(message), !Task.isCancelled { Self.write(response) }
-            if let id { await self.finished(id) }
+            if let id { self.finished(id) }
         }
         if let id { running[id] = task }
     }
