@@ -8,7 +8,8 @@ import Foundation
 let usage = """
     usage: aether serve [options]
 
-    Serves the catalog's models over an OpenAI-compatible HTTP API (/v1/models, /v1/chat/completions).
+    Serves the catalog's models over an OpenAI-compatible HTTP API: /v1/models, /v1/chat/completions,
+    /v1/embeddings, /v1/images/generations and /v1/audio/speech.
 
     options:
       --host ADDRESS        address to bind (default 127.0.0.1: this machine only)
@@ -18,6 +19,10 @@ let usage = """
       --allow-downloads     let a request download a model that isn't installed
       --store PATH          the model store's folder (default: Application Support/Aether/Models)
       --hf-token TOKEN      Hugging Face token for gated models (default: $HF_TOKEN)
+      --phonemizer-command CMD
+                            text-to-phoneme command for /v1/audio/speech (run with /bin/sh -c: text on
+                            stdin, Kokoro phonemes out, one utterance per line; $AETHER_LANGUAGE and
+                            $AETHER_BCP47 name the voice's language). Without it, speech takes phonemes only.
       -h, --help            show this help
     """
 
@@ -29,6 +34,7 @@ struct ServeOptions {
     var allowDownloads = false
     var store: String?
     var token = ProcessInfo.processInfo.environment["HF_TOKEN"]
+    var phonemizer: String?
 }
 
 func fail(_ message: String) -> Never {
@@ -54,6 +60,7 @@ func parse(_ arguments: [String]) -> ServeOptions {
         case "--allow-downloads": options.allowDownloads = true
         case "--store": options.store = value(argument)
         case "--hf-token": options.token = value(argument)
+        case "--phonemizer-command": options.phonemizer = value(argument)
         case "-h", "--help":
             print(usage)
             exit(0)
@@ -88,7 +95,9 @@ func serve(_ options: ServeOptions) async throws {
         print("warning: serving on \(options.host) without --api-key: anyone who can reach this port can use your models")
     }
     let router = OpenAIRouter(
-        chat: HostedChatBackend(source: source), directory: HostedModelDirectory(source: source),
+        chat: HostedChatBackend(source: source),
+        media: HostedMediaBackend(source: source, phonemizer: options.phonemizer.map { CommandPhonemizer(command: $0) as any SpeechPhonemizer }),
+        directory: HostedModelDirectory(source: source),
         policy: OpenAIRouter.Policy(allowedHosts: loopback ? OpenAIRouter.Policy.loopbackHosts : nil, apiKey: options.apiKey))
     let server = try HTTPServer(host: options.host, port: options.port) { await router.handle($0) }
     let port = try await server.start()

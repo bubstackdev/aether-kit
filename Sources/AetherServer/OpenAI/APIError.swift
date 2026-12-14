@@ -69,6 +69,12 @@ public struct APIError: Error, Sendable, Equatable, CustomStringConvertible {
             default:
                 return APIError(status: 500, type: "server_error", message: message)
             }
+        case .download(_, .http(let status)) where status == 401 || status == 403:
+            // A gated or private repository without an accepted token: the operator's setup, not a server fault.
+            return APIError(status: 403, type: "invalid_request_error",
+                            message: "The model's repository refused the download (HTTP \(status)): it is gated or private. "
+                                + "Accept its terms on Hugging Face and start the server with --hf-token or HF_TOKEN.",
+                            param: "model", code: "model_gated")
         case .memoryPressure, .admission, .capacity, .inUse:
             return APIError(status: 503, type: "server_error", message: message, code: "unavailable")
         default:
