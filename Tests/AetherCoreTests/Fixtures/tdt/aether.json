@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "id": "parakeet-tdt-0.6b-v3",
+  "task": "automatic-speech-recognition",
+  "driver": "tdt-transcriber@1",
+  "variant": {
+    "platform": "macos"
+  },
+  "assets": {
+    "main": {
+      "subtree": "",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "NOTICE",
+          "bytes": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "README.md",
+          "bytes": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "parakeet_tdt_encoder.aimodel/main.hash",
+          "bytes": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "parakeet_tdt_encoder.aimodel/main.mlirb",
+          "bytes": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "parakeet_tdt_encoder.aimodel/metadata.json",
+          "bytes": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "tables/decoderProjectorBias.f32",
+          "bytes": 2560,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "tables/decoderProjectorWeight.f32",
+          "bytes": 1638400,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "tables/embedding.f32",
+          "bytes": 20974080,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "tables/jointBias.f32",
+          "bytes": 32792,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "tables/jointWeight.f32",
+          "bytes": 20986880,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "tables/lstm0Bias.f32",
+          "bytes": 10240,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "tables/lstm0Weight.f32",
+          "bytes": 13107200,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "tables/lstm1Bias.f32",
+          "bytes": 10240,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "tables/lstm1Weight.f32",
+          "bytes": 13107200,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "vocabulary.json",
+          "bytes": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    }
+  },
+  "graphs": {
+    "encoder": {
+      "file": "main:parakeet_tdt_encoder.aimodel",
+      "function": "mel4096",
+      "inputs": {
+        "features": "features",
+        "length": "length"
+      },
+      "outputs": {
+        "encoded": "encoded"
+      },
+      "compute": "gpu",
+      "expectFrequentReshapes": false,
+      "buckets": {
+        "axis": "melFrames",
+        "rule": "smallestFitting",
+        "entries": [
+          {
+            "value": 4096,
+            "function": "mel4096"
+          }
+        ]
+      }
+    }
+  },
+  "preprocess": {
+    "audio": {
+      "sampleRate": 16000,
+      "nFFT": 512,
+      "windowLength": 400,
+      "hop": 160,
+      "periodic": false,
+      "padMode": "constant",
+      "preemphasis": 0.97,
+      "nMels": 128,
+      "log": "ln",
+      "logGuard": "add",
+      "logEpsilon": 5.960464477539063e-08,
+      "normalize": "perFeature",
+      "validFrames": "samplesOverHop"
+    }
+  },
+  "tables": {
+    "embedding": {
+      "asset": "main",
+      "file": "tables/embedding.f32",
+      "dtype": "float32",
+      "shape": [
+        8193,
+        640
+      ],
+      "layout": "rowMajor littleEndian"
+    },
+    "lstm0Weight": {
+      "asset": "main",
+      "file": "tables/lstm0Weight.f32",
+      "dtype": "float32",
+      "shape": [
+        2560,
+        1280
+      ],
+      "layout": "rowMajor littleEndian"
+    },
+    "lstm0Bias": {
+      "asset": "main",
+      "file": "tables/lstm0Bias.f32",
+      "dtype": "float32",
+      "shape": [
+        2560
+      ],
+      "layout": "rowMajor littleEndian"
+    },
+    "lstm1Weight": {
+      "asset": "main",
+      "file": "tables/lstm1Weight.f32",
+      "dtype": "float32",
+      "shape": [
+        2560,
+        1280
+      ],
+      "layout": "rowMajor littleEndian"
+    },
+    "lstm1Bias": {
+      "asset": "main",
+      "file": "tables/lstm1Bias.f32",
+      "dtype": "float32",
+      "shape": [
+        2560
+      ],
+      "layout": "rowMajor littleEndian"
+    },
+    "decoderProjectorWeight": {
+      "asset": "main",
+      "file": "tables/decoderProjectorWeight.f32",
+      "dtype": "float32",
+      "shape": [
+        640,
+        640
+      ],
+      "layout": "rowMajor littleEndian"
+    },
+    "decoderProjectorBias": {
+      "asset": "main",
+      "file": "tables/decoderProjectorBias.f32",
+      "dtype": "float32",
+      "shape": [
+        640
+      ],
+      "layout": "rowMajor littleEndian"
+    },
+    "jointWeight": {
+      "asset": "main",
+      "file": "tables/jointWeight.f32",
+      "dtype": "float32",
+      "shape": [
+        8198,
+        640
+      ],
+      "layout": "rowMajor littleEndian"
+    },
+    "jointBias": {
+      "asset": "main",
+      "file": "tables/jointBias.f32",
+      "dtype": "float32",
+      "shape": [
+        8198
+      ],
+      "layout": "rowMajor littleEndian"
+    }
+  },
+  "tdt": {
+    "vocabSize": 8193,
+    "blankId": 8192,
+    "durations": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "maxSymbolsPerStep": 10,
+    "subsampling": 8,
+    "frameSeconds": 0.08,
+    "melBuckets": [
+      4096
+    ],
+    "maxMelFrames": 4096,
+    "decoder": {
+      "hidden": 640,
+      "layers": 2,
+      "gates": "i,f,g,o",
+      "lstmWeight": "[W_ih | W_hh] as [4H, 2H]; bias = b_ih + b_hh",
+      "start": "blank"
+    },
+    "joint": {
+      "activation": "relu",
+      "logits": "vocabSize tokens, then the durations"
+    },
+    "tables": {
+      "embedding": "embedding",
+      "lstmWeights": [
+        "lstm0Weight",
+        "lstm1Weight"
+      ],
+      "lstmBiases": [
+        "lstm0Bias",
+        "lstm1Bias"
+      ],
+      "projectorWeight": "decoderProjectorWeight",
+      "projectorBias": "decoderProjectorBias",
+      "jointWeight": "jointWeight",
+      "jointBias": "jointBias"
+    },
+    "vocabulary": "main:vocabulary.json",
+    "encoderLength": "three times floor((n - 1) / 2) + 1 of the valid mel frames"
+  },
+  "precision": {
+    "weights": "float16",
+    "activations": "float16; attention softmax float32",
+    "components": {
+      "encoder": "float16",
+      "transducer": "float32 tables on the host",
+      "io": "features float32 or float16 per the graph's descriptor; encoded float32"
+    }
+  },
+  "license": "CC-BY-4.0",
+  "x-license": {
+    "files": [
+      "LICENSE",
+      "NOTICE"
+    ],
+    "modified": true
+  },
+  "provenance": {
+    "source": "nvidia/parakeet-tdt-0.6b-v3",
+    "sourceRevision": "541d1f99c6b0c3cd0b11a95167540bb8edefd82b",
+    "producer": "aether-kit Forge/parakeet/export_parakeet.py",
+    "exportScript": "0000000000000000000000000000000000000000000000000000000000000000",
+    "refs": {
+      "forgeLockSHA256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "exportReport": "export-report.json"
+    }
+  }
+}

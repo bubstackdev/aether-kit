@@ -573,6 +573,14 @@ AetherRuntime beside `ImageInput`, so any module that takes audio uses it:
   bucket functions each keep their own weight copy (47 GB peak for five). Gate (M5 Max, 16 LibriSpeech clips):
   float16 encoder rel. L2 ≤ 0.0063, tokens exact, no timestamp shifts, WER 3.05% as upstream float32; ~23 ms a
   window after a 0.14 s first call; bundle 1.29 GB.
+- **`Transcriber` (`tdt-transcriber@1`, MANIFEST.md §5.11).** An actor on AetherHost's `StatelessPipeline`, like the
+  vision drivers: `AudioInput` → mono 16 kHz → `LogMelSpectrogram` (CPU) → the encoder at its mel bucket (GPU, one
+  grant per window) → the greedy TDT decode on the CPU (`vDSP_mmul` matrix-vector products over the tables, ~25 MB
+  of LSTM and joint weights read once at init) → `TranscriptSegment`s with token and word times (80 ms frames).
+  `transcribe(_:)` streams a segment per window and `transcript(_:)` collects them. Audio past one window (40.96 s)
+  is refused until long-form chunking lands. Known answers for the decode and detokenizer from the Python reference
+  (`Forge/parakeet/fixtures_transducer.py`); the gate (`TranscriberGateTests`) runs the bundle from upstream's
+  features and from the WAV files through Kit's own features.
 
 ### 6.8 AetherVideo (G4)
 

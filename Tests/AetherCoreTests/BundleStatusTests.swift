@@ -10,7 +10,7 @@ import Testing
 struct BundleStatusTests {
     /// One manifest fixture per driver family, so the check is shown to be the same for every driver.
     static let fixtures = [
-        "h3/minimax-h3.json", "krea2/vanilla.json", "flux2/flux2-klein-4b.json", "kokoro/aether.json",
+        "h3/minimax-h3.json", "krea2/vanilla.json", "flux2/flux2-klein-4b.json", "kokoro/aether.json", "tdt/aether.json",
         "sd-turbo/aether.json", "m4-ios/clip-vit-b32/aether.json", "m4-ios/yolox-s/aether.json",
     ]
 

@@ -239,7 +239,7 @@ class Transducer:
         h, c = self.initial()
         decoded, h, c = self.predict(self.blank, h, c)
         frame, run = 0, 0
-        tokens, frames, durations = [], [], []
+        tokens, frames, durations, token_durations = [], [], [], []
         while frame < valid:
             logits = self.joint(encoded[frame], decoded)
             token = int(np.argmax(logits[:self.vocab]))
@@ -253,9 +253,10 @@ class Transducer:
                 run = run + 1 if duration == 0 else 0
                 if run >= max_symbols:
                     duration, run = 1, 0
+                token_durations.append(duration)
             durations.append(duration)
             frame += duration
-        return {"tokens": tokens, "frames": frames, "stepDurations": durations}
+        return {"tokens": tokens, "frames": frames, "stepDurations": durations, "tokenDurations": token_durations}
 
 
 # MARK: text
