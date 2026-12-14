@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+@_spi(Testing) import AetherHost
 @testable import AetherText
 import AetherTestSupport
 

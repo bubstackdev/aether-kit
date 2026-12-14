@@ -2,6 +2,10 @@ import Foundation
 import Testing
 @testable import AetherText
 
+private let hybridSpeculationGateEnabled = ProcessInfo.processInfo.environment["AETHER_GATES"] == "1"
+    && ProcessInfo.processInfo.environment["AETHER_QWEN35_SPEC_TARGET"] != nil
+    && ProcessInfo.processInfo.environment["AETHER_QWEN35_SPEC_DRAFT"] != nil
+
 /// The speculative decoding gate on a hybrid pair (issue #225, part 4): a Qwen3.5 0.8B text export drafting for a
 /// Qwen3.5/3.6 text export with `--logits-rows all`. Both have Gated DeltaNet layers, so every rejected draft token
 /// rolls the recurrent states back to a checkpoint. Off by default; run with
@@ -13,11 +17,9 @@ import Testing
 /// **The bar.** As `SpeculationGateTests`: no fallback, and every speculative greedy reply equals the plain one up to a
 /// near tie of the target's (top-1 minus top-2 below 0.1). Across a conversation the target keeps reusing its prefix.
 /// Speed and acceptance are printed (`GATE hybrid-spec …`), not gated.
-@Suite("Hybrid speculative decoding gate", .serialized, .enabled(if: HybridSpeculationGateTests.enabled))
+@Suite("Hybrid speculative decoding gate", .serialized, .enabled(if: hybridSpeculationGateEnabled))
 struct HybridSpeculationGateTests {
     static let env = ProcessInfo.processInfo.environment
-    static let enabled = env["AETHER_GATES"] == "1" && env["AETHER_QWEN35_SPEC_TARGET"] != nil
-        && env["AETHER_QWEN35_SPEC_DRAFT"] != nil
     static let mac = Device(platform: .macOS, architecture: Device.current.architecture)
 
     static func generator(_ variable: String) async throws -> Generator {

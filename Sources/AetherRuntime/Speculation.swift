@@ -147,6 +147,14 @@ enum SpeculationTarget {
         !target.hasRecurrentState || target is any RecurrentCheckpointing
     }
 
+    /// Why a verification feed can't beat stepping on `target`, or nil: a graph that feeds one token per call (the
+    /// hybrid zoo bundles' decode-only step) runs k + 1 tokens as k + 1 calls, as slow as decoding them.
+    static func oneTokenPerCall(_ target: any LanguageEngine) -> String? {
+        guard let engine = target as? DecoderEngine else { return nil }
+        let calls = PrefillPlan(tokens: 4, shape: engine.description.schedule).calls.count
+        return calls >= 4 ? "the target's graph feeds one token per call" : nil
+    }
+
     static func checkpoint(_ target: any LanguageEngine) async throws(AetherError) -> EngineSnapshot? {
         guard target.hasRecurrentState else { return nil }
         guard let hybrid = target as? any RecurrentCheckpointing else {
@@ -272,6 +280,12 @@ public struct SpeculativeGreedyDecoder {
     /// One draft-and-verify round: fills `pending` with the accepted proposals and the target's next token, and
     /// leaves the target holding every chosen token and the accepted proposals (all of `pending` but its last).
     private mutating func round() async throws(AetherError) {
+        if let reason = SpeculationTarget.oneTokenPerCall(target) {
+            summary.fallback = reason
+            fallback = true
+            try await target.beginGreedy(first: chosen[chosen.count - 1], limit: remaining)
+            return
+        }
         let position = await target.position
         let room = target.maxCapacity - position
         // The round returns accepted + 1 tokens; feeding the newest chosen token and k proposals needs k + 1 slots.

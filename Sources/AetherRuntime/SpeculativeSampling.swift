@@ -179,6 +179,10 @@ public struct SpeculativeSampler {
         let position = await target.position
         let room = target.maxCapacity - position
         let width = target.vocab
+        if !oneRow, let reason = SpeculationTarget.oneTokenPerCall(target) {
+            summary.fallback = reason
+            oneRow = true
+        }
         let k = oneRow ? 0 : max(0, min(draftTokens, remaining - 1, room - 1))
         let drafted = try await draft.sample(after: chosen, count: k, parameters: parameters, constraint: constraint,
                                              width: width, rng: rng)
