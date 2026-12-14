@@ -11630,6 +11630,49 @@
       "children": [
        {
         "kind": "TypeNominal",
+        "name": "EngineSnapshot",
+        "printedName": "AetherRuntime.EngineSnapshot",
+        "usr": "s:13AetherRuntime14EngineSnapshotV"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime13DecoderEngineC10checkpointAA0D8SnapshotVy0A4Core0A5ErrorOYKF",
+      "moduleName": "AetherRuntime",
+      "name": "checkpoint",
+      "printedName": "checkpoint()",
+      "throwing": true,
+      "usr": "s:13AetherRuntime13DecoderEngineC10checkpointAA0D8SnapshotVy0A4Core0A5ErrorOYKF"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Void",
+        "printedName": "()"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "EngineSnapshot",
+        "printedName": "AetherRuntime.EngineSnapshot",
+        "usr": "s:13AetherRuntime14EngineSnapshotV"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime13DecoderEngineC8rollback2toyAA0D8SnapshotV_t0A4Core0A5ErrorOYKF",
+      "moduleName": "AetherRuntime",
+      "name": "rollback",
+      "printedName": "rollback(to:)",
+      "throwing": true,
+      "usr": "s:13AetherRuntime13DecoderEngineC8rollback2toyAA0D8SnapshotV_t0A4Core0A5ErrorOYKF"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
         "name": "Void",
         "printedName": "()"
        },
@@ -11965,6 +12008,13 @@
       "name": "LanguageEngine",
       "printedName": "LanguageEngine",
       "usr": "s:13AetherRuntime14LanguageEngineP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$s13AetherRuntime22RecurrentCheckpointingP",
+      "name": "RecurrentCheckpointing",
+      "printedName": "RecurrentCheckpointing",
+      "usr": "s:13AetherRuntime22RecurrentCheckpointingP"
      },
      {
       "kind": "Conformance",
@@ -30498,6 +30548,111 @@
     "name": "LanguageEngine",
     "printedName": "LanguageEngine",
     "usr": "s:13AetherRuntime14LanguageEngineP"
+   },
+   {
+    "children": [
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "EngineSnapshot",
+        "printedName": "AetherRuntime.EngineSnapshot",
+        "usr": "s:13AetherRuntime14EngineSnapshotV"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "genericSig": "<Self where Self : AetherRuntime.RecurrentCheckpointing>",
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime22RecurrentCheckpointingP10checkpointAA14EngineSnapshotVyYa0A4Core0A5ErrorOYKF",
+      "moduleName": "AetherRuntime",
+      "name": "checkpoint",
+      "printedName": "checkpoint()",
+      "protocolReq": true,
+      "reqNewWitnessTableEntry": true,
+      "throwing": true,
+      "usr": "s:13AetherRuntime22RecurrentCheckpointingP10checkpointAA14EngineSnapshotVyYa0A4Core0A5ErrorOYKF"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Void",
+        "printedName": "()"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "EngineSnapshot",
+        "printedName": "AetherRuntime.EngineSnapshot",
+        "usr": "s:13AetherRuntime14EngineSnapshotV"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "genericSig": "<Self where Self : AetherRuntime.RecurrentCheckpointing>",
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime22RecurrentCheckpointingP8rollback2toyAA14EngineSnapshotV_tYa0A4Core0A5ErrorOYKF",
+      "moduleName": "AetherRuntime",
+      "name": "rollback",
+      "printedName": "rollback(to:)",
+      "protocolReq": true,
+      "reqNewWitnessTableEntry": true,
+      "throwing": true,
+      "usr": "s:13AetherRuntime22RecurrentCheckpointingP8rollback2toyAA14EngineSnapshotV_tYa0A4Core0A5ErrorOYKF"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$s13AetherRuntime14LanguageEngineP",
+      "name": "LanguageEngine",
+      "printedName": "LanguageEngine",
+      "usr": "s:13AetherRuntime14LanguageEngineP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sScA",
+      "name": "Actor",
+      "printedName": "Actor",
+      "usr": "s:ScA"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Protocol",
+    "genericSig": "<Self : AetherRuntime.LanguageEngine>",
+    "kind": "TypeDecl",
+    "mangledName": "$s13AetherRuntime22RecurrentCheckpointingP",
+    "moduleName": "AetherRuntime",
+    "name": "RecurrentCheckpointing",
+    "printedName": "RecurrentCheckpointing",
+    "usr": "s:13AetherRuntime22RecurrentCheckpointingP"
    },
    {
     "children": [
