@@ -213,9 +213,9 @@ def notice(dtype_name: str) -> str:
         "licensed under CC BY 4.0 (LICENSE; https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3).",
         "",
         "Modifications: Aether-Kit's Forge exporter converted the FastConformer encoder and its projector to one Core AI",
-        f"graph in {dtype_name} (attention masked after the score terms, softmax in float32; one static function per mel bucket),",
-        "and wrote the TDT prediction and joint networks' weights as raw float32 tables (each LSTM layer's input and",
-        "recurrent weights concatenated, their biases summed). It is not an official release of Parakeet.",
+        f"graph in {dtype_name} (attention masked after the score terms, softmax in float32; one static function per mel",
+        "bucket), and wrote the TDT prediction and joint networks' weights as raw float32 tables (each LSTM layer's",
+        "input and recurrent weights concatenated, their biases summed). It is not an official release of Parakeet.",
         "",
     ])
 
