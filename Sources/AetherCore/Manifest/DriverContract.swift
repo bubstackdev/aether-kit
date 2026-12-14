@@ -7,7 +7,7 @@ public enum DriverCatalog {
         "detector-dense@1", "detector-detr@1", "depth-estimator@1", "clip-joint@1", "image-to-image-tiled@1",
         "text-embedder@1", "late-interaction-retriever@1", "gliner-classifier@1", "yes-no-classifier@1",
         "decision-lm@1", "decision-hidden-head@1", "decision-joint-head@1", "encoder-decider@1",
-        "latent-diffusion@1", "flux2-klein@1", "krea2@1", "kokoro@1", "minimax-h3@1",
+        "latent-diffusion@1", "flux2-klein@1", "krea2@1", "kokoro@1", "minimax-h3@1", "tdt-transcriber@1",
     ].map(DriverID.init(validated:)))
 
     /// Reusable graph contracts a driver embeds. Never a top-level `driver`.
@@ -21,6 +21,7 @@ public enum DriverCatalog {
         DriverContract.depthEstimator.driver: .depthEstimator, DriverContract.textEmbedder.driver: .textEmbedder,
         DriverContract.detectorDense.driver: .detectorDense, DriverContract.detectorDetr.driver: .detectorDetr,
         DriverContract.clipJoint.driver: .clipJoint, DriverContract.vlmStaticInject.driver: .vlmStaticInject,
+        DriverContract.tdtTranscriber.driver: .tdtTranscriber,
     ]
 
     /// `.unknownDriver` unless `id` is a driver this build knows.
@@ -455,6 +456,23 @@ extension DriverContract {
 }
 
 extension DriverContract {
+    /// `tdt-transcriber@1` (MANIFEST.md §5.11): a token-and-duration transducer. `encoder` in log-mel `features`
+    /// `[1, F, mels]` (zero-padded to the mel bucket F) and the valid mel-frame count `length` (int32 [1]), out `encoded`
+    /// `[1, F / subsampling, hidden]`. The prediction and joint networks run on the host from `tables`; no tokenizer (the
+    /// `tdt` block names a vocabulary file). The `tdt` block and `preprocess.audio` are required (checked when the
+    /// driver loads).
+    public static let tdtTranscriber = DriverContract(
+        driver: .tdtTranscriber,
+        graphs: [
+            "encoder": stateless(
+                inputs: [
+                    "features": RoleSpec(required: true, rank: 3, scalar: .floatingPoint),
+                    "length": RoleSpec(required: true, rank: 1, scalar: .integer),
+                ],
+                outputs: ["encoded": RoleSpec(required: true, rank: 3, scalar: .floatingPoint)]),
+        ],
+        requiresTokenizer: false)
+
     /// `minimax-h3@1` (MANIFEST.md §5.10): MiniMax H3. `conditionerLayer` (one Qwen3-VL text decoder layer; `hidden`,
     /// `cos`, `sin` → `hidden`) and `body` (one transformer block; `hidden`, `table`, `tags`, `cos`, `sin` → `hidden`)
     /// take their weights from `weights` tables; `prepareText` (`text` → `refined`), `preparePack` (`video`, `audio`,

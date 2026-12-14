@@ -32,8 +32,8 @@ public struct KokoroModel: Sendable {
 }
 
 extension Registry {
-    /// The drivers AetherSpeech links: `kokoro@1`.
-    public static let speech = Registry([KokoroDriver.self])
+    /// The drivers AetherSpeech links: `kokoro@1` and `tdt-transcriber@1`.
+    public static let speech = Registry([KokoroDriver.self, TDTTranscriberDriver.self])
 }
 
 /// One synthesis request's settings.

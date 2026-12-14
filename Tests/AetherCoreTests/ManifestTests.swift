@@ -218,8 +218,9 @@ struct ManifestTests {
 
     @Test func driverCatalogKnowsEveryDriverOfTheSpec() throws {
         // The 18 of §1, plus the generative drivers of §5 as they become normative (latent-diffusion@1, G1;
-        // flux2-klein@1, G2; krea2@1, G3; kokoro@1, G5; minimax-h3@1, G4).
-        #expect(DriverCatalog.drivers.count == 23)
+        // flux2-klein@1, G2; krea2@1, G3; kokoro@1, G5; minimax-h3@1, G4; tdt-transcriber@1, #229).
+        #expect(DriverCatalog.drivers.count == 24)
+        try DriverCatalog.requireKnown(.tdtTranscriber)
         try DriverCatalog.requireKnown("gliner-classifier@1")
         try DriverCatalog.requireKnown(.latentDiffusion)
         try DriverCatalog.requireKnown(.flux2Klein)

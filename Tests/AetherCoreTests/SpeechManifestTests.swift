@@ -86,4 +86,64 @@ struct SpeechManifestTests {
             block["voices"] = voices
         }?.contains("kokoro.voices.xx") == true)
     }
+
+    // MARK: - tdt-transcriber@1 (§5.11)
+
+    /// The Parakeet exporter's own output (`Forge/parakeet/export_parakeet.py --sample-manifest`).
+    static func parakeet() throws -> Data { try Fixtures.data("tdt/aether.json") }
+
+    @Test func theParakeetExportersManifestDecodes() throws {
+        let manifest = try Manifest.decode(Self.parakeet())
+        #expect(manifest.driver == .tdtTranscriber && manifest.task == "automatic-speech-recognition")
+        try DriverContract.tdtTranscriber.validate(manifest)
+        let encoder = try #require(manifest.graphs["encoder"])
+        #expect(encoder.compute == .gpu && encoder.expectFrequentReshapes == false && encoder.buckets?.values == [4096])
+        #expect(encoder.bucket(4096) == encoder)   // the one bucket is the graph's own function
+        let tdt = try #require(manifest.tdt)
+        #expect(tdt.vocabSize == 8193 && tdt.blankId == 8192 && tdt.durations == [0, 1, 2, 3, 4])
+        #expect(tdt.maxSymbolsPerStep == 10 && tdt.subsampling == 8 && tdt.frameSeconds == 0.08)
+        #expect(tdt.melBuckets == [4096] && tdt.maxMelFrames == 4096 && tdt.melBucket(for: 4097) == nil)
+        #expect(tdt.decoder == .init(hidden: 640, layers: 2) && tdt.joint.activation == .relu)
+        #expect(tdt.vocabulary == AssetPath(asset: "main", path: "vocabulary.json") && tdt.encoderLength == .threeStride2)
+        // NeMo's subsampling: 100 mel frames (1 s) → 13 encoder frames; 4096 → 512.
+        #expect(tdt.encoderFrames(melFrames: 100) == 13 && tdt.encoderFrames(melFrames: 4096) == 512)
+        #expect(tdt.encoderFrames(melFrames: 1) == 1 && tdt.encoderFrames(melFrames: 0) == 0)
+        let audio = try #require(manifest.preprocess?.audio)
+        #expect(audio["sampleRate"] == .int(16000) && audio["nMels"] == .int(128))
+        #expect(manifest.tables?.count == 9 && manifest.tables?["jointWeight"]?.shape == [8198, 640])
+        #expect(try Manifest.decode(manifest.encoded()) == manifest)
+    }
+
+    @Test func anInconsistentTDTBlockIsRefused() throws {
+        func refused(_ mutate: (inout [String: Any]) -> Void) throws -> String? {
+            var json = try JSONSerialization.jsonObject(with: Self.parakeet()) as! [String: Any]
+            mutate(&json)
+            do {
+                _ = try Manifest.decode(try JSONSerialization.data(withJSONObject: json))
+                return nil
+            } catch let error as AetherError {
+                return error.description
+            }
+        }
+        func tdt(_ field: String, _ value: Any) -> (inout [String: Any]) -> Void {
+            { json in
+                var block = json["tdt"] as! [String: Any]
+                block[field] = value
+                json["tdt"] = block
+            }
+        }
+        #expect(try refused { _ in } == nil)
+        #expect(try refused(tdt("blankId", 8193))?.contains("tdt.blankId") == true)
+        #expect(try refused(tdt("durations", [0]))?.contains("tdt.durations") == true)
+        #expect(try refused(tdt("subsampling", 4))?.contains("tdt.subsampling") == true)
+        #expect(try refused(tdt("melBuckets", [2048, 4096]))?.contains("graphs.encoder.buckets") == true)
+        #expect(try refused(tdt("maxMelFrames", 2048))?.contains("tdt.maxMelFrames") == true)
+        #expect(try refused(tdt("vocabSize", 8194))?.contains("tables.") == true)
+        #expect(try refused(tdt("vocabulary", "other:vocabulary.json"))?.contains("tdt.vocabulary") == true)
+        #expect(try refused(tdt("encoderLength", "n / 8")) != nil)
+        #expect(try refused(tdt("joint", ["activation": "gelu"])) != nil)
+        #expect(try refused(tdt("decoder", ["hidden": 640, "layers": 3, "gates": "i,f,g,o", "start": "blank"]))?
+            .contains("tdt.tables.lstmWeights") == true)
+        #expect(try refused(tdt("decoder", ["hidden": 640, "layers": 2, "gates": "i,g,f,o", "start": "blank"])) != nil)
+    }
 }

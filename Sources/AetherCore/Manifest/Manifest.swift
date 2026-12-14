@@ -10,6 +10,7 @@ public import Foundation
 // - ManifestFlux2.swift   the `flux2` block of `flux2-klein@1` (§5.7)
 // - ManifestKokoro.swift  the `kokoro` block of `kokoro@1` (§5.9)
 // - ManifestH3.swift      the `h3` block of `minimax-h3@1` (§5.10)
+// - ManifestTDT.swift     the `tdt` block of `tdt-transcriber@1` (§5.11)
 //
 // Rules: unknown fields and `x-` fields are ignored; a `$ref` anywhere is rejected (the adapter inlines refs);
 // optional fields are omitted when encoding; every validation error names the dotted field path.
@@ -52,6 +53,8 @@ public struct Manifest: Sendable, Hashable, Codable {
     public var kokoro: Kokoro?
     /// §5.10: the block `minimax-h3@1` owns.
     public var h3: H3?
+    /// §5.11: the block `tdt-transcriber@1` owns.
+    public var tdt: TDT?
     public var precision: [String: JSONValue]?
     public var provenance: Provenance?
     public var license: String?
@@ -63,7 +66,8 @@ public struct Manifest: Sendable, Hashable, Codable {
         decision: Decision? = nil, postprocess: Postprocess? = nil, labels: Labels? = nil,
         generation: Generation? = nil, calibration: Calibration? = nil, precision: [String: JSONValue]? = nil,
         provenance: Provenance? = nil, license: String? = nil, schedule: Schedule? = nil, latent: Latent? = nil,
-        flux2: Flux2? = nil, krea2: Krea2? = nil, kokoro: Kokoro? = nil, h3: H3? = nil
+        flux2: Flux2? = nil, krea2: Krea2? = nil, kokoro: Kokoro? = nil, h3: H3? = nil,
+        tdt: TDT? = nil
     ) {
         self.schema = schema
         self.id = id
@@ -87,9 +91,29 @@ public struct Manifest: Sendable, Hashable, Codable {
         self.krea2 = krea2
         self.kokoro = kokoro
         self.h3 = h3
+        self.tdt = tdt
         self.precision = precision
         self.provenance = provenance
         self.license = license
+    }
+
+    /// The 0.1.0 initializer, before `tdt` (kept so the frozen API's symbol stays; new code gets the one above).
+    @_disfavoredOverload
+    public init(
+        schema: Int = Manifest.currentSchema, id: String, task: String, driver: DriverID, variant: Variant,
+        assets: [String: Asset], graphs: [String: Graph], tables: [String: Table]? = nil,
+        tokenizer: Tokenizer? = nil, preprocess: Preprocess? = nil, image: ImageBlock? = nil,
+        decision: Decision? = nil, postprocess: Postprocess? = nil, labels: Labels? = nil,
+        generation: Generation? = nil, calibration: Calibration? = nil, precision: [String: JSONValue]? = nil,
+        provenance: Provenance? = nil, license: String? = nil, schedule: Schedule? = nil, latent: Latent? = nil,
+        flux2: Flux2? = nil, krea2: Krea2? = nil, kokoro: Kokoro? = nil, h3: H3? = nil
+    ) {
+        self.init(
+            schema: schema, id: id, task: task, driver: driver, variant: variant, assets: assets, graphs: graphs,
+            tables: tables, tokenizer: tokenizer, preprocess: preprocess, image: image, decision: decision,
+            postprocess: postprocess, labels: labels, generation: generation, calibration: calibration,
+            precision: precision, provenance: provenance, license: license, schedule: schedule, latent: latent,
+            flux2: flux2, krea2: krea2, kokoro: kokoro, h3: h3, tdt: nil)
     }
 }
 
@@ -220,6 +244,7 @@ extension Manifest {
         try krea2?.validate(graphs: graphs)
         try kokoro?.validate(tables: tables ?? [:])
         try h3?.validate(graphs: graphs, assets: assets)
+        try tdt?.validate(tables: tables ?? [:], graphs: graphs, manifest: self)
     }
 
     /// Resolves `"<asset>:<path>"` against this manifest's assets. Errors name `field`.

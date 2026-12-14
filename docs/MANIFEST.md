@@ -78,7 +78,7 @@ Rejected: `gemma4-ple-lm@1`. The PLE gather happens in-graph, so `decoder-lm@1` 
 
 The generative drivers and their blocks are in §5: `latent-diffusion@1` (§5.4), `krea2@1` (§5.5–§5.6),
 `flux2-klein@1` (§5.7), the `weights` table (§5.8) and the speech driver `kokoro@1` (§5.9), all normative; the video
-driver `minimax-h3@1` (§5.10) is normative since G4.
+driver `minimax-h3@1` (§5.10) is normative since G4. Speech recognition, `tdt-transcriber@1`, is §5.11.
 
 ---
 
@@ -791,3 +791,38 @@ resized) and conditions the clip twice, as Diffusers' pipeline does:
   decoder layer k (a bf16 add). The rotary tables are gathered per column from the text tables at Qwen3-VL's M-RoPE
   positions (`conditioner.rope.mropeSection`). The presentation's rows count against `limits.textTokens`, and every
   row against `limits.rows`.
+
+### 5.11 `tdt-transcriber@1` (normative since #229)
+
+Status: **normative**, 2026-12-14. Speech recognition with a token-and-duration transducer (Parakeet TDT). The producer
+is `Forge/parakeet/export_parakeet.py`; its `--sample-manifest` output is the decoding fixture
+(`Tests/AetherCoreTests/Fixtures/tdt/`). The driver is `AetherSpeech`'s `Transcriber` (`Registry.speech`);
+`Manifest.TDT` types the block below and refuses, naming the field, any rule it doesn't implement.
+
+| driver | graphs | required roles / blocks | optional | bundles |
+|---|---|---|---|---|
+| `tdt-transcriber@1` | `encoder` (one function per mel bucket; Parakeet: `mel4096`) | encoder in `features` [1,F,mels] (log-mel frames, frame-major, zero-padded to the bucket F), `length` (int32 [1], the valid mel frames); out `encoded` [1,F/8,hidden] float32. Blocks `preprocess.audio` (§2.5), `tables` (the transducer), `tdt`. | encoder `buckets` on axis `melFrames` (`smallestFitting`; required with more than one mel bucket) | parakeet-tdt-0.6b-v3 (Forge export, `Forge/parakeet/`) |
+
+`tdt` is owned by `tdt-transcriber@1`:
+
+| field | req | meaning |
+|---|---|---|
+| `vocabSize`, `blankId` | R | tokens including the blank (8193; blank 8192) |
+| `durations` | R | the frames each duration logit advances, in logit order (`[0, 1, 2, 3, 4]`) |
+| `maxSymbolsPerStep` | R | tokens in a row on one frame before the decode is forced one frame on (10, NeMo's guard) |
+| `subsampling`, `frameSeconds` | R | 8 mel frames per encoder frame; `hop × subsampling ÷ sampleRate` seconds (0.08) |
+| `melBuckets`, `maxMelFrames` | R | the encoder's mel buckets (its `buckets` values) and the largest, one window (4096: 40.96 s) |
+| `encoderLength` | R | `"three times floor((n - 1) / 2) + 1 of the valid mel frames"`: the encoder frames the decode reads |
+| `decoder` | R | `{hidden: 640, layers: 2, gates: "i,f,g,o", start: blank}`: the prediction network, an embedding then stacked LSTM layers, started by reading the blank from a zero state |
+| `joint` | R | `{activation: relu}`: logits `jointWeight · relu(encoded + projected decoder) + jointBias`, `vocabSize` tokens then one per duration |
+| `tables` | R | the `tables` entries, all float32 row-major: `embedding` [vocabSize, H], per layer `lstmWeights` [4H, 2H] (`[W_ih \| W_hh]`) and `lstmBiases` [4H] (the two biases summed), `projectorWeight` [H, H], `projectorBias` [H], `jointWeight` [vocabSize + durations, H], `jointBias` |
+| `vocabulary` | R | an asset path to `{pieces, special, wordBoundary}`: SentencePiece pieces by id; text drops special ids, reads `▁` as a space and `<0xHH>` as a byte, and trims |
+
+The decode is greedy, as Transformers' `ParakeetTDTGenerationMixin`: each step takes the joint's best token and best
+duration at the current frame; a blank advances by its duration (at least 1), a token is emitted, fed to the
+prediction network and advances by its duration. A word starts at a piece beginning with `▁` and ends where its last
+token's step ends. Placement: `encoder` on the GPU without `expectFrequentReshapes` (static); a dynamic mel axis
+compiled but MPSGraph put a region on the Neural Engine that failed under Python's runtime. License `CC-BY-4.0`; the
+bundle ships the license and a modification `NOTICE`. The exporter's gate (`check_parakeet.py`) and the Swift gate
+(`TranscriberGateTests`): tokens exact against upstream float32 on the CPU, token frames within one, WER at most
+upstream's + 0.005.
