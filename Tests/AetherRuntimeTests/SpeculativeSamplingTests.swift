@@ -20,6 +20,8 @@ struct SpeculativeSamplingTests {
         ([0.5, 0.5, 0, 0, 0, 0], [0, 0, 0.25, 0.25, 0.25, 0.25]),     // disjoint: every draft token rejected
         ([0.2, 0, 0.3, 0, 0.5, 0], [0.1, 0.4, 0.1, 0.2, 0.1, 0.1]),
         ([0.25, 0.25, 0.25, 0.25, 0, 0], [0.25, 0.25, 0.25, 0.25, 0, 0]),
+        ([0.1, 0.6, 0.3, 0, 0, 0], [0, 1, 0, 0, 0, 0]),                // an MTP head's draft: a point mass
+        ([0.1, 0.6, 0.3, 0, 0, 0], [0, 0, 0, 1, 0, 0]),                // a point mass the target never draws
     ])
     func verificationLeavesTheTargetsDistribution(p: [Double], q: [Double]) {
         let target = Self.distribution(p), draft = Self.distribution(q)
@@ -165,6 +167,31 @@ struct SpeculativeSamplingTests {
         // The hybrid draft rolls back to its checkpoint each round: only each reply's prompt is fed in one go (5
         // tokens); a round feeds at most the accepted tokens and the replacement (k + 1 = 4), never the whole context.
         #expect(draftLog.calls.filter { $0 > 4 }.count <= 3, "\(draftLog.calls)")
+    }
+
+    /// An MTP head as the draft: one point-mass proposal a round from the target's own feed. Replies replay for a
+    /// seed, the target holds what was returned, and a head that is often right gets proposals accepted.
+    @Test(arguments: [false, true]) func anMTPHeadSamples(recurrent: Bool) async throws {
+        var c = FakeLM.Config(vocab: Self.vocab, recurrent: recurrent)
+        c.rowOverride = Self.softRow(salt: 0)
+        // The head guesses the argmax of the row after next (the soft rows' most likely token).
+        c.head = { context in
+            let row = Self.softRow(salt: 0)(context)!
+            return Int32(row.indices.max { row[$0] < row[$1] }!)
+        }
+        let target = try await T.engine(c).0
+        let draft = try DraftModel(multiTokenPredictionOf: target)
+        var drafted = 0, accepted = 0
+        for seed in [1, 2, 3] as [UInt64] {
+            let a = try await Self.run(target, draft, prompt: [3, 1, 4, 1, 5], seed: seed, limit: 20)
+            let b = try await Self.run(target, draft, prompt: [3, 1, 4, 1, 5], seed: seed, limit: 20)
+            #expect(a.tokens == b.tokens)
+            #expect(a.summary == b.summary)
+            #expect(a.summary.fallback == nil)
+            drafted += a.summary.drafted
+            accepted += a.summary.accepted
+        }
+        #expect(drafted > 0 && accepted > 0)
     }
 
     @Test func greedyOrAPenaltyIsRefused() async throws {

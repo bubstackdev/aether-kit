@@ -321,7 +321,7 @@ def stop_ref() -> str:
 
 
 def text_manifest(files: dict[str, dict], report: dict, platform_name: str, prec: dict, template_sha: str,
-                  step_function: bool = False, rows: str = "last") -> dict:
+                  step_function: bool = False, rows: str = "last", mtp: bool = False) -> dict:
     """The `--text-only` bundle: `decoder-lm@1` (MANIFEST.md §1.1) over TextDecoder, with the VLM manifest's decoder
     states, limits and tokenizer."""
     doc = manifest(files, report, platform_name, prec, None, template_sha=template_sha)
@@ -343,6 +343,11 @@ def text_manifest(files: dict[str, dict], report: dict, platform_name: str, prec
         decoder["outputs"]["logits"]["rows"] = "all"
         decoder["x-notes"] = decoder["x-notes"].replace("logits are the last fed row.",
                                                         "logits are one row per fed token (speculative decoding).")
+    if mtp:
+        decoder["outputs"]["draft"] = {"name": "draft_tokens", "rows": "all"}
+        decoder["x-notes"] += (" draft_tokens int32 [1,S]: the checkpoint's MTP head's guess for the token after each "
+                               "row's next one (the next fed token, or the last row's own argmax); its keys and values "
+                               "are keyCache/valueCache's last layer.")
     if step_function:
         del decoder["function"]
         decoder["functions"] = {"step": "main", "prefill": "prefill"}
@@ -621,6 +626,9 @@ def main() -> None:
                              "function (faster decode, a second copy of the weights in Metal)")
     parser.add_argument("--logits-rows", choices=["last", "all"], default="last",
                         help="text only: logits for the last fed token, or for every fed token (speculative decoding)")
+    parser.add_argument("--mtp", action="store_true",
+                        help="with --logits-rows all: the checkpoint's MTP head in the decoder graph, a draft_tokens "
+                             "output for speculative decoding without a draft model")
     parser.add_argument("--layers", type=int, help="debug: keep only the first N decoder layers")
     parser.add_argument("--creation-date", default=CREATION_DATE)
     args = parser.parse_args()
@@ -641,6 +649,8 @@ def main() -> None:
         parser.error("--graphs takes vision and/or decoder")
     if args.logits_rows == "all" and (not args.text_only or args.step_function):
         parser.error("--logits-rows all needs --text-only and one function (no --step-function)")
+    if args.mtp and args.logits_rows != "all":
+        parser.error("--mtp needs --logits-rows all")
     if args.step_function and not args.text_only:
         parser.error("--step-function needs --text-only")
     if args.text_only:
@@ -668,7 +678,7 @@ def main() -> None:
         "embeddingBits": args.embedding_bits,
         "patchCapacity": qg.PATCH_CAPACITY, "callTokens": qg.CALL_TOKENS, "scanPiece": qg.SCAN_PIECE,
         "contextMax": qg.CONTEXT_MAX, "textOnly": args.text_only, "stepFunction": args.step_function,
-        "logitsRows": args.logits_rows,
+        "logitsRows": args.logits_rows, "mtp": args.mtp,
         "imageSlots": None if args.text_only else args.slots, "maxImages": None if args.text_only else args.images,
         "compute": COMPUTE, "conversion": {}, "stages": {}, "quantized": {},
     }
@@ -731,10 +741,20 @@ def main() -> None:
                 gc.collect()
                 log.event("build-decoder", f"layer {i + 1} of {len(lm.layers)}", peakRSSGB=peak_rss_gb())
 
+        mtp = None
+        if args.mtp:
+            mtp = {name[4:]: checkpoint.tensor(name).to(torch.float16) for name in checkpoint.index
+                   if name.startswith("mtp.")}
+            if not mtp:
+                raise SystemExit("--mtp: the checkpoint has no mtp.* tensors")
+            report["mtpTensors"] = len(mtp)
         common = dict(dtype=qg_dtype(DECODER_COMPUTE), attention=qg_dtype(DECODER_ATTENTION), storage=torch.float16,
-                      before_layer=before, after_layer=after, rows=args.logits_rows)
+                      before_layer=before, after_layer=after, rows=args.logits_rows, mtp=mtp)
         decoder = (qg.TextDecoder(model, **common) if args.text_only
                    else qg.Decoder(model, slots=args.slots, images=args.images, **common)).eval()
+        if decoder.mtp is not None:
+            quantize_linears(decoder.mtp, args.weight_bits, report["quantized"])
+            del mtp
         if args.embedding_bits == 8:
             decoder.quantize_embedding()
         head_counts: dict = {}
@@ -762,10 +782,12 @@ def main() -> None:
                        f"1..{qg.CALL_TOKENS}) and position_ids i32 {images}, keyCache/valueCache and "
                        f"convState/recState states -> "
                        + ("last-row logits f32 [1,1," if args.logits_rows == "last" else "logits f32 for every fed row [1,S,")
-                       + f"{text.vocab_size}].")
+                       + f"{text.vocab_size}]"
+                       + (", and the MTP head's draft_tokens i32 [1,S]." if args.mtp else "."))
         report["conversion"]["decoder"] = convert(functions, args.output / names.decoder, creation_date,
                                                   TEXT_DECODER_INPUTS if args.text_only else DECODER_INPUTS,
-                                                  DECODER_OUTPUTS, DECODER_STATES, description)
+                                                  DECODER_OUTPUTS + (["draft_tokens"] if args.mtp else []),
+                                                  DECODER_STATES, description)
         del decoder, functions
         gc.collect()
         report["stages"]["export-decoder"] = log.done("export-decoder")
@@ -792,7 +814,8 @@ def main() -> None:
     (args.output / ".aether").mkdir()
     manifest_path = args.output / ".aether/aether.json"
     template_sha = qg.sha256_file(args.output / "tokenizer/chat_template.jinja")
-    doc = (text_manifest(files, report, args.platform, prec, template_sha, args.step_function, args.logits_rows)
+    doc = (text_manifest(files, report, args.platform, prec, template_sha, args.step_function, args.logits_rows,
+                         args.mtp)
            if args.text_only
            else manifest(files, report, args.platform, prec, cfg, template_sha=template_sha, slots=args.slots,
                          images=args.images))

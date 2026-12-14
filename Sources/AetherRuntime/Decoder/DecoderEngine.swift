@@ -248,6 +248,12 @@ public actor DecoderEngine: LanguageEngine, RecurrentCheckpointing {
     /// (``qualifiedModelBytes(for:device:)``). Nil when neither; the charge is then what load measured. Load charges the larger of this and what it measured (``Memory/chargedModelBytes``).
     public nonisolated let declaredModelBytes: Int64?
     public nonisolated let description: Description
+    /// Whether the graph carries an MTP head (`outputs.draft`): a feed of every row then also gives
+    /// ``lastDraftTokens``, and ``DraftModel/init(multiTokenPredictionOf:)`` drafts from it.
+    nonisolated let hasDraftHead: Bool
+    /// The MTP head's draft for each row of the last feed that read every logits row: row i's guess for the token
+    /// after the one that follows row i (the next fed token, or the last row's argmax). Empty without a head.
+    var lastDraftTokens: [Int32] { core.lastDrafts }
     public nonisolated var vocab: Int { description.vocab }
     public nonisolated var maxCapacity: Int { description.maxCapacity }
     public nonisolated var hasRecurrentState: Bool { description.hasRecurrentState }
@@ -511,6 +517,7 @@ public actor DecoderEngine: LanguageEngine, RecurrentCheckpointing {
         imageBinder = binder
         imageInput = binder?.spec
         if let binder { try core.withStatics { statics throws(AetherError) in try binder.clear(statics) } }
+        hasDraftHead = core.roles.draft != nil
         description = Description(
             vocab: core.vocab, maxCapacity: core.maxCapacity, hasRecurrentState: core.hasRecurrentState,
             prefillChunk: core.shape.prefillChunk, schedule: core.shape, encodes: core.isEncoding)

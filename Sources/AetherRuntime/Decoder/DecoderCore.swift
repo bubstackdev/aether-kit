@@ -17,13 +17,17 @@ final class DecoderCore {
         let staticRows: Int?
         /// Logits for the largest call this phase takes.
         let logits: TensorBuffer
+        /// The MTP head's draft tokens (`outputs.draft`, int32 [1, S]) for the largest call, when the graph has one.
+        let draft: TensorBuffer?
 
-        init(kind: PrefillPlan.Phase, graph: any GraphBackend, staticTokens: Int?, staticRows: Int?, logits: TensorBuffer) {
+        init(kind: PrefillPlan.Phase, graph: any GraphBackend, staticTokens: Int?, staticRows: Int?, logits: TensorBuffer,
+             draft: TensorBuffer? = nil) {
             self.kind = kind
             self.graph = graph
             self.staticTokens = staticTokens
             self.staticRows = staticRows
             self.logits = logits
+            self.draft = draft
         }
 
         /// Whether a call feeding `fed` tokens returns one row per token.
@@ -34,6 +38,8 @@ final class DecoderCore {
         var tokens: String
         var positions: String
         var logits: String
+        /// The MTP head's per-row draft tokens (`outputs.draft`), when the graph has one.
+        var draft: String? = nil
     }
 
     struct SequenceState {
@@ -104,6 +110,9 @@ final class DecoderCore {
     /// True when recurrent states were advanced past `position` (steps encoded past a stop); only `restore` or
     /// `reset` clears it.
     private(set) var stateAhead = false
+    /// The MTP head's draft token for each row of the last feed that read every row (empty otherwise, or without a
+    /// head): row i's guess for the token after the token that follows it.
+    private(set) var lastDrafts: [Int32] = []
     private var session: GreedySession?
     /// The async operation in progress (a feed, a greedy step, the end of a decode). While set, every other entry
     /// point is refused: the actor is re-entrant at each `await`, and the core's state and buffers belong to the
@@ -162,7 +171,8 @@ final class DecoderCore {
             throw .manifestInvalid(field: "\(prefix).inputs", reason: "decoder-lm@1 needs tokens, positions and logits roles")
         }
         let extras = inputs.filter { $0.key != "tokens" && $0.key != "positions" }
-        roles = Roles(tokens: tokens, positions: positionsName, logits: logitsName)
+        let draftName = graph.outputs["draft"]?.name
+        roles = Roles(tokens: tokens, positions: positionsName, logits: logitsName, draft: draftName)
         let signature = stepGraph.signature
         var statics: [String: (name: String, buffer: TensorBuffer)] = [:]
         for (role, binding) in extras.sorted(by: { $0.key < $1.key }) {
@@ -260,7 +270,19 @@ final class DecoderCore {
         let stepRows = logitsSpec.shape[1] == TensorSpec.dynamic ? nil : logitsSpec.shape[1]
         let stepLogits = try stepGraph.makeBuffer(
             for: logitsName, role: .output, dimensions: stepRows == nil ? [stepStatic ?? dynamicChunk] : [], in: arena)
-        step = Phase(kind: .step, graph: stepGraph, staticTokens: stepStatic, staticRows: stepRows, logits: stepLogits)
+        var stepDraft: TensorBuffer?
+        if let draftName {
+            // The head reads every row's hidden state: only a dynamic-axis graph with every logits row carries it.
+            guard let spec = signature.output(draftName), spec.scalarType == .int32, spec.rank == 2,
+                  stepRows == nil, prefillGraph == nil
+            else {
+                throw .manifestMismatch(field: "\(prefix).outputs.draft", expected: "int32 [1, S] beside every-row logits, one function",
+                                        found: signature.output(draftName)?.summary ?? "no such output")
+            }
+            stepDraft = try stepGraph.makeBuffer(for: draftName, role: .output, dimensions: [stepStatic ?? dynamicChunk], in: arena)
+        }
+        step = Phase(kind: .step, graph: stepGraph, staticTokens: stepStatic, staticRows: stepRows, logits: stepLogits,
+                     draft: stepDraft)
 
         if let prefillGraph {
             let p = prefillGraph.signature
@@ -418,6 +440,8 @@ final class DecoderCore {
 
         var rows: [Float] = []
         if select == .all { rows.reserveCapacity(n * vocab) }
+        lastDrafts = []
+        var drafts: [Int32] = []
         var scratch: [Float] = []
         let start = position
         // Encode mode: each chunk is encoded and drained before the next one is encoded, and the arena is lent only
@@ -447,7 +471,7 @@ final class DecoderCore {
                     try arena.beginRun("decoder.prefill")
                     lent = true
                 }
-                var b = try bindings(phase, at: at, fed: call.fed, tokens: nil, logits: phase.logits)
+                var b = try bindings(phase, at: at, fed: call.fed, tokens: nil, logits: phase.logits, draft: select == .all)
                 let isLast = i == plan.calls.count - 1
                 if let kernels {
                     try (phase.graph as! Graph).encode(b, to: kernels.stream)
@@ -460,6 +484,7 @@ final class DecoderCore {
                         try readRow(phase, fed: call.fed, row: r, into: &scratch)
                         rows += scratch
                     }
+                    if let draft = phase.draft { drafts += try draft.read(Int32.self, 0..<call.count) }
                 } else if select == .last, isLast {
                     try readRow(phase, fed: call.fed, row: call.count - 1, into: &scratch)
                     rows = scratch
@@ -470,6 +495,7 @@ final class DecoderCore {
             throw error
         }
         position = start + n
+        lastDrafts = drafts
         switch select {
         case .none: return nil
         case .last: return Logits(firstPosition: position - 1, rows: 1, vocab: vocab, values: rows)
@@ -507,7 +533,7 @@ final class DecoderCore {
     }
 
     private func bindings(
-        _ phase: Phase, at position: Int, fed: Int, tokens slot: TensorBuffer?, logits: TensorBuffer
+        _ phase: Phase, at position: Int, fed: Int, tokens slot: TensorBuffer?, logits: TensorBuffer, draft: Bool = false
     ) throws(AetherError) -> Bindings {
         var b = arena.runningGraph == nil ? Bindings(arena: arena) : Bindings(lentArena: arena)
         try b.bindStates(states)
@@ -519,6 +545,7 @@ final class DecoderCore {
         try b.bindInput(roles.positions, to: positions, extent: [1, position + fed])
         for (_, input) in statics { try b.bindInput(input.name, to: input.buffer) }
         try b.bindOutput(roles.logits, to: logits, extent: phase.staticRows == nil ? [1, fed, vocab] : nil)
+        if draft, let name = roles.draft, let buffer = phase.draft { try b.bindOutput(name, to: buffer, extent: [1, fed]) }
         return b
     }
 

@@ -32341,6 +32341,55 @@
       "usr": "s:13AetherRuntime10DraftModelC6engineAA14LanguageEngine_pvp"
      },
      {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Bool",
+          "printedName": "Swift.Bool",
+          "usr": "s:Sb"
+         }
+        ],
+        "declAttributes": [
+         "Final",
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s13AetherRuntime10DraftModelC12isTargetHeadSbvg",
+        "moduleName": "AetherRuntime",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:13AetherRuntime10DraftModelC12isTargetHeadSbvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Bool",
+        "printedName": "Swift.Bool",
+        "usr": "s:Sb"
+       }
+      ],
+      "declAttributes": [
+       "Final",
+       "Nonisolated",
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s13AetherRuntime10DraftModelC12isTargetHeadSbvp",
+      "moduleName": "AetherRuntime",
+      "name": "isTargetHead",
+      "printedName": "isTargetHead",
+      "usr": "s:13AetherRuntime10DraftModelC12isTargetHeadSbvp"
+     },
+     {
       "children": [
        {
         "kind": "TypeNominal",
@@ -32364,6 +32413,31 @@
       "printedName": "init(engine:)",
       "throwing": true,
       "usr": "s:13AetherRuntime10DraftModelC6engineAcA14LanguageEngine_p_t0A4Core0A5ErrorOYKcfc"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "DraftModel",
+        "printedName": "AetherRuntime.DraftModel",
+        "usr": "s:13AetherRuntime10DraftModelC"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "DecoderEngine",
+        "printedName": "AetherRuntime.DecoderEngine",
+        "usr": "s:13AetherRuntime13DecoderEngineC"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Designated",
+      "kind": "Constructor",
+      "mangledName": "$s13AetherRuntime10DraftModelC22multiTokenPredictionOfAcA13DecoderEngineC_t0A4Core0A5ErrorOYKcfc",
+      "moduleName": "AetherRuntime",
+      "name": "init",
+      "printedName": "init(multiTokenPredictionOf:)",
+      "throwing": true,
+      "usr": "s:13AetherRuntime10DraftModelC22multiTokenPredictionOfAcA13DecoderEngineC_t0A4Core0A5ErrorOYKcfc"
      },
      {
       "accessors": [

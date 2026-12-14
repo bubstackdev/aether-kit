@@ -198,8 +198,8 @@ extension DriverContract.GraphContract {
 }
 
 extension DriverContract {
-    /// `decoder-lm@1` (MANIFEST.md §1.1): in `tokens`, `positions`; out `logits`, optional `hidden`; at least one
-    /// sequence state; optional recurrent states; static table inputs; phases `step` and `prefill`.
+    /// `decoder-lm@1` (MANIFEST.md §1.1): in `tokens`, `positions`; out `logits`, optional `hidden` and `draft` (an MTP
+    /// head's per-row draft tokens, int32 [1, S]); at least one sequence state; optional recurrent states; static table inputs; phases `step` and `prefill`.
     public static let decoderLM = DriverContract(
         driver: .decoderLM,
         graphs: [
@@ -212,6 +212,7 @@ extension DriverContract {
                 outputs: [
                     "logits": RoleSpec(required: true, rank: 3, scalar: .floatingPoint),
                     "hidden": RoleSpec(required: false, rank: 3, scalar: .floatingPoint),
+                    "draft": RoleSpec(required: false, rank: 2, scalar: .integer),
                 ],
                 minimumSequenceStates: 1, allowsRecurrent: true, phases: ["step", "prefill"],
                 allowsFunctionFamily: false, requiresMaxContext: true),

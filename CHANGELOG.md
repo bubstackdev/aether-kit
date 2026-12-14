@@ -81,6 +81,17 @@
   row. `HybridSpeculationGateTests`: Qwen3.5 0.8B drafting for Qwen3.6 27B keeps the target's replies (up to near
   ties); greedy went from 20.9 to 22.7 tok/s overall (k = 2; copy edits 27–31 tok/s), sampled from 17.2 to 18.3 tok/s
   (k = 3). API-additive. (#225)
+- **Speculation with the model's own MTP head (part 5).** Qwen3.5/3.6 checkpoints carry a one-layer multi-token
+  prediction head (`mtp.*`, which transformers drops). `Forge/qwen3_5/export_qwen3_5.py --text-only --logits-rows all
+  --mtp` builds it into the decoder graph: a new optional `decoder-lm@1` output, `draft` (`draft_tokens` int32 [1,S]),
+  gives each row's guess for the token after its next one, and the head's keys and values are one more KV layer.
+  `DraftModel(multiTokenPredictionOf:)` drafts from it: every verification feed also yields the next round's draft, so
+  there is no draft model to load or step. Greedy replies stay the target's own; sampled ones keep its distribution
+  (the draft is a point mass, kept with probability p). `mtp_probe_qwen3_5.py` pinned the head's wiring (the
+  post-norm hidden state, the embedding first): it guesses Qwen3.5-0.8B's greedy token after next 75% of the time.
+  `MTPSpeculationGateTests`: on Qwen3.6 27B greedy went from 19.4 to 29.2 tok/s (86% of drafts kept) and sampled from
+  16.0 to 22.4 tok/s, against about 22 and 18 with Qwen3.5 0.8B as a draft model; on the 0.8B itself, 80.8 to 108.1
+  tok/s. API-additive. (#225)
 
 ## 0.3.0 — 2026-12-04
 
