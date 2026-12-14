@@ -562,6 +562,17 @@ AetherRuntime beside `ImageInput`, so any module that takes audio uses it:
   Whisper; the DFT is two `vDSP_mmul`s against a cached basis, so any `nFFT` works (Whisper's 400 is not a vDSP size).
 - Known answers from Transformers' `ParakeetFeatureExtractor` and `WhisperFeatureExtractor`, librosa and SciPy
   (`Forge/audio/fixtures_preprocess.py`).
+- **Parakeet TDT 0.6B v3 export (`Forge/parakeet/`, driver `tdt-transcriber@1`).** The FastConformer encoder and its
+  projector are one Core AI graph, a single static function over a 40.96 s window (4096 mel frames → 512 encoder
+  frames of 80 ms), fed zero-padded features and the valid count. The TDT prediction network (2-layer LSTM, 640) and
+  joint (`head(relu(enc + dec))`, 8193 tokens + 5 durations) run on the host from float32 tables: a step is a few
+  matrix-vector products, cheaper than a graph call. Export patches: the relative shift as a gather, integer
+  subsampling lengths, and the mask applied after both attention terms with a float32 softmax (float16 padding rows
+  never turn NaN). A dynamic-length graph compiled once those were in, but MPSGraph placed a region on the Neural
+  Engine that fails, and Python's Core AI binding can neither forbid it nor set the reshape hint; separate static
+  bucket functions each keep their own weight copy (47 GB peak for five). Gate (M5 Max, 16 LibriSpeech clips):
+  float16 encoder rel. L2 ≤ 0.0063, tokens exact, no timestamp shifts, WER 3.05% as upstream float32; ~23 ms a
+  window after a 0.14 s first call; bundle 1.29 GB.
 
 ### 6.8 AetherVideo (G4)
 

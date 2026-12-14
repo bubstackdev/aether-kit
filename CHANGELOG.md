@@ -4,6 +4,10 @@
 
 ### Added
 
+- **Parakeet TDT 0.6B v3 exporter (#229, part 2).** `Forge/parakeet/` fetches the pinned checkpoint and LibriSpeech
+  clips, records upstream float32 references, exports the encoder as one float16 Core AI graph (40.96 s window) with
+  the transducer as float32 tables, and gates it: tokens exact on 16 clips, WER 3.05% (as upstream). A weight-free
+  test joins `scripts/ci-forge.sh`. The Swift driver follows.
 - **Audio input for speech recognition (#229, part 1).** `AudioInput` (samples, `GeneratedAudio` or an audio file,
   mixed down to mono), `AudioResampler` (SciPy's `resample_poly` filter) and `LogMelSpectrogram`, which reads a
   manifest's `preprocess.audio` block and reproduces Parakeet's (NeMo) and Whisper's feature extractors, checked

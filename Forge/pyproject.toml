@@ -36,6 +36,8 @@ dependencies = [
     "omegaconf==2.4.0",
     "librosa==0.11.0",
     "scipy>=1.18.1",
+    # Parakeet gate clips: the LibriSpeech sample parquet (Forge/parakeet/fetch_upstream.py).
+    "pyarrow",
 ]
 
 [tool.uv]

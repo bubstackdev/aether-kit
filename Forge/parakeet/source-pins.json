@@ -1,0 +1,23 @@
+{
+ "repository": "nvidia/parakeet-tdt-0.6b-v3",
+ "revision": "541d1f99c6b0c3cd0b11a95167540bb8edefd82b",
+ "license": "CC-BY-4.0",
+ "comment": "NVIDIA Parakeet TDT 0.6B v3 in Transformers' format (ParakeetForTDT), pinned 2026-12-14. SHA-256 of every snapshot file the harness reads; the .nemo and .gguf copies are not used. The model card gives the license as CC-BY-4.0.",
+ "files": {
+  "config.json": "e747b85e1bdfd300c8b8ac63bac8dd5221f8fe9bc275b48d06c735fcd6971b6e",
+  "generation_config.json": "b141de6ec6d7f982ece13f98f604e3fe1807ea9c0e839185d0ab7064604209d0",
+  "processor_config.json": "8346a93a3b987fa1dec57a78f045cd0817d21786589a5a096b41a57a446fd1d7",
+  "tokenizer.json": "bd321b096832a3f270bd3b2a88823957920f1a5c5ada71114a26ea729d0cbe91",
+  "tokenizer_config.json": "0b2fe0037599ee335f0b972fa682bf0ece74e4ccfec755cb7daa3405d3d3e874",
+  "README.md": "7a4306a43f395e3a716e77f1d81c03db18a0a355d7b566bb1d6307213ba0302b",
+  "model.safetensors": "3a2026366188c8c68598edbbff92f8d11590a08e0ae2e6775544e7b07d6a5e11"
+ },
+ "dataset": {
+  "repository": "hf-internal-testing/librispeech_asr_dummy",
+  "revision": "5be91486e11a2d616f4ec5db8d3fd248585ac07a",
+  "comment": "73 LibriSpeech clean validation utterances (16 kHz FLAC in parquet) with their transcripts: the gate's audio. LibriSpeech is CC BY 4.0 (openslr.org/12); this test repository states no license of its own.",
+  "files": {
+   "clean/validation-00000-of-00001.parquet": "4e69a06fa5edc90921e5e7e39a7084881f8b3ed9c805c574f4f39c6fde27c603"
+  }
+ }
+}
