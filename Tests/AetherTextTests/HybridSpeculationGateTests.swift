@@ -195,5 +195,32 @@ extension HybridSpeculationGateTests {
             rejects.append(ms(clock.now - t))
         }
         print(String(format: "GATE hybrid-spec cost draft propose 3 after a rejection: median %.1f ms", median(rejects)))
+
+        // The sampled path's host work: a distribution per row (target and draft heads), the acceptance test, and the
+        // draft drawing 3 tokens with host steps.
+        let parameters = SamplingParameters(temperature: 0.7, topP: 0.9, seed: 1)
+        let targetRow = try #require(try await engine.prefill([7], logits: .all))
+        var rng = SeededRandom(seed: 1)
+        var distributions: [Double] = [], verifies: [Double] = [], samples: [Double] = []
+        var p = try TokenDistribution(row: targetRow.last, parameters: parameters, constraint: .unconstrained, width: engine.vocab)
+        var one = [Double](repeating: 0, count: engine.vocab)
+        one[4242] = 1
+        let q = TokenDistribution(probabilities: one)
+        for _ in 0..<6 {
+            var t = clock.now
+            p = try TokenDistribution(row: targetRow.last, parameters: parameters, constraint: .unconstrained, width: engine.vocab)
+            distributions.append(ms(clock.now - t))
+            t = clock.now
+            _ = TokenDistribution.verify(Int32(4242), target: p, draft: q, rng: &rng)
+            verifies.append(ms(clock.now - t))
+            context.append(Int32(5000))
+            t = clock.now
+            let drawn = try await draft.sample(after: context, count: 3, parameters: parameters, constraint: .unconstrained,
+                                               width: engine.vocab, rng: rng)
+            samples.append(ms(clock.now - t))
+            rng = drawn.rng
+        }
+        print(String(format: "GATE hybrid-spec cost distribution (%d-wide head): median %.1f ms; verify (rejecting): %.1f ms; "
+                     + "draft sample 3: %.1f ms", engine.vocab, median(distributions), median(verifies), median(samples)))
     }
 }
