@@ -130,3 +130,70 @@ struct HybridSpeculationGateTests {
                      drafted == 0 ? 0 : Double(accepted) / Double(drafted)))
     }
 }
+
+extension HybridSpeculationGateTests {
+    /// Where a hybrid round's time goes: the target's verify feed (1…5 tokens, every row), its host step and pipelined
+    /// greedy decode, a recurrent checkpoint and a rollback, and the draft proposing 1…4 tokens. Recorded, not gated.
+    @Test func hybridRoundCost() async throws {
+        let target = try await Self.generator("AETHER_QWEN35_SPEC_TARGET")
+        let draft = try await Self.draft()
+        let engine = try #require(target.engine as? DecoderEngine)
+        let clock = ContinuousClock()
+        func ms(_ d: Duration) -> Double { d / .milliseconds(1) }
+        func median(_ x: [Double]) -> Double { x.sorted()[x.count / 2] }
+        let prompt: [Int32] = Array((0..<300).map { Int32(1000 + $0 * 7 % 5000) })
+        try await engine.reset()
+        _ = try await engine.prefill(prompt)
+        var checkpoints: [Double] = [], rollbacks: [Double] = []
+        for n in [1, 2, 3, 4, 5] {
+            var samples: [Double] = []
+            for _ in 0..<6 {
+                var t = clock.now
+                let saved = try await engine.checkpoint()
+                checkpoints.append(ms(clock.now - t))
+                t = clock.now
+                _ = try await engine.prefill(Array(prompt.prefix(n)), logits: .all)
+                samples.append(ms(clock.now - t))
+                t = clock.now
+                try await engine.rollback(to: saved)
+                rollbacks.append(ms(clock.now - t))
+            }
+            print(String(format: "GATE hybrid-spec cost target feed %d rows all: median %.1f ms (min %.1f)", n, median(samples), samples.min()!))
+        }
+        print(String(format: "GATE hybrid-spec cost checkpoint median %.1f ms; rollback median %.1f ms", median(checkpoints), median(rollbacks)))
+        let saved = try await engine.checkpoint()
+        var t = clock.now
+        for i in 0..<8 { _ = try await engine.step(Int32(2000 + i)) }
+        print(String(format: "GATE hybrid-spec cost target host step: %.1f ms", ms(clock.now - t) / 8))
+        try await engine.rollback(to: saved)
+        t = clock.now
+        try await engine.beginGreedy(first: 42, limit: 32)
+        var count = 0
+        while let _ = try await engine.nextGreedy() { count += 1 }
+        try await engine.endGreedy()
+        print(String(format: "GATE hybrid-spec cost target pipelined greedy: %.1f ms/token over %d", ms(clock.now - t) / Double(max(count, 1)), count))
+
+        var context = prompt + [42]
+        _ = try await draft.propose(after: context, count: 1)
+        for k in [1, 2, 3, 4] {
+            var samples: [Double] = []
+            for i in 0..<6 {
+                context.append(Int32(3000 + i))
+                let t = clock.now
+                _ = try await draft.propose(after: context, count: k)
+                samples.append(ms(clock.now - t))
+            }
+            print(String(format: "GATE hybrid-spec cost draft propose %d: median %.1f ms (min %.1f)", k, median(samples), samples.min()!))
+        }
+        // A rejection: the draft rolls back past its proposals and takes a different token.
+        var rejects: [Double] = []
+        for i in 0..<6 {
+            _ = try await draft.propose(after: context, count: 3)
+            context.append(Int32(4000 + i))
+            let t = clock.now
+            _ = try await draft.propose(after: context, count: 3)
+            rejects.append(ms(clock.now - t))
+        }
+        print(String(format: "GATE hybrid-spec cost draft propose 3 after a rejection: median %.1f ms", median(rejects)))
+    }
+}
