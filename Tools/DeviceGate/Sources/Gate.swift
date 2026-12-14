@@ -106,6 +106,8 @@ enum Gate {
     static func save() {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        // A NaN or infinite measurement would make the encoder throw and leave no report at all.
+        encoder.nonConformingFloatEncodingStrategy = .convertToString(positiveInfinity: "inf", negativeInfinity: "-inf", nan: "nan")
         try? encoder.encode(report).write(to: documents.appending(path: "gate.json"), options: .atomic)
     }
 

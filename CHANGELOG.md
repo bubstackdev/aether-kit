@@ -92,6 +92,11 @@
   `MTPSpeculationGateTests`: on Qwen3.6 27B greedy went from 19.4 to 29.2 tok/s (86% of drafts kept) and sampled from
   16.0 to 22.4 tok/s, against about 22 and 18 with Qwen3.5 0.8B as a draft model; on the 0.8B itself, 80.8 to 108.1
   tok/s. API-additive. (#225)
+- **iPhone speculation gate (part 6).** `Tools/DeviceGate` gains a `spec` gate (`GATES=spec ./run-on-device.sh`):
+  Qwen3.5 0.8B drafting with its own MTP head, five prompts greedy and sampled. On an iPhone 19,3 greedy went from
+  57.1 to 81.8 tok/s (78% of drafts kept, every reply identical to plain decoding) and sampled from 49.0 to 57.8 tok/s
+  (`Tools/DeviceGate/results/gate-iPhone19,3-spec.json`). The gate's report survives a non-finite measurement, and its
+  log is also written to `Documents/gate.log`. (#225)
 
 ### Fixed
 
