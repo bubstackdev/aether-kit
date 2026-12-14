@@ -580,7 +580,9 @@ AetherRuntime beside `ImageInput`, so any module that takes audio uses it:
   `transcribe(_:)` streams a segment per window and `transcript(_:)` collects them. Audio past one window (40.96 s)
   is refused until long-form chunking lands. Known answers for the decode and detokenizer from the Python reference
   (`Forge/parakeet/fixtures_transducer.py`); the gate (`TranscriberGateTests`) runs the bundle from upstream's
-  features and from the WAV files through Kit's own features.
+  features and from the WAV files through Kit's own features. Measured (M5 Max, 16 LibriSpeech clips): tokens exact, no
+  frame shifts, the same text from the WAV files as from upstream's features, WER 3.05% as upstream; 5.9 s for the
+  first request (load and specialization), then 0.07–0.22 s from audio to transcript; 1.3 GiB held.
 
 ### 6.8 AetherVideo (G4)
 
