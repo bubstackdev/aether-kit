@@ -128,6 +128,42 @@ struct SpeculationGateTests {
         }
     }
 
+    /// Sampled replies (temperature 0.7, top-p 0.9) with and without 3 draft tokens a round: tok/s and acceptance over
+    /// the export gate's prompts and three seeds. Recorded, not gated (the draws differ by design).
+    @Test func sampledSpeed() async throws {
+        let target = try await Self.target()
+        let draft = try await Self.draft()
+        func parameters(_ seed: UInt64, _ speculation: Speculation?) -> GenerationParameters {
+            var p = GenerationParameters(maxTokens: 128)
+            p.sampling = SamplingParameters(temperature: 0.7, topP: 0.9, seed: seed)
+            p.speculation = speculation
+            return p
+        }
+        func reply(_ p: GenerationParameters, _ messages: [ChatMessage]) async throws -> GenerationSummary {
+            var summary: GenerationSummary?
+            for try await event in target.generate(messages, parameters: p) { if case .finished(let s) = event { summary = s } }
+            return try #require(summary)
+        }
+        _ = try await reply(parameters(0, nil), [.user("Hi")])
+        _ = try await reply(parameters(0, Speculation(draft: draft)), [.user("Hi")])
+        var plain = (tokens: 0, seconds: 0.0), fast = (tokens: 0, seconds: 0.0)
+        var drafted = 0, accepted = 0
+        for c in DecoderLMExportGateTests.reference.cases {
+            for seed in [1, 2, 3] as [UInt64] {
+                let a = try await reply(parameters(seed, nil), DecoderLMExportGateTests.messages(c))
+                let b = try await reply(parameters(seed, Speculation(draft: draft)), DecoderLMExportGateTests.messages(c))
+                plain.tokens += a.tokens.count; plain.seconds += a.decodeSeconds
+                fast.tokens += b.tokens.count; fast.seconds += b.decodeSeconds
+                let s = try #require(b.speculation)
+                #expect(s.fallback == nil)
+                drafted += s.drafted; accepted += s.accepted
+            }
+        }
+        print(String(format: "GATE spec sampled: plain %.1f tok/s over %d tokens; k=3 %.1f tok/s over %d tokens, acceptance %.2f",
+                     Double(plain.tokens) / plain.seconds, plain.tokens, Double(fast.tokens) / fast.seconds, fast.tokens,
+                     drafted == 0 ? 0 : Double(accepted) / Double(drafted)))
+    }
+
     /// Where a round's time goes: the target fed 1…7 tokens with every row read back, one host step, the target's own
     /// pipelined greedy decode per token, and the draft proposing 1…6 tokens. Recorded, not gated.
     @Test func roundCost() async throws {
