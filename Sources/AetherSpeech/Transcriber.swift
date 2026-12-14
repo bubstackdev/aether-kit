@@ -339,7 +339,7 @@ public actor Transcriber {
     /// Text, words and token times of one window's decode, keeping the words whose first token's frame is in `keep`.
     /// A word starts at a token whose piece begins with the boundary mark (or at the window's first token) and ends
     /// where its last token's step ends, at most at `end`.
-    func segment(
+    nonisolated func segment(
         _ decoded: TDTTransducer.Decoded, offset: Double = 0, keep: Range<Int> = 0..<Int.max, start: Double, end: Double
     ) -> TranscriptSegment {
         let seconds = tdt.frameSeconds
