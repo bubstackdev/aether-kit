@@ -148,6 +148,23 @@ struct SpeculationTests {
         #expect([again.first] + again.tokens == Self.reference(shorter, count: 17))
     }
 
+    @Test func prefillingTheDraftLeavesOnlyTheNewestTokenForTheFirstRound() async throws {
+        let (draftEngine, log, _) = try await T.engine(FakeLM.Config(predict: Self.target))
+        let draft = try DraftModel(engine: draftEngine)
+        let prompt = T.prompt(40)
+        try await draft.prefill(prompt)
+        #expect(await draft.mirroredTokens == prompt)
+        #expect(await draftEngine.position == prompt.count)
+        let before = log.calls.count
+        let proposals = try await draft.propose(after: prompt + [7], count: 3)
+        #expect(proposals.count == 3)
+        // Only greedy steps after the prefill: no catch-up feed of the prompt.
+        #expect(log.calls.dropFirst(before).allSatisfy { $0 == 1 })
+        // A shorter prompt sharing a prefix rewinds instead of refeeding.
+        try await draft.prefill(Array(prompt.prefix(25)))
+        #expect(await draftEngine.position == 25)
+    }
+
     @Test func aTargetWithOnlyTheLastRowFallsBackToItsOwnGreedyDecode() async throws {
         var config = FakeLM.Config()
         config.lastRowOnly = true

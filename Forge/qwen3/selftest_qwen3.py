@@ -9,10 +9,13 @@ rope_theta other than the default), saves them as safetensors, and loads them th
 - one prefill of the whole prompt gives upstream's last-row logits (rel L2 <= 1e-5, same argmax);
 - the running contract over chunks (prefill in pieces, then single-token steps, the KV state carried over in place)
   gives upstream's logits at every fed position (rel L2 <= 1e-5) and the cache rows past the fed ones stay zero;
+- the `rows="all"` graph (`--logits-rows all`) returns one row per fed token, each upstream's (rel L2 <= 1e-5), and
+  leaves the same cache as the last-row graph fed the same chunks;
 - a 0.0.x-recipe build (float16 storage and compute, float32 attention) stays close (cosine >= 0.999; informational);
 - what the graph doesn't implement is refused: sliding window, rope scaling, attention bias, a MoE config, unused or
   missing tensors;
-- the sample manifest has the decoder-lm@1 roles (tokens, positions, last-row logits, one KV sequence state on axis 3).
+- the sample manifest has the decoder-lm@1 roles (tokens, positions, last-row logits, one KV sequence state on axis 3),
+  and `rows: all` with `--logits-rows all`.
 Exits nonzero when a check fails. A few seconds.
 """
 
@@ -103,6 +106,25 @@ def main() -> None:
             tail = float(max(kc[:, :, :, pos:].abs().max(), vc[:, :, :, pos:].abs().max()))
             record(f"{name}.runningContract.rowsPastFedZero", tail, 0.0, tail == 0.0)
 
+            # `rows="all"`: one feed returns a row per fed token, each equal to upstream's at that position, and the
+            # cache it leaves is the last-row graph's.
+            every = g.Decoder(cfg, g.load_weights(path), dtype=torch.float32, attention=torch.float32,
+                              storage=torch.float32, logits=torch.float32, context=512, rows="all").eval()
+            ka, va = every.empty_state(48)
+            worst, pos = 0.0, 0
+            for size in [17, 9, 5, 1, 9]:
+                out = g.rows(every, ids[0, pos:pos + size].tolist(), pos, ka, va).numpy()
+                ok = out.shape[0] == size
+                worst = max([worst] + [rel_l2(out[r], want[pos + r]) for r in range(size)]) if ok else float("inf")
+                pos += size
+            kl, vl, at = *decoder.empty_state(48), 0
+            for size in [17, 9, 5, 1, 9]:
+                g.step(decoder, ids[0, at:at + size].tolist(), at, kl, vl)
+                at += size
+            same = bool(torch.equal(ka, kl) and torch.equal(va, vl))
+            record(f"{name}.rowsAll.worstRelL2", worst, LOGITS_BAR, worst <= LOGITS_BAR)
+            record(f"{name}.rowsAll.sameCache", same, True, same)
+
             half = g.Decoder(cfg, g.load_weights(path), context=512).eval()                # the shipped recipe
             kc, vc = half.empty_state(64)
             h = g.step(half, ids[0].tolist(), 0, kc, vc).float().numpy()
@@ -142,6 +164,12 @@ def main() -> None:
              and dec["states"]["sequence"] == [{"tensors": ["keyCache", "valueCache"], "kind": "kv", "seqAxis": 3}]
              and dec["limits"]["prefillChunk"] == g.PREFILL_MAX and doc["tokenizer"]["stop"] == ["<|im_end|>", "<|endoftext|>"])
     record("sampleManifest.roles", roles, True, roles)
+    pin = g.PINS["sources"][0]
+    every = export_qwen3.manifest({}, {"scriptSHA256": {"export_qwen3.py": "0" * 64}, "forgeLockSHA256": "0" * 64}, "macos",
+                                  export_qwen3.precision("float16", "float16", "float32", "float16"), pin, [], "", 512,
+                                  rows="all")
+    rows_all = every["graphs"]["decoder"]["outputs"]["logits"] == {"name": "logits", "rows": "all"}
+    record("sampleManifest.rowsAll", rows_all, True, rows_all)
 
     failed = [c["check"] for c in checks if c["gated"] and not c["passed"]]
     if args.report:

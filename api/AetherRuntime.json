@@ -32266,6 +32266,38 @@
      {
       "children": [
        {
+        "kind": "TypeNominal",
+        "name": "Void",
+        "printedName": "()"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int32",
+          "printedName": "Swift.Int32",
+          "usr": "s:s5Int32V"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[Swift.Int32]",
+        "usr": "s:Sa"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s13AetherRuntime10DraftModelC7prefillyySays5Int32VGYa0A4Core0A5ErrorOYKF",
+      "moduleName": "AetherRuntime",
+      "name": "prefill",
+      "printedName": "prefill(_:)",
+      "throwing": true,
+      "usr": "s:13AetherRuntime10DraftModelC7prefillyySays5Int32VGYa0A4Core0A5ErrorOYKF"
+     },
+     {
+      "children": [
+       {
         "children": [
          {
           "kind": "TypeNominal",
