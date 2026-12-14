@@ -39,9 +39,10 @@ public enum AudioResampler {
             let rate = max(up, down)
             half = 10 * rate
             let taps = Self.lowPass(half: half, cutoff: 1 / Double(rate))
-            var phases = [[Double]](repeating: [], count: up)
-            for r in 0..<up {
-                phases[r] = stride(from: r, through: 2 * half, by: up).map { taps[$0] * Double(up) }
+            let (step, last, scale) = (up, 2 * half, Double(up))
+            var phases = [[Double]](repeating: [], count: step)
+            for r in 0..<step {
+                phases[r] = stride(from: r, through: last, by: step).map { taps[$0] * scale }
             }
             self.phases = phases
         }
