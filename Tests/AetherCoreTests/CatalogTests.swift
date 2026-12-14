@@ -60,10 +60,11 @@ struct CatalogTests {
         // The six M4 JIT exports serve both platforms (qualified on an iPhone 19,4, h19p; docs/DEVICE.md): the iOS
         // variant is the macOS export's files with the `ios` branch's manifest (`variant.platform: ios`), one repo.
         // EmbeddingGemma's repo is gated (a token installs it).
+        // Parakeet TDT (#229) follows the same layout (qualified on an iPhone 19,3, h19p).
         let m4: [(String, DriverID)] = [
             ("depth-anything-3-small", .depthEstimator), ("embeddinggemma-300m", .textEmbedder),
             ("clip-vit-b32", .clipJoint), ("yolox-s", .detectorDense), ("rf-detr-nano", .detectorDetr),
-            ("rf-detr-seg-nano", .detectorDetr),
+            ("rf-detr-seg-nano", .detectorDetr), ("parakeet-tdt-0.6b-v3", .tdtTranscriber),
         ]
         for (id, driver) in m4 {
             let macRef = try ModelRef.resolve(id, for: mac)

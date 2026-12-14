@@ -4,6 +4,11 @@
 
 ### Added
 
+- **Speech recognition on iOS (#229, part 5).** `parakeet-tdt-0.6b-v3` has a catalog `ios` variant: the macOS
+  export's files with the `ios` branch's manifest (`variant.platform: ios`), as for the M4 models. Qualified on an
+  iPhone 18 Pro Max (`iPhone19,3`, `h19p`) by the DeviceGate's new `parakeet` gate: all 16 clips token-exact with
+  the CPU reference, WER 3.05% from features, from audio and long-form (upstream: 3.05%), 156 s of audio in 0.97 s
+  (docs/DEVICE.md).
 - **Long-form speech recognition and `Aether.transcribe` (#229, part 4).** Audio past one 40.96 s window runs in
   windows overlapping by 8 s, each keeping the words that start in its middle; `Aether.transcribe(_:)` installs and
   runs `parakeet-tdt-0.6b-v3` in one call. README and cookbook rows.

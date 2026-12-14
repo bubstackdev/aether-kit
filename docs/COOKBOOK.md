@@ -80,7 +80,7 @@ Each string the phonemizer returns is one segment, synthesized in order.
 ## Speech recognition
 
 ```swift
-// Parakeet TDT 0.6B v3 (macOS): 25 European languages, punctuation and capitals, word times.
+// Parakeet TDT 0.6B v3 (macOS and iOS): 25 European languages, punctuation and capitals, word times.
 let transcript = try await Aether.transcribe(AudioInput(contentsOf: URL(filePath: "/path/to/interview.m4a")))
 for word in transcript.words { print(String(format: "%6.2f", word.start), word.text) }
 
