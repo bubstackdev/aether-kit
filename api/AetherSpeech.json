@@ -5300,6 +5300,3400 @@
         "accessorKind": "get",
         "children": [
          {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Array",
+          "printedName": "[Swift.String]",
+          "usr": "s:Sa"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech13TDTVocabularyV6piecesSaySSGvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech13TDTVocabularyV6piecesSaySSGvg"
+       }
+      ],
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "String",
+          "printedName": "Swift.String",
+          "usr": "s:SS"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[Swift.String]",
+        "usr": "s:Sa"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech13TDTVocabularyV6piecesSaySSGvp",
+      "moduleName": "AetherSpeech",
+      "name": "pieces",
+      "printedName": "pieces",
+      "usr": "s:12AetherSpeech13TDTVocabularyV6piecesSaySSGvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Set",
+          "printedName": "Swift.Set<Swift.Int>",
+          "usr": "s:Sh"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech13TDTVocabularyV7specialShySiGvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech13TDTVocabularyV7specialShySiGvg"
+       }
+      ],
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Set",
+        "printedName": "Swift.Set<Swift.Int>",
+        "usr": "s:Sh"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech13TDTVocabularyV7specialShySiGvp",
+      "moduleName": "AetherSpeech",
+      "name": "special",
+      "printedName": "special",
+      "usr": "s:12AetherSpeech13TDTVocabularyV7specialShySiGvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "String",
+          "printedName": "Swift.String",
+          "usr": "s:SS"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech13TDTVocabularyV12wordBoundarySSvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech13TDTVocabularyV12wordBoundarySSvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "String",
+        "printedName": "Swift.String",
+        "usr": "s:SS"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech13TDTVocabularyV12wordBoundarySSvp",
+      "moduleName": "AetherSpeech",
+      "name": "wordBoundary",
+      "printedName": "wordBoundary",
+      "usr": "s:12AetherSpeech13TDTVocabularyV12wordBoundarySSvp"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "TDTVocabulary",
+        "printedName": "AetherSpeech.TDTVocabulary",
+        "usr": "s:12AetherSpeech13TDTVocabularyV"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "String",
+          "printedName": "Swift.String",
+          "usr": "s:SS"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[Swift.String]",
+        "usr": "s:Sa"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Set",
+        "printedName": "Swift.Set<Swift.Int>",
+        "usr": "s:Sh"
+       },
+       {
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "String",
+        "printedName": "Swift.String",
+        "usr": "s:SS"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Designated",
+      "kind": "Constructor",
+      "mangledName": "$s12AetherSpeech13TDTVocabularyV6pieces7special12wordBoundaryACSaySSG_ShySiGSSt0A4Core0A5ErrorOYKcfc",
+      "moduleName": "AetherSpeech",
+      "name": "init",
+      "printedName": "init(pieces:special:wordBoundary:)",
+      "throwing": true,
+      "usr": "s:12AetherSpeech13TDTVocabularyV6pieces7special12wordBoundaryACSaySSG_ShySiGSSt0A4Core0A5ErrorOYKcfc"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "TDTVocabulary",
+        "printedName": "AetherSpeech.TDTVocabulary",
+        "usr": "s:12AetherSpeech13TDTVocabularyV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "URL",
+        "printedName": "Foundation.URL",
+        "usr": "s:10Foundation3URLV"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Designated",
+      "kind": "Constructor",
+      "mangledName": "$s12AetherSpeech13TDTVocabularyV10contentsOfAC10Foundation3URLV_t0A4Core0A5ErrorOYKcfc",
+      "moduleName": "AetherSpeech",
+      "name": "init",
+      "printedName": "init(contentsOf:)",
+      "throwing": true,
+      "usr": "s:12AetherSpeech13TDTVocabularyV10contentsOfAC10Foundation3URLV_t0A4Core0A5ErrorOYKcfc"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "String",
+        "printedName": "Swift.String",
+        "usr": "s:SS"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "GenericTypeParam",
+        "printedName": "some Swift.Sequence<Swift.Int>"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s12AetherSpeech13TDTVocabularyV4textySSxSTRzSi7ElementRtzlF",
+      "moduleName": "AetherSpeech",
+      "name": "text",
+      "printedName": "text(_:)",
+      "usr": "s:12AetherSpeech13TDTVocabularyV4textySSxSTRzSi7ElementRtzlF"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Bool",
+        "printedName": "Swift.Bool",
+        "usr": "s:Sb"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "TDTVocabulary",
+        "printedName": "AetherSpeech.TDTVocabulary",
+        "usr": "s:12AetherSpeech13TDTVocabularyV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "TDTVocabulary",
+        "printedName": "AetherSpeech.TDTVocabulary",
+        "usr": "s:12AetherSpeech13TDTVocabularyV"
+       }
+      ],
+      "declAttributes": [
+       "Implements"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "implicit": true,
+      "kind": "Function",
+      "mangledName": "$s12AetherSpeech13TDTVocabularyV23__derived_struct_equalsySbAC_ACtFZ",
+      "moduleName": "AetherSpeech",
+      "name": "__derived_struct_equals",
+      "printedName": "__derived_struct_equals(_:_:)",
+      "static": true,
+      "usr": "s:12AetherSpeech13TDTVocabularyV23__derived_struct_equalsySbAC_ACtFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Void",
+        "printedName": "()"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Hasher",
+        "paramValueOwnership": "InOut",
+        "printedName": "Swift.Hasher",
+        "usr": "s:s6HasherV"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "implicit": true,
+      "kind": "Function",
+      "mangledName": "$s12AetherSpeech13TDTVocabularyV4hash4intoys6HasherVz_tF",
+      "moduleName": "AetherSpeech",
+      "name": "hash",
+      "printedName": "hash(into:)",
+      "usr": "s:12AetherSpeech13TDTVocabularyV4hash4intoys6HasherVz_tF"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech13TDTVocabularyV9hashValueSivg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech13TDTVocabularyV9hashValueSivg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declKind": "Var",
+      "implicit": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech13TDTVocabularyV9hashValueSivp",
+      "moduleName": "AetherSpeech",
+      "name": "hashValue",
+      "printedName": "hashValue",
+      "usr": "s:12AetherSpeech13TDTVocabularyV9hashValueSivp"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sSQ",
+      "name": "Equatable",
+      "printedName": "Equatable",
+      "usr": "s:SQ"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sSH",
+      "name": "Hashable",
+      "printedName": "Hashable",
+      "usr": "s:SH"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Struct",
+    "kind": "TypeDecl",
+    "mangledName": "$s12AetherSpeech13TDTVocabularyV",
+    "moduleName": "AetherSpeech",
+    "name": "TDTVocabulary",
+    "printedName": "TDTVocabulary",
+    "usr": "s:12AetherSpeech13TDTVocabularyV"
+   },
+   {
+    "children": [
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "DriverID",
+          "printedName": "AetherCore.DriverID",
+          "usr": "s:10AetherCore8DriverIDV"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech20TDTTranscriberDriverO2id0A4Core0D2IDVvgZ",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "static": true,
+        "usr": "s:12AetherSpeech20TDTTranscriberDriverO2id0A4Core0D2IDVvgZ"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "DriverID",
+        "printedName": "AetherCore.DriverID",
+        "usr": "s:10AetherCore8DriverIDV"
+       }
+      ],
+      "declAttributes": [
+       "HasInitialValue",
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech20TDTTranscriberDriverO2id0A4Core0D2IDVvpZ",
+      "moduleName": "AetherSpeech",
+      "name": "id",
+      "printedName": "id",
+      "static": true,
+      "usr": "s:12AetherSpeech20TDTTranscriberDriverO2id0A4Core0D2IDVvpZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "TranscriberModel",
+        "printedName": "AetherSpeech.TranscriberModel",
+        "usr": "s:12AetherSpeech16TranscriberModelV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "InstalledBundle",
+        "printedName": "AetherCore.InstalledBundle",
+        "usr": "s:10AetherCore15InstalledBundleV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "LoadOptions",
+        "printedName": "AetherRuntime.LoadOptions",
+        "usr": "s:13AetherRuntime11LoadOptionsV"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s12AetherSpeech20TDTTranscriberDriverO4load_7optionsAA16TranscriberModelV0A4Core15InstalledBundleV_0A7Runtime11LoadOptionsVtYaKFZ",
+      "moduleName": "AetherSpeech",
+      "name": "load",
+      "printedName": "load(_:options:)",
+      "static": true,
+      "throwing": true,
+      "usr": "s:12AetherSpeech20TDTTranscriberDriverO4load_7optionsAA16TranscriberModelV0A4Core15InstalledBundleV_0A7Runtime11LoadOptionsVtYaKFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "TranscriberModel",
+        "printedName": "AetherSpeech.TranscriberModel",
+        "usr": "s:12AetherSpeech16TranscriberModelV"
+       }
+      ],
+      "declKind": "TypeAlias",
+      "implicit": true,
+      "kind": "TypeAlias",
+      "mangledName": "$s12AetherSpeech20TDTTranscriberDriverO6Loadeda",
+      "moduleName": "AetherSpeech",
+      "name": "Loaded",
+      "printedName": "Loaded",
+      "usr": "s:12AetherSpeech20TDTTranscriberDriverO6Loadeda"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Transcriber",
+        "printedName": "AetherSpeech.Transcriber",
+        "usr": "s:12AetherSpeech11TranscriberC"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "TranscriberModel",
+        "printedName": "AetherSpeech.TranscriberModel",
+        "usr": "s:12AetherSpeech16TranscriberModelV"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "isFromExtension": true,
+      "kind": "Function",
+      "mangledName": "$s12AetherSpeech20TDTTranscriberDriverO10makeHostedyAA11TranscriberCAA0G5ModelVYaKFZ",
+      "moduleName": "AetherSpeech",
+      "name": "makeHosted",
+      "printedName": "makeHosted(_:)",
+      "static": true,
+      "throwing": true,
+      "usr": "s:12AetherSpeech20TDTTranscriberDriverO10makeHostedyAA11TranscriberCAA0G5ModelVYaKFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Transcriber",
+        "printedName": "AetherSpeech.Transcriber",
+        "usr": "s:12AetherSpeech11TranscriberC"
+       }
+      ],
+      "declKind": "TypeAlias",
+      "implicit": true,
+      "isFromExtension": true,
+      "kind": "TypeAlias",
+      "mangledName": "$s12AetherSpeech20TDTTranscriberDriverO6Hosteda",
+      "moduleName": "AetherSpeech",
+      "name": "Hosted",
+      "printedName": "Hosted",
+      "usr": "s:12AetherSpeech20TDTTranscriberDriverO6Hosteda"
+     }
+    ],
+    "conformances": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Transcriber",
+          "printedName": "AetherSpeech.Transcriber",
+          "usr": "s:12AetherSpeech11TranscriberC"
+         }
+        ],
+        "kind": "TypeWitness",
+        "name": "Hosted",
+        "printedName": "Hosted"
+       }
+      ],
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost12HostedDriverP",
+      "name": "HostedDriver",
+      "printedName": "HostedDriver",
+      "usr": "s:10AetherHost12HostedDriverP"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "TranscriberModel",
+          "printedName": "AetherSpeech.TranscriberModel",
+          "usr": "s:12AetherSpeech16TranscriberModelV"
+         }
+        ],
+        "kind": "TypeWitness",
+        "name": "Loaded",
+        "printedName": "Loaded"
+       }
+      ],
+      "kind": "Conformance",
+      "mangledName": "$s13AetherRuntime11ModelDriverP",
+      "name": "ModelDriver",
+      "printedName": "ModelDriver",
+      "usr": "s:13AetherRuntime11ModelDriverP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Enum",
+    "isEnumExhaustive": true,
+    "kind": "TypeDecl",
+    "mangledName": "$s12AetherSpeech20TDTTranscriberDriverO",
+    "moduleName": "AetherSpeech",
+    "name": "TDTTranscriberDriver",
+    "printedName": "TDTTranscriberDriver",
+    "usr": "s:12AetherSpeech20TDTTranscriberDriverO"
+   },
+   {
+    "children": [
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "InstalledBundle",
+          "printedName": "AetherCore.InstalledBundle",
+          "usr": "s:10AetherCore15InstalledBundleV"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech16TranscriberModelV6bundle0A4Core15InstalledBundleVvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech16TranscriberModelV6bundle0A4Core15InstalledBundleVvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "InstalledBundle",
+        "printedName": "AetherCore.InstalledBundle",
+        "usr": "s:10AetherCore15InstalledBundleV"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech16TranscriberModelV6bundle0A4Core15InstalledBundleVvp",
+      "moduleName": "AetherSpeech",
+      "name": "bundle",
+      "printedName": "bundle",
+      "usr": "s:12AetherSpeech16TranscriberModelV6bundle0A4Core15InstalledBundleVvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Manifest",
+          "printedName": "AetherCore.Manifest",
+          "usr": "s:10AetherCore8ManifestV"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech16TranscriberModelV8manifest0A4Core8ManifestVvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech16TranscriberModelV8manifest0A4Core8ManifestVvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Manifest",
+        "printedName": "AetherCore.Manifest",
+        "usr": "s:10AetherCore8ManifestV"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech16TranscriberModelV8manifest0A4Core8ManifestVvp",
+      "moduleName": "AetherSpeech",
+      "name": "manifest",
+      "printedName": "manifest",
+      "usr": "s:12AetherSpeech16TranscriberModelV8manifest0A4Core8ManifestVvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Device",
+          "printedName": "AetherCore.Device",
+          "usr": "s:10AetherCore6DeviceV"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech16TranscriberModelV6device0A4Core6DeviceVvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech16TranscriberModelV6device0A4Core6DeviceVvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Device",
+        "printedName": "AetherCore.Device",
+        "usr": "s:10AetherCore6DeviceV"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech16TranscriberModelV6device0A4Core6DeviceVvp",
+      "moduleName": "AetherSpeech",
+      "name": "device",
+      "printedName": "device",
+      "usr": "s:12AetherSpeech16TranscriberModelV6device0A4Core6DeviceVvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "PipelineOptions",
+          "printedName": "AetherHost.PipelineOptions",
+          "usr": "s:10AetherHost15PipelineOptionsV"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech16TranscriberModelV7options0A4Host15PipelineOptionsVvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech16TranscriberModelV7options0A4Host15PipelineOptionsVvg"
+       },
+       {
+        "accessorKind": "set",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Void",
+          "printedName": "()"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "PipelineOptions",
+          "printedName": "AetherHost.PipelineOptions",
+          "usr": "s:10AetherHost15PipelineOptionsV"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech16TranscriberModelV7options0A4Host15PipelineOptionsVvs",
+        "moduleName": "AetherSpeech",
+        "name": "Set",
+        "printedName": "Set()",
+        "usr": "s:12AetherSpeech16TranscriberModelV7options0A4Host15PipelineOptionsVvs"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "PipelineOptions",
+        "printedName": "AetherHost.PipelineOptions",
+        "usr": "s:10AetherHost15PipelineOptionsV"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech16TranscriberModelV7options0A4Host15PipelineOptionsVvp",
+      "moduleName": "AetherSpeech",
+      "name": "options",
+      "printedName": "options",
+      "usr": "s:12AetherSpeech16TranscriberModelV7options0A4Host15PipelineOptionsVvp"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Transcriber",
+        "printedName": "AetherSpeech.Transcriber",
+        "usr": "s:12AetherSpeech11TranscriberC"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s12AetherSpeech16TranscriberModelV11transcriberAA0C0CyKF",
+      "moduleName": "AetherSpeech",
+      "name": "transcriber",
+      "printedName": "transcriber()",
+      "throwing": true,
+      "usr": "s:12AetherSpeech16TranscriberModelV11transcriberAA0C0CyKF"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Struct",
+    "kind": "TypeDecl",
+    "mangledName": "$s12AetherSpeech16TranscriberModelV",
+    "moduleName": "AetherSpeech",
+    "name": "TranscriberModel",
+    "printedName": "TranscriberModel",
+    "usr": "s:12AetherSpeech16TranscriberModelV"
+   },
+   {
+    "children": [
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "GPUJob",
+            "printedName": "AetherHost.GPUJob",
+            "usr": "s:10AetherHost6GPUJobC"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Optional",
+          "printedName": "AetherHost.GPUJob?",
+          "usr": "s:Sq"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech20TranscriptionRequestV3job0A4Host6GPUJobCSgvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech20TranscriptionRequestV3job0A4Host6GPUJobCSgvg"
+       },
+       {
+        "accessorKind": "set",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Void",
+          "printedName": "()"
+         },
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "GPUJob",
+            "printedName": "AetherHost.GPUJob",
+            "usr": "s:10AetherHost6GPUJobC"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Optional",
+          "printedName": "AetherHost.GPUJob?",
+          "usr": "s:Sq"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech20TranscriptionRequestV3job0A4Host6GPUJobCSgvs",
+        "moduleName": "AetherSpeech",
+        "name": "Set",
+        "printedName": "Set()",
+        "usr": "s:12AetherSpeech20TranscriptionRequestV3job0A4Host6GPUJobCSgvs"
+       }
+      ],
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "GPUJob",
+          "printedName": "AetherHost.GPUJob",
+          "usr": "s:10AetherHost6GPUJobC"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "AetherHost.GPUJob?",
+        "usr": "s:Sq"
+       }
+      ],
+      "declAttributes": [
+       "HasInitialValue",
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech20TranscriptionRequestV3job0A4Host6GPUJobCSgvp",
+      "moduleName": "AetherSpeech",
+      "name": "job",
+      "printedName": "job",
+      "usr": "s:12AetherSpeech20TranscriptionRequestV3job0A4Host6GPUJobCSgvp"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "TranscriptionRequest",
+        "printedName": "AetherSpeech.TranscriptionRequest",
+        "usr": "s:12AetherSpeech20TranscriptionRequestV"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "GPUJob",
+          "printedName": "AetherHost.GPUJob",
+          "usr": "s:10AetherHost6GPUJobC"
+         }
+        ],
+        "hasDefaultArg": true,
+        "kind": "TypeNominal",
+        "name": "Optional",
+        "printedName": "AetherHost.GPUJob?",
+        "usr": "s:Sq"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Designated",
+      "kind": "Constructor",
+      "mangledName": "$s12AetherSpeech20TranscriptionRequestV3jobAC0A4Host6GPUJobCSg_tcfc",
+      "moduleName": "AetherSpeech",
+      "name": "init",
+      "printedName": "init(job:)",
+      "usr": "s:12AetherSpeech20TranscriptionRequestV3jobAC0A4Host6GPUJobCSg_tcfc"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Bool",
+        "printedName": "Swift.Bool",
+        "usr": "s:Sb"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "TranscriptionRequest",
+        "printedName": "AetherSpeech.TranscriptionRequest",
+        "usr": "s:12AetherSpeech20TranscriptionRequestV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "TranscriptionRequest",
+        "printedName": "AetherSpeech.TranscriptionRequest",
+        "usr": "s:12AetherSpeech20TranscriptionRequestV"
+       }
+      ],
+      "declAttributes": [
+       "Implements"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "implicit": true,
+      "kind": "Function",
+      "mangledName": "$s12AetherSpeech20TranscriptionRequestV23__derived_struct_equalsySbAC_ACtFZ",
+      "moduleName": "AetherSpeech",
+      "name": "__derived_struct_equals",
+      "printedName": "__derived_struct_equals(_:_:)",
+      "static": true,
+      "usr": "s:12AetherSpeech20TranscriptionRequestV23__derived_struct_equalsySbAC_ACtFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Void",
+        "printedName": "()"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Hasher",
+        "paramValueOwnership": "InOut",
+        "printedName": "Swift.Hasher",
+        "usr": "s:s6HasherV"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "implicit": true,
+      "kind": "Function",
+      "mangledName": "$s12AetherSpeech20TranscriptionRequestV4hash4intoys6HasherVz_tF",
+      "moduleName": "AetherSpeech",
+      "name": "hash",
+      "printedName": "hash(into:)",
+      "usr": "s:12AetherSpeech20TranscriptionRequestV4hash4intoys6HasherVz_tF"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech20TranscriptionRequestV9hashValueSivg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech20TranscriptionRequestV9hashValueSivg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declKind": "Var",
+      "implicit": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech20TranscriptionRequestV9hashValueSivp",
+      "moduleName": "AetherSpeech",
+      "name": "hashValue",
+      "printedName": "hashValue",
+      "usr": "s:12AetherSpeech20TranscriptionRequestV9hashValueSivp"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sSQ",
+      "name": "Equatable",
+      "printedName": "Equatable",
+      "usr": "s:SQ"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sSH",
+      "name": "Hashable",
+      "printedName": "Hashable",
+      "usr": "s:SH"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Struct",
+    "kind": "TypeDecl",
+    "mangledName": "$s12AetherSpeech20TranscriptionRequestV",
+    "moduleName": "AetherSpeech",
+    "name": "TranscriptionRequest",
+    "printedName": "TranscriptionRequest",
+    "usr": "s:12AetherSpeech20TranscriptionRequestV"
+   },
+   {
+    "children": [
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "String",
+          "printedName": "Swift.String",
+          "usr": "s:SS"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech14TranscriptWordV4textSSvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech14TranscriptWordV4textSSvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "String",
+        "printedName": "Swift.String",
+        "usr": "s:SS"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech14TranscriptWordV4textSSvp",
+      "moduleName": "AetherSpeech",
+      "name": "text",
+      "printedName": "text",
+      "usr": "s:12AetherSpeech14TranscriptWordV4textSSvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Double",
+          "printedName": "Swift.Double",
+          "usr": "s:Sd"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech14TranscriptWordV5startSdvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech14TranscriptWordV5startSdvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Double",
+        "printedName": "Swift.Double",
+        "usr": "s:Sd"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech14TranscriptWordV5startSdvp",
+      "moduleName": "AetherSpeech",
+      "name": "start",
+      "printedName": "start",
+      "usr": "s:12AetherSpeech14TranscriptWordV5startSdvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Double",
+          "printedName": "Swift.Double",
+          "usr": "s:Sd"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech14TranscriptWordV3endSdvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech14TranscriptWordV3endSdvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Double",
+        "printedName": "Swift.Double",
+        "usr": "s:Sd"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech14TranscriptWordV3endSdvp",
+      "moduleName": "AetherSpeech",
+      "name": "end",
+      "printedName": "end",
+      "usr": "s:12AetherSpeech14TranscriptWordV3endSdvp"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "TranscriptWord",
+        "printedName": "AetherSpeech.TranscriptWord",
+        "usr": "s:12AetherSpeech14TranscriptWordV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "String",
+        "printedName": "Swift.String",
+        "usr": "s:SS"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Double",
+        "printedName": "Swift.Double",
+        "usr": "s:Sd"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Double",
+        "printedName": "Swift.Double",
+        "usr": "s:Sd"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Designated",
+      "kind": "Constructor",
+      "mangledName": "$s12AetherSpeech14TranscriptWordV4text5start3endACSS_S2dtcfc",
+      "moduleName": "AetherSpeech",
+      "name": "init",
+      "printedName": "init(text:start:end:)",
+      "usr": "s:12AetherSpeech14TranscriptWordV4text5start3endACSS_S2dtcfc"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Bool",
+        "printedName": "Swift.Bool",
+        "usr": "s:Sb"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "TranscriptWord",
+        "printedName": "AetherSpeech.TranscriptWord",
+        "usr": "s:12AetherSpeech14TranscriptWordV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "TranscriptWord",
+        "printedName": "AetherSpeech.TranscriptWord",
+        "usr": "s:12AetherSpeech14TranscriptWordV"
+       }
+      ],
+      "declAttributes": [
+       "Implements"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "implicit": true,
+      "kind": "Function",
+      "mangledName": "$s12AetherSpeech14TranscriptWordV23__derived_struct_equalsySbAC_ACtFZ",
+      "moduleName": "AetherSpeech",
+      "name": "__derived_struct_equals",
+      "printedName": "__derived_struct_equals(_:_:)",
+      "static": true,
+      "usr": "s:12AetherSpeech14TranscriptWordV23__derived_struct_equalsySbAC_ACtFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Void",
+        "printedName": "()"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Hasher",
+        "paramValueOwnership": "InOut",
+        "printedName": "Swift.Hasher",
+        "usr": "s:s6HasherV"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "implicit": true,
+      "kind": "Function",
+      "mangledName": "$s12AetherSpeech14TranscriptWordV4hash4intoys6HasherVz_tF",
+      "moduleName": "AetherSpeech",
+      "name": "hash",
+      "printedName": "hash(into:)",
+      "usr": "s:12AetherSpeech14TranscriptWordV4hash4intoys6HasherVz_tF"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech14TranscriptWordV9hashValueSivg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech14TranscriptWordV9hashValueSivg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declKind": "Var",
+      "implicit": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech14TranscriptWordV9hashValueSivp",
+      "moduleName": "AetherSpeech",
+      "name": "hashValue",
+      "printedName": "hashValue",
+      "usr": "s:12AetherSpeech14TranscriptWordV9hashValueSivp"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sSQ",
+      "name": "Equatable",
+      "printedName": "Equatable",
+      "usr": "s:SQ"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sSH",
+      "name": "Hashable",
+      "printedName": "Hashable",
+      "usr": "s:SH"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Struct",
+    "kind": "TypeDecl",
+    "mangledName": "$s12AetherSpeech14TranscriptWordV",
+    "moduleName": "AetherSpeech",
+    "name": "TranscriptWord",
+    "printedName": "TranscriptWord",
+    "usr": "s:12AetherSpeech14TranscriptWordV"
+   },
+   {
+    "children": [
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech15TranscriptTokenV2idSivg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech15TranscriptTokenV2idSivg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech15TranscriptTokenV2idSivp",
+      "moduleName": "AetherSpeech",
+      "name": "id",
+      "printedName": "id",
+      "usr": "s:12AetherSpeech15TranscriptTokenV2idSivp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Double",
+          "printedName": "Swift.Double",
+          "usr": "s:Sd"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech15TranscriptTokenV5startSdvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech15TranscriptTokenV5startSdvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Double",
+        "printedName": "Swift.Double",
+        "usr": "s:Sd"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech15TranscriptTokenV5startSdvp",
+      "moduleName": "AetherSpeech",
+      "name": "start",
+      "printedName": "start",
+      "usr": "s:12AetherSpeech15TranscriptTokenV5startSdvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Double",
+          "printedName": "Swift.Double",
+          "usr": "s:Sd"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech15TranscriptTokenV8durationSdvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech15TranscriptTokenV8durationSdvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Double",
+        "printedName": "Swift.Double",
+        "usr": "s:Sd"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech15TranscriptTokenV8durationSdvp",
+      "moduleName": "AetherSpeech",
+      "name": "duration",
+      "printedName": "duration",
+      "usr": "s:12AetherSpeech15TranscriptTokenV8durationSdvp"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "TranscriptToken",
+        "printedName": "AetherSpeech.TranscriptToken",
+        "usr": "s:12AetherSpeech15TranscriptTokenV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Double",
+        "printedName": "Swift.Double",
+        "usr": "s:Sd"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Double",
+        "printedName": "Swift.Double",
+        "usr": "s:Sd"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Designated",
+      "kind": "Constructor",
+      "mangledName": "$s12AetherSpeech15TranscriptTokenV2id5start8durationACSi_S2dtcfc",
+      "moduleName": "AetherSpeech",
+      "name": "init",
+      "printedName": "init(id:start:duration:)",
+      "usr": "s:12AetherSpeech15TranscriptTokenV2id5start8durationACSi_S2dtcfc"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Bool",
+        "printedName": "Swift.Bool",
+        "usr": "s:Sb"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "TranscriptToken",
+        "printedName": "AetherSpeech.TranscriptToken",
+        "usr": "s:12AetherSpeech15TranscriptTokenV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "TranscriptToken",
+        "printedName": "AetherSpeech.TranscriptToken",
+        "usr": "s:12AetherSpeech15TranscriptTokenV"
+       }
+      ],
+      "declAttributes": [
+       "Implements"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "implicit": true,
+      "kind": "Function",
+      "mangledName": "$s12AetherSpeech15TranscriptTokenV23__derived_struct_equalsySbAC_ACtFZ",
+      "moduleName": "AetherSpeech",
+      "name": "__derived_struct_equals",
+      "printedName": "__derived_struct_equals(_:_:)",
+      "static": true,
+      "usr": "s:12AetherSpeech15TranscriptTokenV23__derived_struct_equalsySbAC_ACtFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Void",
+        "printedName": "()"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Hasher",
+        "paramValueOwnership": "InOut",
+        "printedName": "Swift.Hasher",
+        "usr": "s:s6HasherV"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "implicit": true,
+      "kind": "Function",
+      "mangledName": "$s12AetherSpeech15TranscriptTokenV4hash4intoys6HasherVz_tF",
+      "moduleName": "AetherSpeech",
+      "name": "hash",
+      "printedName": "hash(into:)",
+      "usr": "s:12AetherSpeech15TranscriptTokenV4hash4intoys6HasherVz_tF"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech15TranscriptTokenV9hashValueSivg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech15TranscriptTokenV9hashValueSivg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declKind": "Var",
+      "implicit": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech15TranscriptTokenV9hashValueSivp",
+      "moduleName": "AetherSpeech",
+      "name": "hashValue",
+      "printedName": "hashValue",
+      "usr": "s:12AetherSpeech15TranscriptTokenV9hashValueSivp"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sSQ",
+      "name": "Equatable",
+      "printedName": "Equatable",
+      "usr": "s:SQ"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sSH",
+      "name": "Hashable",
+      "printedName": "Hashable",
+      "usr": "s:SH"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Struct",
+    "kind": "TypeDecl",
+    "mangledName": "$s12AetherSpeech15TranscriptTokenV",
+    "moduleName": "AetherSpeech",
+    "name": "TranscriptToken",
+    "printedName": "TranscriptToken",
+    "usr": "s:12AetherSpeech15TranscriptTokenV"
+   },
+   {
+    "children": [
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "String",
+          "printedName": "Swift.String",
+          "usr": "s:SS"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech17TranscriptSegmentV4textSSvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech17TranscriptSegmentV4textSSvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "String",
+        "printedName": "Swift.String",
+        "usr": "s:SS"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech17TranscriptSegmentV4textSSvp",
+      "moduleName": "AetherSpeech",
+      "name": "text",
+      "printedName": "text",
+      "usr": "s:12AetherSpeech17TranscriptSegmentV4textSSvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Double",
+          "printedName": "Swift.Double",
+          "usr": "s:Sd"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech17TranscriptSegmentV5startSdvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech17TranscriptSegmentV5startSdvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Double",
+        "printedName": "Swift.Double",
+        "usr": "s:Sd"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech17TranscriptSegmentV5startSdvp",
+      "moduleName": "AetherSpeech",
+      "name": "start",
+      "printedName": "start",
+      "usr": "s:12AetherSpeech17TranscriptSegmentV5startSdvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Double",
+          "printedName": "Swift.Double",
+          "usr": "s:Sd"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech17TranscriptSegmentV3endSdvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech17TranscriptSegmentV3endSdvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Double",
+        "printedName": "Swift.Double",
+        "usr": "s:Sd"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech17TranscriptSegmentV3endSdvp",
+      "moduleName": "AetherSpeech",
+      "name": "end",
+      "printedName": "end",
+      "usr": "s:12AetherSpeech17TranscriptSegmentV3endSdvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "TranscriptWord",
+            "printedName": "AetherSpeech.TranscriptWord",
+            "usr": "s:12AetherSpeech14TranscriptWordV"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Array",
+          "printedName": "[AetherSpeech.TranscriptWord]",
+          "usr": "s:Sa"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech17TranscriptSegmentV5wordsSayAA0C4WordVGvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech17TranscriptSegmentV5wordsSayAA0C4WordVGvg"
+       }
+      ],
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "TranscriptWord",
+          "printedName": "AetherSpeech.TranscriptWord",
+          "usr": "s:12AetherSpeech14TranscriptWordV"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[AetherSpeech.TranscriptWord]",
+        "usr": "s:Sa"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech17TranscriptSegmentV5wordsSayAA0C4WordVGvp",
+      "moduleName": "AetherSpeech",
+      "name": "words",
+      "printedName": "words",
+      "usr": "s:12AetherSpeech17TranscriptSegmentV5wordsSayAA0C4WordVGvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "TranscriptToken",
+            "printedName": "AetherSpeech.TranscriptToken",
+            "usr": "s:12AetherSpeech15TranscriptTokenV"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Array",
+          "printedName": "[AetherSpeech.TranscriptToken]",
+          "usr": "s:Sa"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech17TranscriptSegmentV6tokensSayAA0C5TokenVGvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech17TranscriptSegmentV6tokensSayAA0C5TokenVGvg"
+       }
+      ],
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "TranscriptToken",
+          "printedName": "AetherSpeech.TranscriptToken",
+          "usr": "s:12AetherSpeech15TranscriptTokenV"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[AetherSpeech.TranscriptToken]",
+        "usr": "s:Sa"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech17TranscriptSegmentV6tokensSayAA0C5TokenVGvp",
+      "moduleName": "AetherSpeech",
+      "name": "tokens",
+      "printedName": "tokens",
+      "usr": "s:12AetherSpeech17TranscriptSegmentV6tokensSayAA0C5TokenVGvp"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "TranscriptSegment",
+        "printedName": "AetherSpeech.TranscriptSegment",
+        "usr": "s:12AetherSpeech17TranscriptSegmentV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "String",
+        "printedName": "Swift.String",
+        "usr": "s:SS"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Double",
+        "printedName": "Swift.Double",
+        "usr": "s:Sd"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Double",
+        "printedName": "Swift.Double",
+        "usr": "s:Sd"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "TranscriptWord",
+          "printedName": "AetherSpeech.TranscriptWord",
+          "usr": "s:12AetherSpeech14TranscriptWordV"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[AetherSpeech.TranscriptWord]",
+        "usr": "s:Sa"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "TranscriptToken",
+          "printedName": "AetherSpeech.TranscriptToken",
+          "usr": "s:12AetherSpeech15TranscriptTokenV"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[AetherSpeech.TranscriptToken]",
+        "usr": "s:Sa"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Designated",
+      "kind": "Constructor",
+      "mangledName": "$s12AetherSpeech17TranscriptSegmentV4text5start3end5words6tokensACSS_S2dSayAA0C4WordVGSayAA0C5TokenVGtcfc",
+      "moduleName": "AetherSpeech",
+      "name": "init",
+      "printedName": "init(text:start:end:words:tokens:)",
+      "usr": "s:12AetherSpeech17TranscriptSegmentV4text5start3end5words6tokensACSS_S2dSayAA0C4WordVGSayAA0C5TokenVGtcfc"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Bool",
+        "printedName": "Swift.Bool",
+        "usr": "s:Sb"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "TranscriptSegment",
+        "printedName": "AetherSpeech.TranscriptSegment",
+        "usr": "s:12AetherSpeech17TranscriptSegmentV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "TranscriptSegment",
+        "printedName": "AetherSpeech.TranscriptSegment",
+        "usr": "s:12AetherSpeech17TranscriptSegmentV"
+       }
+      ],
+      "declAttributes": [
+       "Implements"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "implicit": true,
+      "kind": "Function",
+      "mangledName": "$s12AetherSpeech17TranscriptSegmentV23__derived_struct_equalsySbAC_ACtFZ",
+      "moduleName": "AetherSpeech",
+      "name": "__derived_struct_equals",
+      "printedName": "__derived_struct_equals(_:_:)",
+      "static": true,
+      "usr": "s:12AetherSpeech17TranscriptSegmentV23__derived_struct_equalsySbAC_ACtFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Void",
+        "printedName": "()"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Hasher",
+        "paramValueOwnership": "InOut",
+        "printedName": "Swift.Hasher",
+        "usr": "s:s6HasherV"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "implicit": true,
+      "kind": "Function",
+      "mangledName": "$s12AetherSpeech17TranscriptSegmentV4hash4intoys6HasherVz_tF",
+      "moduleName": "AetherSpeech",
+      "name": "hash",
+      "printedName": "hash(into:)",
+      "usr": "s:12AetherSpeech17TranscriptSegmentV4hash4intoys6HasherVz_tF"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech17TranscriptSegmentV9hashValueSivg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech17TranscriptSegmentV9hashValueSivg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declKind": "Var",
+      "implicit": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech17TranscriptSegmentV9hashValueSivp",
+      "moduleName": "AetherSpeech",
+      "name": "hashValue",
+      "printedName": "hashValue",
+      "usr": "s:12AetherSpeech17TranscriptSegmentV9hashValueSivp"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sSQ",
+      "name": "Equatable",
+      "printedName": "Equatable",
+      "usr": "s:SQ"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sSH",
+      "name": "Hashable",
+      "printedName": "Hashable",
+      "usr": "s:SH"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Struct",
+    "kind": "TypeDecl",
+    "mangledName": "$s12AetherSpeech17TranscriptSegmentV",
+    "moduleName": "AetherSpeech",
+    "name": "TranscriptSegment",
+    "printedName": "TranscriptSegment",
+    "usr": "s:12AetherSpeech17TranscriptSegmentV"
+   },
+   {
+    "children": [
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "TranscriptSegment",
+            "printedName": "AetherSpeech.TranscriptSegment",
+            "usr": "s:12AetherSpeech17TranscriptSegmentV"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Array",
+          "printedName": "[AetherSpeech.TranscriptSegment]",
+          "usr": "s:Sa"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech10TranscriptV8segmentsSayAA0C7SegmentVGvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech10TranscriptV8segmentsSayAA0C7SegmentVGvg"
+       }
+      ],
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "TranscriptSegment",
+          "printedName": "AetherSpeech.TranscriptSegment",
+          "usr": "s:12AetherSpeech17TranscriptSegmentV"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[AetherSpeech.TranscriptSegment]",
+        "usr": "s:Sa"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech10TranscriptV8segmentsSayAA0C7SegmentVGvp",
+      "moduleName": "AetherSpeech",
+      "name": "segments",
+      "printedName": "segments",
+      "usr": "s:12AetherSpeech10TranscriptV8segmentsSayAA0C7SegmentVGvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Double",
+          "printedName": "Swift.Double",
+          "usr": "s:Sd"
+         }
+        ],
+        "declAttributes": [
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech10TranscriptV8durationSdvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech10TranscriptV8durationSdvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Double",
+        "printedName": "Swift.Double",
+        "usr": "s:Sd"
+       }
+      ],
+      "declAttributes": [
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech10TranscriptV8durationSdvp",
+      "moduleName": "AetherSpeech",
+      "name": "duration",
+      "printedName": "duration",
+      "usr": "s:12AetherSpeech10TranscriptV8durationSdvp"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Transcript",
+        "printedName": "AetherSpeech.Transcript",
+        "usr": "s:12AetherSpeech10TranscriptV"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "TranscriptSegment",
+          "printedName": "AetherSpeech.TranscriptSegment",
+          "usr": "s:12AetherSpeech17TranscriptSegmentV"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[AetherSpeech.TranscriptSegment]",
+        "usr": "s:Sa"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Double",
+        "printedName": "Swift.Double",
+        "usr": "s:Sd"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Designated",
+      "kind": "Constructor",
+      "mangledName": "$s12AetherSpeech10TranscriptV8segments8durationACSayAA0C7SegmentVG_Sdtcfc",
+      "moduleName": "AetherSpeech",
+      "name": "init",
+      "printedName": "init(segments:duration:)",
+      "usr": "s:12AetherSpeech10TranscriptV8segments8durationACSayAA0C7SegmentVG_Sdtcfc"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "String",
+          "printedName": "Swift.String",
+          "usr": "s:SS"
+         }
+        ],
+        "declKind": "Accessor",
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech10TranscriptV4textSSvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech10TranscriptV4textSSvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "String",
+        "printedName": "Swift.String",
+        "usr": "s:SS"
+       }
+      ],
+      "declKind": "Var",
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech10TranscriptV4textSSvp",
+      "moduleName": "AetherSpeech",
+      "name": "text",
+      "printedName": "text",
+      "usr": "s:12AetherSpeech10TranscriptV4textSSvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "TranscriptWord",
+            "printedName": "AetherSpeech.TranscriptWord",
+            "usr": "s:12AetherSpeech14TranscriptWordV"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Array",
+          "printedName": "[AetherSpeech.TranscriptWord]",
+          "usr": "s:Sa"
+         }
+        ],
+        "declKind": "Accessor",
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech10TranscriptV5wordsSayAA0C4WordVGvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech10TranscriptV5wordsSayAA0C4WordVGvg"
+       }
+      ],
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "TranscriptWord",
+          "printedName": "AetherSpeech.TranscriptWord",
+          "usr": "s:12AetherSpeech14TranscriptWordV"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[AetherSpeech.TranscriptWord]",
+        "usr": "s:Sa"
+       }
+      ],
+      "declKind": "Var",
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech10TranscriptV5wordsSayAA0C4WordVGvp",
+      "moduleName": "AetherSpeech",
+      "name": "words",
+      "printedName": "words",
+      "usr": "s:12AetherSpeech10TranscriptV5wordsSayAA0C4WordVGvp"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Bool",
+        "printedName": "Swift.Bool",
+        "usr": "s:Sb"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Transcript",
+        "printedName": "AetherSpeech.Transcript",
+        "usr": "s:12AetherSpeech10TranscriptV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Transcript",
+        "printedName": "AetherSpeech.Transcript",
+        "usr": "s:12AetherSpeech10TranscriptV"
+       }
+      ],
+      "declAttributes": [
+       "Implements"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "implicit": true,
+      "kind": "Function",
+      "mangledName": "$s12AetherSpeech10TranscriptV23__derived_struct_equalsySbAC_ACtFZ",
+      "moduleName": "AetherSpeech",
+      "name": "__derived_struct_equals",
+      "printedName": "__derived_struct_equals(_:_:)",
+      "static": true,
+      "usr": "s:12AetherSpeech10TranscriptV23__derived_struct_equalsySbAC_ACtFZ"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Void",
+        "printedName": "()"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Hasher",
+        "paramValueOwnership": "InOut",
+        "printedName": "Swift.Hasher",
+        "usr": "s:s6HasherV"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "implicit": true,
+      "kind": "Function",
+      "mangledName": "$s12AetherSpeech10TranscriptV4hash4intoys6HasherVz_tF",
+      "moduleName": "AetherSpeech",
+      "name": "hash",
+      "printedName": "hash(into:)",
+      "usr": "s:12AetherSpeech10TranscriptV4hash4intoys6HasherVz_tF"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Int",
+          "printedName": "Swift.Int",
+          "usr": "s:Si"
+         }
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech10TranscriptV9hashValueSivg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech10TranscriptV9hashValueSivg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Int",
+        "printedName": "Swift.Int",
+        "usr": "s:Si"
+       }
+      ],
+      "declKind": "Var",
+      "implicit": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech10TranscriptV9hashValueSivp",
+      "moduleName": "AetherSpeech",
+      "name": "hashValue",
+      "printedName": "hashValue",
+      "usr": "s:12AetherSpeech10TranscriptV9hashValueSivp"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sSQ",
+      "name": "Equatable",
+      "printedName": "Equatable",
+      "usr": "s:SQ"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sSH",
+      "name": "Hashable",
+      "printedName": "Hashable",
+      "usr": "s:SH"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     }
+    ],
+    "declKind": "Struct",
+    "kind": "TypeDecl",
+    "mangledName": "$s12AetherSpeech10TranscriptV",
+    "moduleName": "AetherSpeech",
+    "name": "Transcript",
+    "printedName": "Transcript",
+    "usr": "s:12AetherSpeech10TranscriptV"
+   },
+   {
+    "children": [
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "PipelineOptions",
+        "printedName": "AetherHost.PipelineOptions",
+        "usr": "s:10AetherHost15PipelineOptionsV"
+       }
+      ],
+      "declKind": "TypeAlias",
+      "kind": "TypeAlias",
+      "mangledName": "$s12AetherSpeech11TranscriberC7Optionsa",
+      "moduleName": "AetherSpeech",
+      "name": "Options",
+      "printedName": "Options",
+      "usr": "s:12AetherSpeech11TranscriberC7Optionsa"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "TranscriptionRequest",
+        "printedName": "AetherSpeech.TranscriptionRequest",
+        "usr": "s:12AetherSpeech20TranscriptionRequestV"
+       }
+      ],
+      "declKind": "TypeAlias",
+      "kind": "TypeAlias",
+      "mangledName": "$s12AetherSpeech11TranscriberC7Requesta",
+      "moduleName": "AetherSpeech",
+      "name": "Request",
+      "printedName": "Request",
+      "usr": "s:12AetherSpeech11TranscriberC7Requesta"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Manifest",
+          "printedName": "AetherCore.Manifest",
+          "usr": "s:10AetherCore8ManifestV"
+         }
+        ],
+        "declAttributes": [
+         "Final",
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech11TranscriberC8manifest0A4Core8ManifestVvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech11TranscriberC8manifest0A4Core8ManifestVvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Manifest",
+        "printedName": "AetherCore.Manifest",
+        "usr": "s:10AetherCore8ManifestV"
+       }
+      ],
+      "declAttributes": [
+       "Final",
+       "Nonisolated",
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech11TranscriberC8manifest0A4Core8ManifestVvp",
+      "moduleName": "AetherSpeech",
+      "name": "manifest",
+      "printedName": "manifest",
+      "usr": "s:12AetherSpeech11TranscriberC8manifest0A4Core8ManifestVvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "PipelineOptions",
+            "printedName": "AetherHost.PipelineOptions",
+            "usr": "s:10AetherHost15PipelineOptionsV"
+           }
+          ],
+          "kind": "TypeNameAlias",
+          "name": "Options",
+          "printedName": "AetherSpeech.Transcriber.Options"
+         }
+        ],
+        "declAttributes": [
+         "Final",
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech11TranscriberC7options0A4Host15PipelineOptionsVvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech11TranscriberC7options0A4Host15PipelineOptionsVvg"
+       }
+      ],
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "PipelineOptions",
+          "printedName": "AetherHost.PipelineOptions",
+          "usr": "s:10AetherHost15PipelineOptionsV"
+         }
+        ],
+        "kind": "TypeNameAlias",
+        "name": "Options",
+        "printedName": "AetherSpeech.Transcriber.Options"
+       }
+      ],
+      "declAttributes": [
+       "Final",
+       "Nonisolated",
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech11TranscriberC7options0A4Host15PipelineOptionsVvp",
+      "moduleName": "AetherSpeech",
+      "name": "options",
+      "printedName": "options",
+      "usr": "s:12AetherSpeech11TranscriberC7options0A4Host15PipelineOptionsVvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "TDT",
+          "printedName": "AetherCore.Manifest.TDT",
+          "usr": "s:10AetherCore8ManifestV3TDTV"
+         }
+        ],
+        "declAttributes": [
+         "Final",
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech11TranscriberC3tdt0A4Core8ManifestV3TDTVvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech11TranscriberC3tdt0A4Core8ManifestV3TDTVvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "TDT",
+        "printedName": "AetherCore.Manifest.TDT",
+        "usr": "s:10AetherCore8ManifestV3TDTV"
+       }
+      ],
+      "declAttributes": [
+       "Final",
+       "Nonisolated",
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech11TranscriberC3tdt0A4Core8ManifestV3TDTVvp",
+      "moduleName": "AetherSpeech",
+      "name": "tdt",
+      "printedName": "tdt",
+      "usr": "s:12AetherSpeech11TranscriberC3tdt0A4Core8ManifestV3TDTVvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "TDTVocabulary",
+          "printedName": "AetherSpeech.TDTVocabulary",
+          "usr": "s:12AetherSpeech13TDTVocabularyV"
+         }
+        ],
+        "declAttributes": [
+         "Final",
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech11TranscriberC10vocabularyAA13TDTVocabularyVvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech11TranscriberC10vocabularyAA13TDTVocabularyVvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "TDTVocabulary",
+        "printedName": "AetherSpeech.TDTVocabulary",
+        "usr": "s:12AetherSpeech13TDTVocabularyV"
+       }
+      ],
+      "declAttributes": [
+       "Final",
+       "Nonisolated",
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech11TranscriberC10vocabularyAA13TDTVocabularyVvp",
+      "moduleName": "AetherSpeech",
+      "name": "vocabulary",
+      "printedName": "vocabulary",
+      "usr": "s:12AetherSpeech11TranscriberC10vocabularyAA13TDTVocabularyVvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "LogMelSpectrogram",
+          "printedName": "AetherRuntime.LogMelSpectrogram",
+          "usr": "s:13AetherRuntime17LogMelSpectrogramV"
+         }
+        ],
+        "declAttributes": [
+         "Final",
+         "Transparent"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech11TranscriberC11spectrogram0A7Runtime17LogMelSpectrogramVvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech11TranscriberC11spectrogram0A7Runtime17LogMelSpectrogramVvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "LogMelSpectrogram",
+        "printedName": "AetherRuntime.LogMelSpectrogram",
+        "usr": "s:13AetherRuntime17LogMelSpectrogramV"
+       }
+      ],
+      "declAttributes": [
+       "Final",
+       "Nonisolated",
+       "HasStorage"
+      ],
+      "declKind": "Var",
+      "hasStorage": true,
+      "isLet": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech11TranscriberC11spectrogram0A7Runtime17LogMelSpectrogramVvp",
+      "moduleName": "AetherSpeech",
+      "name": "spectrogram",
+      "printedName": "spectrogram",
+      "usr": "s:12AetherSpeech11TranscriberC11spectrogram0A7Runtime17LogMelSpectrogramVvp"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Transcriber",
+        "printedName": "AetherSpeech.Transcriber",
+        "usr": "s:12AetherSpeech11TranscriberC"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "InstalledBundle",
+        "printedName": "AetherCore.InstalledBundle",
+        "usr": "s:10AetherCore15InstalledBundleV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Manifest",
+        "printedName": "AetherCore.Manifest",
+        "usr": "s:10AetherCore8ManifestV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "Device",
+        "printedName": "AetherCore.Device",
+        "usr": "s:10AetherCore6DeviceV"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "PipelineOptions",
+          "printedName": "AetherHost.PipelineOptions",
+          "usr": "s:10AetherHost15PipelineOptionsV"
+         }
+        ],
+        "hasDefaultArg": true,
+        "kind": "TypeNameAlias",
+        "name": "Options",
+        "printedName": "AetherSpeech.Transcriber.Options"
+       }
+      ],
+      "declKind": "Constructor",
+      "init_kind": "Convenience",
+      "kind": "Constructor",
+      "mangledName": "$s12AetherSpeech11TranscriberC6bundle8manifest6device7optionsAC0A4Core15InstalledBundleV_AH8ManifestVAH6DeviceV0A4Host15PipelineOptionsVtAH0A5ErrorOYKcfc",
+      "moduleName": "AetherSpeech",
+      "name": "init",
+      "printedName": "init(bundle:manifest:device:options:)",
+      "throwing": true,
+      "usr": "s:12AetherSpeech11TranscriberC6bundle8manifest6device7optionsAC0A4Core15InstalledBundleV_AH8ManifestVAH6DeviceV0A4Host15PipelineOptionsVtAH0A5ErrorOYKcfc"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "Double",
+          "printedName": "Swift.Double",
+          "usr": "s:Sd"
+         }
+        ],
+        "declKind": "Accessor",
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech11TranscriberC13windowSecondsSdvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech11TranscriberC13windowSecondsSdvg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Double",
+        "printedName": "Swift.Double",
+        "usr": "s:Sd"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Var",
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech11TranscriberC13windowSecondsSdvp",
+      "moduleName": "AetherSpeech",
+      "name": "windowSeconds",
+      "printedName": "windowSeconds",
+      "usr": "s:12AetherSpeech11TranscriberC13windowSecondsSdvp"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "children": [
+           {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+           }
+          ],
+          "kind": "TypeNominal",
+          "name": "Array",
+          "printedName": "[Swift.String]",
+          "usr": "s:Sa"
+         }
+        ],
+        "declKind": "Accessor",
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech11TranscriberC13residentRolesSaySSGvg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech11TranscriberC13residentRolesSaySSGvg"
+       }
+      ],
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "String",
+          "printedName": "Swift.String",
+          "usr": "s:SS"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "Array",
+        "printedName": "[Swift.String]",
+        "usr": "s:Sa"
+       }
+      ],
+      "declKind": "Var",
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech11TranscriberC13residentRolesSaySSGvp",
+      "moduleName": "AetherSpeech",
+      "name": "residentRoles",
+      "printedName": "residentRoles",
+      "usr": "s:12AetherSpeech11TranscriberC13residentRolesSaySSGvp"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "TranscriptSegment",
+          "printedName": "AetherSpeech.TranscriptSegment",
+          "usr": "s:12AetherSpeech17TranscriptSegmentV"
+         },
+         {
+          "kind": "TypeNominal",
+          "name": "Error",
+          "printedName": "any Swift.Error",
+          "usr": "s:s5ErrorP"
+         }
+        ],
+        "kind": "TypeNominal",
+        "name": "AsyncThrowingStream",
+        "printedName": "_Concurrency.AsyncThrowingStream<AetherSpeech.TranscriptSegment, any Swift.Error>",
+        "usr": "s:Scs"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "AudioInput",
+        "printedName": "AetherRuntime.AudioInput",
+        "usr": "s:13AetherRuntime10AudioInputV"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "TranscriptionRequest",
+          "printedName": "AetherSpeech.TranscriptionRequest",
+          "usr": "s:12AetherSpeech20TranscriptionRequestV"
+         }
+        ],
+        "hasDefaultArg": true,
+        "kind": "TypeNameAlias",
+        "name": "Request",
+        "printedName": "AetherSpeech.Transcriber.Request"
+       }
+      ],
+      "declAttributes": [
+       "Nonisolated"
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s12AetherSpeech11TranscriberC10transcribeyScsyAA17TranscriptSegmentVs5Error_pG0A7Runtime10AudioInputV_AA20TranscriptionRequestVtF",
+      "moduleName": "AetherSpeech",
+      "name": "transcribe",
+      "printedName": "transcribe(_:_:)",
+      "usr": "s:12AetherSpeech11TranscriberC10transcribeyScsyAA17TranscriptSegmentVs5Error_pG0A7Runtime10AudioInputV_AA20TranscriptionRequestVtF"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Transcript",
+        "printedName": "AetherSpeech.Transcript",
+        "usr": "s:12AetherSpeech10TranscriptV"
+       },
+       {
+        "kind": "TypeNominal",
+        "name": "AudioInput",
+        "printedName": "AetherRuntime.AudioInput",
+        "usr": "s:13AetherRuntime10AudioInputV"
+       },
+       {
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "TranscriptionRequest",
+          "printedName": "AetherSpeech.TranscriptionRequest",
+          "usr": "s:12AetherSpeech20TranscriptionRequestV"
+         }
+        ],
+        "hasDefaultArg": true,
+        "kind": "TypeNameAlias",
+        "name": "Request",
+        "printedName": "AetherSpeech.Transcriber.Request"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s12AetherSpeech11TranscriberC10transcriptyAA10TranscriptV0A7Runtime10AudioInputV_AA20TranscriptionRequestVtYaKF",
+      "moduleName": "AetherSpeech",
+      "name": "transcript",
+      "printedName": "transcript(_:_:)",
+      "throwing": true,
+      "usr": "s:12AetherSpeech11TranscriberC10transcriptyAA10TranscriptV0A7Runtime10AudioInputV_AA20TranscriptionRequestVtYaKF"
+     },
+     {
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "Void",
+        "printedName": "()"
+       }
+      ],
+      "declKind": "Func",
+      "funcSelfKind": "NonMutating",
+      "kind": "Function",
+      "mangledName": "$s12AetherSpeech11TranscriberC6unloadyyYaF",
+      "moduleName": "AetherSpeech",
+      "name": "unload",
+      "printedName": "unload()",
+      "usr": "s:12AetherSpeech11TranscriberC6unloadyyYaF"
+     },
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
+          "kind": "TypeNominal",
+          "name": "UnownedSerialExecutor",
+          "printedName": "_Concurrency.UnownedSerialExecutor",
+          "usr": "s:Sce"
+         }
+        ],
+        "declAttributes": [
+         "Final"
+        ],
+        "declKind": "Accessor",
+        "implicit": true,
+        "kind": "Accessor",
+        "mangledName": "$s12AetherSpeech11TranscriberC15unownedExecutorScevg",
+        "moduleName": "AetherSpeech",
+        "name": "Get",
+        "printedName": "Get()",
+        "usr": "s:12AetherSpeech11TranscriberC15unownedExecutorScevg"
+       }
+      ],
+      "children": [
+       {
+        "kind": "TypeNominal",
+        "name": "UnownedSerialExecutor",
+        "printedName": "_Concurrency.UnownedSerialExecutor",
+        "usr": "s:Sce"
+       }
+      ],
+      "declAttributes": [
+       "Final",
+       "Nonisolated",
+       "Semantics"
+      ],
+      "declKind": "Var",
+      "implicit": true,
+      "kind": "Var",
+      "mangledName": "$s12AetherSpeech11TranscriberC15unownedExecutorScevp",
+      "moduleName": "AetherSpeech",
+      "name": "unownedExecutor",
+      "printedName": "unownedExecutor",
+      "usr": "s:12AetherSpeech11TranscriberC15unownedExecutorScevp"
+     }
+    ],
+    "conformances": [
+     {
+      "kind": "Conformance",
+      "mangledName": "$s10AetherHost11HostedModelP",
+      "name": "HostedModel",
+      "printedName": "HostedModel",
+      "usr": "s:10AetherHost11HostedModelP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8CopyableP",
+      "name": "Copyable",
+      "printedName": "Copyable",
+      "usr": "s:s8CopyableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss9EscapableP",
+      "name": "Escapable",
+      "printedName": "Escapable",
+      "usr": "s:s9EscapableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss8SendableP",
+      "name": "Sendable",
+      "printedName": "Sendable",
+      "usr": "s:s8SendableP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$ss16SendableMetatypeP",
+      "name": "SendableMetatype",
+      "printedName": "SendableMetatype",
+      "usr": "s:s16SendableMetatypeP"
+     },
+     {
+      "kind": "Conformance",
+      "mangledName": "$sScA",
+      "name": "Actor",
+      "printedName": "Actor",
+      "usr": "s:ScA"
+     }
+    ],
+    "declKind": "Class",
+    "hasMissingDesignatedInitializers": true,
+    "kind": "TypeDecl",
+    "mangledName": "$s12AetherSpeech11TranscriberC",
+    "moduleName": "AetherSpeech",
+    "name": "Transcriber",
+    "printedName": "Transcriber",
+    "usr": "s:12AetherSpeech11TranscriberC"
+   },
+   {
+    "children": [
+     {
+      "accessors": [
+       {
+        "accessorKind": "get",
+        "children": [
+         {
           "kind": "TypeNominal",
           "name": "Registry",
           "printedName": "AetherRuntime.Registry",
