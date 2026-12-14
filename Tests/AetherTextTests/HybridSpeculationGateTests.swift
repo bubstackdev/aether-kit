@@ -14,6 +14,11 @@ private let hybridSpeculationGateEnabled = ProcessInfo.processInfo.environment["
 ///         scripts/gpu-lease -- swift test -c release -Xswiftc -enable-testing --scratch-path .build-release \
 ///         --no-parallel --filter HybridSpeculationGateTests
 ///
+/// 2026-12-14, M-series Mac (64 GB), release, Qwen3.5 0.8B (8-bit) drafting for Qwen3.6 27B text rows-all: greedy
+/// 20.9 tok/s plain, 22.7 / 22.1 / 20.3 tok/s with 2 / 3 / 4 draft tokens (acceptance 0.32–0.79 by prompt; copy edits
+/// 27–31 tok/s); sampled (temperature 0.7, top-p 0.9) 17.2 → 18.3 tok/s at k = 3. A feed of 1–5 tokens costs 48–57 ms
+/// against a 50 ms step; a checkpoint and a rollback about 5 ms together.
+///
 /// **The bar.** As `SpeculationGateTests`: no fallback, and every speculative greedy reply equals the plain one up to a
 /// near tie of the target's (top-1 minus top-2 below 0.1). Across a conversation the target keeps reusing its prefix.
 /// Speed and acceptance are printed (`GATE hybrid-spec …`), not gated.

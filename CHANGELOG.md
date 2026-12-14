@@ -78,7 +78,9 @@
   no copy. The kept tokens ride along in the next verification feed rather than costing a feed of their own. An
   engine whose graph takes one token at a time falls back to its own decode.
   `Forge/qwen3_5/export_qwen3_5.py --text-only --logits-rows all` exports a Qwen3.5/3.6 decoder that returns every fed
-  row. API-additive. (#225)
+  row. `HybridSpeculationGateTests`: Qwen3.5 0.8B drafting for Qwen3.6 27B keeps the target's replies (up to near
+  ties); greedy went from 20.9 to 22.7 tok/s overall (k = 2; copy edits 27–31 tok/s), sampled from 17.2 to 18.3 tok/s
+  (k = 3). API-additive. (#225)
 
 ## 0.3.0 — 2026-12-04
 
