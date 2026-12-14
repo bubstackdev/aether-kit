@@ -921,12 +921,15 @@ final class DecoderCore {
 
     /// One step at the current position after a reload, so the model's memory arrives now and not in the next
     /// request's prefill. The position, and every row below it, stay as they were: the row it writes is past the
-    /// position and the next feed overwrites it. Attention-only models (a recurrent state would advance); skipped at
-    /// capacity or while the image state is stale.
+    /// position and the next feed overwrites it. A hybrid's recurrent states, which the step advances, go back to a
+    /// checkpoint taken before it. Skipped at capacity, while the image state is stale, or while the recurrent state
+    /// ran past the position.
     func warmAfterReload() async throws(AetherError) {
-        guard !hasRecurrentState, imageStateStaleFrom == nil, position < maxCapacity else { return }
+        guard imageStateStaleFrom == nil, position < maxCapacity, !stateAhead else { return }
         let at = position
+        let saved = hasRecurrentState ? try checkpoint() : nil
         _ = try await feed([padToken >= 0 && Int(padToken) < vocab ? padToken : 0], select: .none)
+        if let saved { try rollback(to: saved) }
         position = at
     }
 

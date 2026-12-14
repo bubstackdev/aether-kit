@@ -20,6 +20,8 @@ targets:
         product: AetherVision
       - package: Aether
         product: AetherEmbeddings
+      - package: Aether
+        product: AetherText
     entitlements:
       path: Sources/DeviceGate.entitlements
       properties:

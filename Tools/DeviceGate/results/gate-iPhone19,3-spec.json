@@ -1,0 +1,52 @@
+{
+  "architecture" : "h19p",
+  "availableAtLaunchMB" : 6135,
+  "bundles" : {
+    "qwen3.5-0.8b-mtp" : "ef10faf8106c119eeec628356f7ee6b82f7a0da47094cea4fe60ec01b131bcc7"
+  },
+  "checks" : [
+    {
+      "detail" : "variant.platform ios, outputs [\"draft\", \"logits\"]",
+      "name" : "spec.manifest",
+      "passed" : true
+    },
+    {
+      "detail" : "DraftModel(multiTokenPredictionOf:) accepted the export",
+      "name" : "spec.head",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "spec.greedy.noFallback",
+      "passed" : true
+    },
+    {
+      "detail" : "5 of 5 identical",
+      "name" : "spec.greedy.sameReplies",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "spec.sampled.noFallback",
+      "passed" : true
+    }
+  ],
+  "device" : "iPhone19,3",
+  "finished" : true,
+  "gates" : [
+    "spec"
+  ],
+  "measurements" : {
+    "spec.greedy.acceptance" : 0.7809187279151943,
+    "spec.greedy.mtpTokPerS" : 81.80645408443307,
+    "spec.greedy.plainTokPerS" : 57.13928475849514,
+    "spec.reloads" : 4,
+    "spec.sampled.acceptance" : 0.7080979284369114,
+    "spec.sampled.mtpTokPerS" : 57.80210038782453,
+    "spec.sampled.plainTokPerS" : 48.99062145512718
+  },
+  "placement" : [
+
+  ],
+  "runID" : "run-20261214-124344-70891"
+}
