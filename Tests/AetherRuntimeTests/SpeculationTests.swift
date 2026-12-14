@@ -254,4 +254,48 @@ struct SpeculationTests {
             _ = try SpeculativeGreedyDecoder(target: target, draft: draft, draftTokens: 0, context: [], first: 1, limit: 4)
         }
     }
+
+    // MARK: - An MTP head as the draft
+
+    static func headTarget(_ head: @escaping @Sendable ([Int32]) -> Int32, recurrent: Bool = false) async throws -> DecoderEngine {
+        var c = FakeLM.Config(recurrent: recurrent)
+        c.head = head
+        return try await T.engine(c).0
+    }
+
+    /// The head guesses the token after next from the context and the next token: right is the target's own pick.
+    @Test(arguments: [false, true]) func anMTPHeadKeepsTheTargetsGreedyOutput(recurrent: Bool) async throws {
+        let prompt = T.prompt(29)
+        for wrong in [{ (_: [Int32]) in false }, { $0.count % 3 == 0 }, { _ in true }] as [@Sendable ([Int32]) -> Bool] {
+            let target = try await Self.headTarget(Self.draftPredict(wrong: wrong), recurrent: recurrent)
+            let draft = try DraftModel(multiTokenPredictionOf: target)
+            let run = try await Self.speculate(target, draft, prompt: prompt, k: 3, limit: 30)
+            #expect([run.first] + run.tokens == Self.reference(prompt, count: 31))
+            #expect(await target.position == prompt.count + run.tokens.count)
+            #expect(run.summary.fallback == nil)
+            #expect(run.summary.accepted + run.summary.rounds == run.tokens.count)
+            #expect(run.summary.drafted <= run.summary.rounds)
+        }
+        // Always right: after the first round (no draft yet) every round checks one token and keeps it.
+        let target = try await Self.headTarget(Self.target, recurrent: recurrent)
+        let run = try await Self.speculate(target, try DraftModel(multiTokenPredictionOf: target), prompt: prompt, k: 3, limit: 21)
+        #expect(run.summary.rounds == 11)
+        #expect(run.summary.drafted == 10 && run.summary.accepted == 10)
+        // Always wrong: a round after a rejection has no draft, so half the rounds check one.
+        let wrongTarget = try await Self.headTarget(Self.draftPredict(wrong: { _ in true }), recurrent: recurrent)
+        let wrongRun = try await Self.speculate(wrongTarget, try DraftModel(multiTokenPredictionOf: wrongTarget), prompt: prompt,
+                                                k: 3, limit: 20)
+        #expect(wrongRun.summary.accepted == 0 && wrongRun.summary.rounds == 20)
+    }
+
+    @Test func anMTPHeadDraftsOnlyForItsOwnModel() async throws {
+        let (plain, _) = try await Self.engines(draft: Self.target)
+        #expect(throws: AetherError.self) { _ = try DraftModel(multiTokenPredictionOf: plain) }
+        let a = try await Self.headTarget(Self.target)
+        let b = try await Self.headTarget(Self.target)
+        let draft = try DraftModel(multiTokenPredictionOf: a)
+        #expect(throws: AetherError.self) {
+            _ = try SpeculativeGreedyDecoder(target: b, draft: draft, draftTokens: 1, context: [1], first: 2, limit: 4)
+        }
+    }
 }

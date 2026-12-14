@@ -16,7 +16,8 @@ checks, in float32:
 - `TextDecoder` (the `--text-only` graph, no image inputs) gives upstream's text-only logits the same way, on an untied
   and on a tied-embedding model (Qwen3.5-0.8B ties its head to the embedding); its `StaticCalls` (`--step-function`)
   the same, fed as the runtime feeds a two-function graph (whole CALL_TOKENS chunks to prefill, the rest one at a time);
-  with `rows="all"` it gives upstream's logits at every fed position.
+  with `rows="all"` it gives upstream's logits at every fed position, and with an MTP head (random `mtp.*` weights)
+  each row's draft token equals a plain reference of the head.
 Exits nonzero on a failure. A few seconds.
 """
 from __future__ import annotations
@@ -281,6 +282,7 @@ def text_only(model, name: str, check) -> None:
         i += n
     check(f"text.{name}.rowsAll.shape", shapes)
     check(f"text.{name}.rowsAll.worstRelL2", worst <= 1e-4, worst)
+    mtp_drafts(model, name, ids32, out, check)
     past, row = out.past_key_values, out.logits[0, -1]
     for step in range(3):
         token = int(row.argmax())
@@ -294,6 +296,88 @@ def text_only(model, name: str, check) -> None:
                        *two)[0, 0].numpy()
         check(f"text.{name}.twoFunctions.step{step}.relL2", qg.rel_l2(mine, row.numpy()) <= 1e-4,
               qg.rel_l2(mine, row.numpy()))
+
+
+def random_mtp(cfg, seed: int = 3) -> dict[str, torch.Tensor]:
+    """`mtp.*` tensors (names without the prefix) with the checkpoints' layout, random."""
+    g = torch.Generator().manual_seed(seed)
+    h, heads, kv, hd, inter = cfg.hidden_size, cfg.num_attention_heads, cfg.num_key_value_heads, cfg.head_dim, \
+        cfg.intermediate_size
+
+    def r(*shape, scale=0.08):
+        return torch.randn(*shape, generator=g) * scale
+    return {"fc.weight": r(h, 2 * h), "layers.0.self_attn.q_proj.weight": r(2 * heads * hd, h),
+            "layers.0.self_attn.k_proj.weight": r(kv * hd, h), "layers.0.self_attn.v_proj.weight": r(kv * hd, h),
+            "layers.0.self_attn.o_proj.weight": r(h, heads * hd), "layers.0.self_attn.q_norm.weight": r(hd),
+            "layers.0.self_attn.k_norm.weight": r(hd), "layers.0.mlp.gate_proj.weight": r(inter, h),
+            "layers.0.mlp.up_proj.weight": r(inter, h), "layers.0.mlp.down_proj.weight": r(h, inter),
+            "layers.0.input_layernorm.weight": r(h), "layers.0.post_attention_layernorm.weight": r(h),
+            "norm.weight": r(h), "pre_fc_norm_embedding.weight": r(h), "pre_fc_norm_hidden.weight": r(h)}
+
+
+def mtp_drafts(model, name: str, ids32, out, check) -> None:
+    """`TextDecoder(mtp=...)` (`--mtp`): fed in irregular calls, each row's `draft_tokens` equals a plain reference of
+    the head over the whole sequence, where a row's next token is the fed token after it in its call and the last row
+    of a call takes its own argmax; the logits are unchanged by the head."""
+    import torch.nn.functional as F
+
+    cfg = model.config.text_config
+    weights = random_mtp(cfg)
+    lm = model.model.language_model
+    captured = {}
+    hook = lm.norm.register_forward_hook(lambda mod, inp, o: captured.update(post=o[0]))
+    model.model.rope_deltas = None
+    model(input_ids=ids32.long())
+    hook.remove()
+    hidden = captured["post"]
+    length = ids32.shape[1]
+    sizes = [qg.CALL_TOKENS, 5, 1, 3, qg.CALL_TOKENS, length - 2 * qg.CALL_TOKENS - 11, 2]
+    argmax = out.logits[0].argmax(-1)
+    nxt, i = [], 0
+    for n in sizes:
+        for r in range(n):
+            nxt.append(int(ids32[0, i + r + 1]) if r < n - 1 else int(argmax[i + r]))
+        i += n
+    nxt = torch.tensor(nxt)
+
+    def norm(x, key):
+        return qg.rms_norm_plus_one(x, weights[key], cfg.rms_norm_eps)
+    e = norm(F.embedding(nxt, lm.embed_tokens.weight), "pre_fc_norm_embedding.weight")
+    x = F.linear(torch.cat([e, norm(hidden, "pre_fc_norm_hidden.weight")], -1), weights["fc.weight"])
+    a = norm(x, "layers.0.input_layernorm.weight")
+    heads, kv, hd = cfg.num_attention_heads, cfg.num_key_value_heads, cfg.head_dim
+    q, gate = F.linear(a, weights["layers.0.self_attn.q_proj.weight"]).view(length, heads, 2 * hd).chunk(2, -1)
+    q = norm(q, "layers.0.self_attn.q_norm.weight").transpose(0, 1)
+    k = norm(F.linear(a, weights["layers.0.self_attn.k_proj.weight"]).view(length, kv, hd),
+             "layers.0.self_attn.k_norm.weight").transpose(0, 1)
+    v = F.linear(a, weights["layers.0.self_attn.v_proj.weight"]).view(length, kv, hd).transpose(0, 1)
+    freqs = torch.arange(length).float()[:, None] * lm.rotary_emb.inv_freq.float()[None]
+    emb = torch.cat([freqs, freqs], -1)
+    cos, sin = emb.cos(), emb.sin()
+    rd = cos.shape[-1]
+    q = torch.cat([q[..., :rd] * cos + qg.rotate_half(q[..., :rd]) * sin, q[..., rd:]], -1)
+    k = torch.cat([k[..., :rd] * cos + qg.rotate_half(k[..., :rd]) * sin, k[..., rd:]], -1)
+    att = F.scaled_dot_product_attention(q[None], k[None], v[None], is_causal=True, enable_gqa=True)[0]
+    att = att.transpose(0, 1).reshape(length, -1) * torch.sigmoid(gate.reshape(length, -1))
+    x = x + F.linear(att, weights["layers.0.self_attn.o_proj.weight"])
+    m = norm(x, "layers.0.post_attention_layernorm.weight")
+    x = x + F.linear(F.silu(F.linear(m, weights["layers.0.mlp.gate_proj.weight"]))
+                     * F.linear(m, weights["layers.0.mlp.up_proj.weight"]), weights["layers.0.mlp.down_proj.weight"])
+    want = model.lm_head(norm(x, "norm.weight")).argmax(-1)
+
+    decoder = qg.TextDecoder(model, dtype=torch.float32, attention=torch.float32, storage=torch.float32, rows="all",
+                             mtp=weights).eval()
+    state, i, got, worst = decoder.empty_state(length + 8), 0, [], 0.0
+    check(f"text.{name}.mtp.kvLayers", state[0].shape[0] == decoder.full_layers + 1, state[0].shape)
+    for n in sizes:
+        logits, drafts = decoder(ids32[:, i:i + n], torch.arange(i + n, dtype=torch.int32)[None], *state)
+        check(f"text.{name}.mtp.call{i}.dtype", drafts.dtype == torch.int32 and drafts.shape == (1, n), drafts.shape)
+        got += drafts[0].tolist()
+        worst = max([worst] + [qg.rel_l2(logits[0, r].numpy(), out.logits[0, i + r].numpy()) for r in range(n)])
+        i += n
+    same = sum(int(a == b) for a, b in zip(got, want.tolist()))
+    check(f"text.{name}.mtp.drafts", same == length, f"{same} of {length} rows equal the reference")
+    check(f"text.{name}.mtp.logitsUnchanged", worst <= 1e-4, worst)
 
 
 if __name__ == "__main__":

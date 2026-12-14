@@ -151,4 +151,30 @@ struct SpeculativeGeneratorTests {
             #expect(s.fallback == nil && s.accepted > 0)
         }
     }
+
+    /// The target's own MTP head as the draft (`DraftModel(multiTokenPredictionOf:)`): the same replies across turns,
+    /// drafts accepted, and the mode says so.
+    @Test func anMTPHeadSpeculates() async throws {
+        func generator() async throws -> (Generator, DecoderEngine) {
+            let predict = FakeChat.scripted(FakeChat.echo)
+            var config = FakeLM.Config(predict: predict)
+            config.head = predict
+            let fake = FakeLM(config)
+            let engine = try await DecoderEngine(step: fake, graph: fake.manifestGraph(), device: FakeChat.device,
+                                                 options: DecoderEngine.Options(memoryBudget: .bytes(1 << 30)))
+            return (Generator(engine: engine, decoder: FakeDecoding(), renderer: FakeRenderer(), stopTokens: [Vocab.stop],
+                              profile: .plain, gpu: .unadmitted), engine)
+        }
+        let plain = ChatSession(generator: try await generator().0, configuration: .init(parameters: GenerationParameters(maxTokens: 32)))
+        let (g, engine) = try await generator()
+        let fast = ChatSession(generator: g, configuration: .init(parameters: Self.parameters(32, Speculation(draft: try DraftModel(multiTokenPredictionOf: engine)))))
+        for turn in ["hello there", "and now"] {
+            let a = try await FakeChat.collect(await plain.respond(to: turn))
+            let b = try await FakeChat.collect(await fast.respond(to: turn))
+            #expect(a.text == b.text)
+            let s = try #require(b.summary?.speculation)
+            #expect(s.fallback == nil && s.accepted > 0)
+            #expect(b.summary?.decodeMode.contains("MTP head") == true)
+        }
+    }
 }

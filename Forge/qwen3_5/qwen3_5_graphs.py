@@ -451,6 +451,50 @@ class Mlp(nn.Module):
         return self.down_proj(F.silu(self.gate_proj(x)) * self.up_proj(x))
 
 
+def linear_from(weight: torch.Tensor, storage: torch.dtype) -> nn.Linear:
+    """A bias-free nn.Linear holding `weight` [out, in] in `storage`."""
+    out = nn.Linear(weight.shape[1], weight.shape[0], bias=False, device="meta")
+    out.weight = nn.Parameter(weight.detach().to(storage), requires_grad=False)
+    return out
+
+
+class MtpHead(nn.Module):
+    """The checkpoint's multi-token prediction head (`mtp.*`, one layer; issue #225 part 5), as a drafter inside the
+    decoder graph. transformers has no module for it; the layout, probed on Qwen3.5-0.8B
+    (`mtp_probe_qwen3_5.py`: 75% of greedy next-next tokens), is Qwen3-Next's:
+
+        x = fc(cat(pre_fc_norm_embedding(embed(next token)), pre_fc_norm_hidden(h)))   # h: after the final norm
+        x = x + gated_attention(input_layernorm(x)); x = x + mlp(post_attention_layernorm(x))
+        draft = argmax(lm_head(norm(x)))                                                # the token after next
+
+    It shares the decoder's embedding and head, and keeps its keys and values as one more layer of the KV cache."""
+
+    def __init__(self, weights: dict[str, torch.Tensor], cfg, storage: torch.dtype, attention: torch.dtype) -> None:
+        super().__init__()
+        from types import SimpleNamespace as NS
+
+        def w(name):
+            if name not in weights:
+                raise SystemExit(f"the checkpoint has no mtp.{name}")
+            return weights[name]
+
+        self.fc = linear(linear_from(w("fc.weight"), storage), storage)
+        at = NS(q_proj=linear_from(w("layers.0.self_attn.q_proj.weight"), storage),
+                k_proj=linear_from(w("layers.0.self_attn.k_proj.weight"), storage),
+                v_proj=linear_from(w("layers.0.self_attn.v_proj.weight"), storage),
+                o_proj=linear_from(w("layers.0.self_attn.o_proj.weight"), storage),
+                q_norm=NS(weight=w("layers.0.self_attn.q_norm.weight")),
+                k_norm=NS(weight=w("layers.0.self_attn.k_norm.weight")), head_dim=cfg.head_dim)
+        self.attn = FullAttention(at, cfg, storage, attention)
+        self.mlp = Mlp(NS(gate_proj=linear_from(w("layers.0.mlp.gate_proj.weight"), storage),
+                          up_proj=linear_from(w("layers.0.mlp.up_proj.weight"), storage),
+                          down_proj=linear_from(w("layers.0.mlp.down_proj.weight"), storage)), storage)
+        for name, key in (("norm_embedding", "pre_fc_norm_embedding.weight"), ("norm_hidden", "pre_fc_norm_hidden.weight"),
+                          ("in_norm", "layers.0.input_layernorm.weight"),
+                          ("post_norm", "layers.0.post_attention_layernorm.weight"), ("norm", "norm.weight")):
+            self.register_buffer(name, buffer(w(key)))
+
+
 class Decoder(nn.Module):
     """The hybrid decoder on the `decoder-lm@1` contract with static image inputs (see the module doc).
 
@@ -460,12 +504,16 @@ class Decoder(nn.Module):
 
     def __init__(self, model, slots: int = IMAGE_SLOTS, images: int = MAX_IMAGES, dtype: torch.dtype = torch.float16,
                  attention: torch.dtype = torch.float32, storage: torch.dtype = torch.float16,
-                 before_layer=None, after_layer=None, rows: str = "last") -> None:
+                 before_layer=None, after_layer=None, rows: str = "last", mtp: dict | None = None) -> None:
         """`before_layer(i, layer)` runs before upstream layer i is read (an exporter loads its weights there) and
-        `after_layer(i, mixer, mlp)` after its modules are built (an exporter quantizes them and frees the source)."""
+        `after_layer(i, mixer, mlp)` after its modules are built (an exporter quantizes them and frees the source).
+        `mtp`: the checkpoint's `mtp.*` tensors (names without the prefix) for a second output, `draft_tokens`
+        (``MtpHead``); needs every logits row."""
         super().__init__()
         if rows not in ("last", "all"):
             raise SystemExit(f"logits rows {rows!r}: last or all")
+        if mtp is not None and rows != "all":
+            raise SystemExit("the MTP head needs every logits row (rows all)")
         self.rows = rows
         cfg = model.config.text_config
         self.cfg, self.dtype, self.storage = cfg, dtype, storage
@@ -496,6 +544,9 @@ class Decoder(nn.Module):
         self.eps = cfg.rms_norm_eps
         self.full_layers = sum(k == "full_attention" for k in self.kinds)
         self.linear_layers = len(self.kinds) - self.full_layers
+        self.mtp = MtpHead(mtp, cfg, storage, attention) if mtp is not None else None
+        # The KV cache's layers: the full-attention ones, then the MTP head's.
+        self.kv_layers = self.full_layers + (1 if self.mtp is not None else 0)
 
     @torch.no_grad()
     def quantize_embedding(self) -> None:
@@ -565,11 +616,29 @@ class Decoder(nn.Module):
                 li += 1
             x = x + mlp(rms_norm_plus_one(x, self.post_norms[i], self.eps))
         hidden = rms_norm_plus_one(x if self.rows == "all" else x[:, -1:], self.norm, self.eps)
-        return self.head(hidden).float()
+        logits = self.head(hidden).float()
+        if self.mtp is None:
+            return logits
+        return logits, self.draft(positions, p, logits, hidden, cos, sin, key_cache, value_cache, mask)
+
+    def draft(self, positions, p, logits, hidden, cos, sin, key_cache, value_cache, mask):
+        """The MTP head's guess for the token after each row's next one, int32 [1, S]. A row's next token is the fed
+        token after it, and the last row's is its own argmax (a greedy decode's next token)."""
+        s, total, m = hidden.shape[1], positions.shape[0], self.mtp
+        ids = logits[0, -1:].argmax(-1).to(torch.int32)
+        if s > 1:
+            ids = torch.cat([self.fed_ids[1:], ids])
+        e = self.embed_text(ids)[None]
+        x = m.fc(torch.cat([rms_norm_plus_one(e, m.norm_embedding, self.eps),
+                            rms_norm_plus_one(hidden, m.norm_hidden, self.eps)], dim=-1))
+        x = x + m.attn(rms_norm_plus_one(x, m.in_norm, self.eps), cos, sin, key_cache, value_cache, self.full_layers,
+                       total - s, total, mask)
+        x = x + m.mlp(rms_norm_plus_one(x, m.post_norm, self.eps))
+        return self.head(rms_norm_plus_one(x, m.norm, self.eps)).float()[0].argmax(-1).to(torch.int32)[None]
 
     def empty_state(self, capacity: int):
         c = self.cfg
-        kv = (self.full_layers, 1, c.num_key_value_heads, capacity, c.head_dim)
+        kv = (self.kv_layers, 1, c.num_key_value_heads, capacity, c.head_dim)
         conv_dim = 2 * c.linear_num_key_heads * c.linear_key_head_dim + c.linear_num_value_heads * c.linear_value_head_dim
         return (torch.zeros(kv, dtype=self.storage), torch.zeros(kv, dtype=self.storage),
                 torch.zeros(self.linear_layers, 1, conv_dim, c.linear_conv_kernel_dim - 1, dtype=self.storage),
@@ -608,6 +677,7 @@ class TextDecoder(Decoder):
         s = input_ids.shape[1]
         positions = position_ids[0]
         p = positions[positions.shape[0] - s:]
+        self.fed_ids = input_ids[0]
         x = self.embed_text(input_ids[0])[None]
         return self.layers(x, (p, p, p), positions, p, key_cache, value_cache, conv_state, rec_state)
 

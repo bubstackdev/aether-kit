@@ -615,7 +615,7 @@ public actor Generator {
                     try await decoder.end()
                     speculated = decoder.summary
                     if speculated?.fallback == nil {
-                        mode = "speculative greedy (draft \(speculation.draftTokens) tokens/round, host verify)"
+                        mode = "speculative greedy (" + (speculation.draft.isTargetHead ? "MTP head, 1 token/round" : "draft \(speculation.draftTokens) tokens/round") + ", host verify)"
                     } else {
                         mode = "speculative greedy fell back to " + (await engine.decodeModeDescription)
                     }
@@ -645,7 +645,7 @@ public actor Generator {
                 try await decoder.end()
                 speculated = decoder.summary
                 mode = speculated?.fallback == nil
-                    ? "speculative sampling (draft \(speculation.draftTokens) tokens/round, host verify)"
+                    ? "speculative sampling (" + (speculation.draft.isTargetHead ? "MTP head, 1 token/round" : "draft \(speculation.draftTokens) tokens/round") + ", host verify)"
                     : "speculative sampling fell back to host logits + CPU sampler (depth 1)"
             } else {
                 mode = processors.isEmpty ? "host logits + CPU sampler (depth 1)" : "host logits + CPU sampler + constraint (depth 1)"

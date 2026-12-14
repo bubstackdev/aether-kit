@@ -78,6 +78,9 @@ public final class FakeLM: GraphBackend {
         public var rowOverride: (@Sendable ([Int32]) -> [Float]?)?
         /// A static sequence axis of this many slots (nil: dynamic), like a graph exported at a fixed context.
         public var staticSequence: Int?
+        /// An MTP head (`outputs.draft`, `draft_tokens` int32 [1, S]): row i's draft is `head(context through row i +
+        /// [next])`, where next is the fed token after row i, or the last row's argmax.
+        public var head: (@Sendable ([Int32]) -> Int32)?
 
         public init(vocab: Int = 64, staticStep: Bool = false, recurrent: Bool = false, chunk: Int? = nil,
                     lastRowOnly: Bool = false, log: CallLog? = nil,
@@ -111,7 +114,8 @@ public final class FakeLM: GraphBackend {
                 TensorSpec(name: "position_ids", scalarType: .int32, shape: [1, -1]),
             ],
             states: states,
-            outputs: [TensorSpec(name: "logits", scalarType: .float32, shape: [1, rows, config.vocab])])
+            outputs: [TensorSpec(name: "logits", scalarType: .float32, shape: [1, rows, config.vocab])]
+                + (config.head == nil ? [] : [TensorSpec(name: "draft_tokens", scalarType: .int32, shape: [1, rows])]))
     }
 
     /// The prefill phase of a model: same states, a static chunk, its own call log.
@@ -150,7 +154,7 @@ public final class FakeLM: GraphBackend {
         return Manifest.Graph(
             file: .single(AssetPath(asset: "main", path: "fake.aimodel")), function: function, functions: functions,
             inputs: ["tokens": "input_ids", "positions": "position_ids"],
-            outputs: ["logits": "logits"],
+            outputs: config.head == nil ? ["logits": "logits"] : ["logits": "logits", "draft": "draft_tokens"],
             states: Manifest.States(
                 sequence: [Manifest.SequenceState(tensors: ["keys", "values"], seqAxis: 1)],
                 recurrent: config.recurrent ? [Manifest.RecurrentState(name: "rec")] : []),
@@ -174,6 +178,7 @@ public final class FakeLM: GraphBackend {
         var cache = try keys.read(Float.self)
         var rec = config.recurrent ? try bindings.state("rec")!.read(Float.self)[0] : 0
         let logits = bindings.output("logits")
+        let drafts = bindings.output("draft_tokens")
         let rowsAll = signature.outputs[0].shape[1] != 1 || s == 1
         var lastRow: [Float]? = nil
         for i in 0..<s {
@@ -194,6 +199,12 @@ public final class FakeLM: GraphBackend {
             let row = config.rowOverride?(context)
                 ?? (0..<config.vocab).map { $0 == target ? Float(10) : -Float(abs($0 - target)) * 0.01 }
             if rowsAll { try logits?.write(row, startingAt: i * config.vocab) }
+            if let head = config.head, let drafts {
+                var best = 0
+                for j in row.indices where row[j] > row[best] { best = j }
+                let next = i < s - 1 ? ids[i + 1] : Int32(best)
+                try drafts.write([head(context + [next])], startingAt: i)
+            }
             lastRow = row
         }
         if !rowsAll, let lastRow { try logits?.write(lastRow) }

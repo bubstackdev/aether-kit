@@ -80,7 +80,7 @@ extension DraftModel {
         rng: SeededRandom
     ) async throws(AetherError) -> (tokens: [Int32], distributions: [TokenDistribution], rng: SeededRandom) {
         var rng = rng
-        guard count > 0, let first = context.last else { return ([], [], rng) }
+        guard !isTargetHead, count > 0, let first = context.last else { return ([], [], rng) }
         let fed = context.count - 1
         let count = min(count, engine.maxCapacity - fed - 1)
         guard count > 0 else { return ([], [], rng) }
@@ -134,6 +134,8 @@ public struct SpeculativeSampler {
     private var returned = 0
     private let start: Int
     private var oneRow = false
+    /// With an MTP head as the draft: its guess for the token after the newest chosen one, when the last feed gave one.
+    private var headDraft: Int32?
     private var ended = false
     private var roundStart: (position: Int, checkpoint: EngineSnapshot?) = (0, nil)
 
@@ -148,6 +150,9 @@ public struct SpeculativeSampler {
             throw .unsupportedOperation("speculative decoding on a target with recurrent state and no checkpoints")
         }
         guard draftTokens >= 1 else { throw .generation(.invalidParameters("draftTokens \(draftTokens); at least 1")) }
+        guard !draft.isTargetHead || ObjectIdentifier(draft.engine as AnyObject) == ObjectIdentifier(target as AnyObject) else {
+            throw .unsupportedOperation("an MTP head drafts only for its own model")
+        }
         guard !parameters.isGreedy, parameters.repetitionPenalty == 1 else {
             throw .generation(.invalidParameters("speculative sampling needs temperature > 0 and no repetition penalty"))
         }
@@ -188,10 +193,24 @@ public struct SpeculativeSampler {
             oneRow = true
         }
         let k = oneRow ? 0 : max(0, min(draftTokens, remaining - 1, room - unfed.count))
-        let drafted = try await draft.sample(after: chosen, count: k, parameters: parameters, constraint: constraint,
-                                             width: width, rng: rng)
-        rng = drafted.rng
-        let proposals = drafted.tokens
+        let proposals: [Int32]
+        let distributions: [TokenDistribution]
+        if draft.isTargetHead {
+            // The head's draft is deterministic: a point mass, so it's kept with probability p(draft).
+            proposals = k >= 1 ? headDraft.map { [$0] } ?? [] : []
+            distributions = proposals.map { token in
+                var q = [Double](repeating: 0, count: width)
+                q[Int(token)] = 1
+                return TokenDistribution(probabilities: q)
+            }
+        } else {
+            let drafted = try await draft.sample(after: chosen, count: k, parameters: parameters, constraint: constraint,
+                                                 width: width, rng: rng)
+            rng = drafted.rng
+            proposals = drafted.tokens
+            distributions = drafted.distributions
+        }
+        headDraft = nil
         let fed = unfed + proposals
         roundStart = (position, try await SpeculationTarget.checkpoint(target))
         let logits: Logits
@@ -214,7 +233,7 @@ public struct SpeculativeSampler {
         var next: Int32?
         for (i, token) in proposals.enumerated() {
             let p = try TokenDistribution(row: logits.row(offset + i), parameters: parameters, constraint: constraint, width: width)
-            let check = TokenDistribution.verify(token, target: p, draft: drafted.distributions[i], rng: &rng)
+            let check = TokenDistribution.verify(token, target: p, draft: distributions[i], rng: &rng)
             if !check.accepted {
                 next = check.token
                 break
@@ -229,6 +248,11 @@ public struct SpeculativeSampler {
             summary.rounds += 1
             summary.drafted += proposals.count
             summary.accepted += accepted
+        }
+        // The head's guess at the last row follows that row's argmax: usable when the draw took it.
+        if draft.isTargetHead, !oneRow, accepted == proposals.count,
+           try Logits.argmax(logits.row(fed.count - 1)) == next! {
+            headDraft = await SpeculationTarget.headDraft(target, rows: fed.count)
         }
         try await SpeculationTarget.settle(target, fedCount: fed.count, kept: Array(fed.prefix(unfed.count + accepted)),
                                            after: position, checkpoint: roundStart.checkpoint, deferUpTo: draftTokens)

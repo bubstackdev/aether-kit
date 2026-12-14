@@ -11,6 +11,9 @@
 /// serialized by the actor, and a context switch costs a rewind and a prefill.
 public actor DraftModel {
     public nonisolated let engine: any LanguageEngine
+    /// The target drafts for itself with its MTP head (``init(multiTokenPredictionOf:)``): `engine` is the target, and
+    /// the draft comes from its last verification feed rather than from steps of a model of its own.
+    public nonisolated let isTargetHead: Bool
     /// The tokens the draft engine holds (its position, when `valid`).
     var mirror: [Int32] = []
     private var valid = true
@@ -30,6 +33,19 @@ public actor DraftModel {
             throw .unsupportedOperation("a draft model with recurrent state and no checkpoints (speculation rolls the draft back every round)")
         }
         self.engine = engine
+        isTargetHead = false
+    }
+
+    /// The target's own multi-token prediction head as the draft (Qwen3.5/3.6 checkpoints carry one; Forge exports
+    /// it with `--mtp`): each verification feed also returns the head's guess for the token after the target's next
+    /// one, so a round checks one drafted token at no draft cost. Only `target`'s own replies can use it, and only
+    /// with every logits row (`--logits-rows all`).
+    public init(multiTokenPredictionOf target: DecoderEngine) throws(AetherError) {
+        guard target.hasDraftHead else {
+            throw .unsupportedOperation("the target's graph has no MTP head (outputs.draft); export it with --mtp")
+        }
+        engine = target
+        isTargetHead = true
     }
 
     /// The tokens the draft engine holds (tests and diagnostics).
@@ -39,7 +55,7 @@ public actor DraftModel {
     /// after it feeds nothing but its newest token. The Generator calls it beside the target's prefill, so a long
     /// prompt's draft prefill doesn't land in the first round.
     public func prefill(_ context: [Int32]) async throws(AetherError) {
-        guard context.count < engine.maxCapacity else { return }
+        guard !isTargetHead, context.count < engine.maxCapacity else { return }
         try await sync(to: context, fed: context.count)
         try await mark()
     }
@@ -93,7 +109,7 @@ public actor DraftModel {
     /// the newest chosen one, not yet fed to either model. Returns fewer tokens at the draft's capacity, and none
     /// when `count` is 0.
     public func propose(after context: [Int32], count: Int) async throws(AetherError) -> [Int32] {
-        guard count > 0, let first = context.last else { return [] }
+        guard !isTargetHead, count > 0, let first = context.last else { return [] }
         let fed = context.count - 1
         let room = engine.maxCapacity - fed
         let count = min(count, room - 1)
@@ -179,6 +195,14 @@ enum SpeculationTarget {
         }
     }
 
+    /// The MTP head's draft at the last row of the target's last feed of `rows` tokens, if it has one.
+    static func headDraft(_ target: any LanguageEngine, rows: Int) async -> Int32? {
+        guard let engine = target as? DecoderEngine else { return nil }
+        let drafts = await engine.lastDraftTokens
+        guard drafts.count == rows, let last = drafts.last, last >= 0, Int(last) < target.vocab else { return nil }
+        return last
+    }
+
     /// Feeds the chosen tokens the target doesn't hold yet, up to `end` (a hybrid's deferred tokens).
     static func catchUp(_ target: any LanguageEngine, _ chosen: [Int32], to end: Int) async throws(AetherError) {
         let position = await target.position
@@ -250,6 +274,8 @@ public struct SpeculativeGreedyDecoder {
     private var chosen: [Int32]
     /// Tokens of the current round's verification not yet returned (the target already holds all but the last).
     private var pending: [Int32] = []
+    /// With an MTP head as the draft: its guess for the token after the newest chosen one, when the last feed gave one.
+    private var headDraft: Int32?
     private var remaining: Int
     private var returned = 0
     private let start: Int
@@ -268,6 +294,9 @@ public struct SpeculativeGreedyDecoder {
             throw .unsupportedOperation("speculative decoding on a target with recurrent state and no checkpoints")
         }
         guard draftTokens >= 1 else { throw .generation(.invalidParameters("draftTokens \(draftTokens); at least 1")) }
+        guard !draft.isTargetHead || ObjectIdentifier(draft.engine as AnyObject) == ObjectIdentifier(target as AnyObject) else {
+            throw .unsupportedOperation("an MTP head drafts only for its own model")
+        }
         self.target = target
         self.draft = draft
         self.draftTokens = draftTokens
@@ -315,7 +344,13 @@ public struct SpeculativeGreedyDecoder {
         let room = target.maxCapacity - position
         // The round returns accepted + 1 tokens; feeding the unfed tokens and k proposals needs that many slots.
         let k = max(0, min(draftTokens, remaining - 1, room - unfed.count))
-        var proposals = try await draft.propose(after: chosen, count: k)
+        var proposals: [Int32]
+        if draft.isTargetHead {
+            proposals = k >= 1 ? headDraft.map { [$0] } ?? [] : []
+        } else {
+            proposals = try await draft.propose(after: chosen, count: k)
+        }
+        headDraft = nil
         // A draft token outside the target's head can't be accepted: stop the proposals there.
         if let bad = proposals.firstIndex(where: { $0 < 0 || Int($0) >= target.vocab }) { proposals.removeSubrange(bad...) }
         let fed = unfed + proposals
@@ -348,6 +383,10 @@ public struct SpeculativeGreedyDecoder {
         summary.rounds += 1
         summary.drafted += proposals.count
         summary.accepted += accepted
+        // The head's guess at the last row follows that row's argmax, which is `next` once every proposal is kept.
+        if draft.isTargetHead, accepted == proposals.count {
+            headDraft = await SpeculationTarget.headDraft(target, rows: fed.count)
+        }
         // Keep the unfed tokens and the accepted proposals; drop the rejected ones.
         try await SpeculationTarget.settle(target, fedCount: fed.count, kept: Array(fed.prefix(unfed.count + accepted)),
                                            after: position, checkpoint: roundStart.checkpoint, deferUpTo: draftTokens)
